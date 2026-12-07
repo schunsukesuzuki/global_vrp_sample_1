@@ -1,6 +1,10 @@
-# Global Logistics Scientific Harness v0.6 — Objective B
+# Global Logistics Scientific Harness v0.6.1 — Objective-aware Local Search
 
 Mac Studio 64GB / Apple Silicon. Docker Compose + JAX/Flax EARLI-inspired + PyVRP + closed-loop journal; optional MLX/E2B. No synthetic fallback, no automatic constraint relaxation. The legacy solver and NN are unchanged. Fleet-v2 has a separate constructive OR baseline and verifier.
+
+## v0.6.1 — core OR search improvement
+
+See [UPGRADE_v0.6.1.md](UPGRADE_v0.6.1.md) and [docs/local_search.md](docs/local_search.md). Use section 00e for controlled oracles, pb-0188 regression, counted-route and wall-clock paired comparison, multiple seeds, and monotone incumbent traces. The frozen NA cohort and Objective B are unchanged; EU is not used. Real-data performance pending.
 
 ## v0.6 — conditional lexicographic objective
 

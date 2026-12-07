@@ -23,7 +23,7 @@ def setup_run(tmp_path,monkeypatch):
 def test_seed_idempotent_and_persistent(tmp_path):
     journal.initialize(tmp_path); first=journal.events(tmp_path)
     journal.initialize(tmp_path); assert journal.events(tmp_path)==first
-    assert {'0.1','0.2','0.3.0','0.4.0','0.4.1','0.4.2','0.4.3','0.5.0',journal.VERSION}=={r['version'] for r in first}
+    assert {'0.1','0.2','0.3.0','0.4.0','0.4.1','0.4.2','0.4.3','0.5.0','0.6.0',journal.VERSION}=={r['version'] for r in first}
     assert all(r['origin']=='retrospective_import' for r in first if r['version'] in ('0.1','0.2'))
     assert (tmp_path/'development_history.sqlite3').exists()
     assert len([r for r in first if r['kind']=='iteration_decision'])==6

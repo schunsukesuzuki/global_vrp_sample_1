@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from contextlib import contextmanager
 
-VERSION = '0.6.0'
+VERSION = '0.6.1'
 SCHEMA = 1
 LEGACY_HARNESS_HASHES = {'1f0634e389a331eebc60b56edfceda627046a1800e6f90d5dbeca0c098ad07c3': '0.1', 'ce319b482e5033da6fe052065de924cc4f32aba443b967e1b954f48385f3db00': '0.2'}
 SOURCE = Path(__file__).resolve().parents[1]
@@ -76,7 +76,7 @@ def initialize(root):
     if seed.exists():
         for e in json.loads(seed.read_text()): append(root,**e)
     build=source_manifest()
-    append(root,'version_registered',{'purpose':'Implement Objective B and compare under frozen NA protocol.','parent_version':'0.5','changes':['lexicographic fleet-aware heuristic','independent objective scoring','exhaustive synthetic oracle','paired equal-budget evaluation'],'not_changed':['Fleet-v2 schema, baseline solver, frozen assignment, NN, PyVRP, EU holdout'],'source':build},key='release:'+VERSION+':'+build['build_sha256'])
+    append(root,'version_registered',{'purpose':'Improve the core OR search with verified incumbent preservation.','parent_version':'0.6','changes':['coverage-first construction','reinsert/relocate/swap/route elimination/2-opt','counted replay and wall budgets','multi-seed paired comparison'],'not_changed':['Objective B, Fleet-v2 schema, v0.6 solver, frozen assignment, NN, PyVRP, EU holdout'],'source':build},key='release:'+VERSION+':'+build['build_sha256'])
 
 def import_local_legacy(root):
     known={r['run_id'] for r in events(root) if r['run_id'] and r['kind']!='retrospective_assessment'}

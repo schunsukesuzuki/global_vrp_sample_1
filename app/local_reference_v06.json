@@ -1,0 +1,310 @@
+{
+  "run_id": "258786fbcdf8",
+  "manifest_sha256_self": "e3e38a7a0dadec8170bf734f9277b8a228ddaad526eca9a67ac97c99d6eea6b0",
+  "config": {
+    "version": "0.6.0",
+    "protocol": "objective-b-paired-v1",
+    "scope": "na_development",
+    "budget_seconds_per_arm": 5.0,
+    "seed": 42,
+    "algorithms": [
+      "fleet-v2-multistart-insertion-v1",
+      "fleet-v2-objective-b-insertion-v1"
+    ],
+    "max_starts_per_arm": 8,
+    "holdout_accessed": false,
+    "objective": "lexicographic unserved, optionally vehicles, travel",
+    "comparison": "fresh baseline vs B, historical baseline separately; alternating execution order",
+    "manifest_sha256_self": "e3e38a7a0dadec8170bf734f9277b8a228ddaad526eca9a67ac97c99d6eea6b0",
+    "source_run_id": "598335b89638",
+    "planned_ids": [
+      "pb-0002",
+      "pb-0005",
+      "pb-0008",
+      "pb-0009",
+      "pb-0010",
+      "pb-0012",
+      "pb-0015",
+      "pb-0016",
+      "pb-0017",
+      "pb-0019",
+      "pb-0027",
+      "pb-0036",
+      "pb-0047",
+      "pb-0059",
+      "pb-0072",
+      "pb-0073",
+      "pb-0074",
+      "pb-0075",
+      "pb-0083",
+      "pb-0084",
+      "pb-0085",
+      "pb-0089",
+      "pb-0090",
+      "pb-0091",
+      "pb-0092",
+      "pb-0094",
+      "pb-0095",
+      "pb-0098",
+      "pb-0099",
+      "pb-0101",
+      "pb-0102",
+      "pb-0106",
+      "pb-0109",
+      "pb-0110",
+      "pb-0114",
+      "pb-0171",
+      "pb-0179",
+      "pb-0188",
+      "pb-0193",
+      "pb-0205",
+      "pb-0206",
+      "pb-0208",
+      "pb-0209",
+      "pb-0210",
+      "pb-0213",
+      "pb-0214",
+      "pb-0216",
+      "pb-0220",
+      "pb-0221",
+      "pb-0222",
+      "pb-0223",
+      "pb-0224",
+      "pb-0225",
+      "pb-0226",
+      "pb-0230",
+      "pb-0231",
+      "pb-0237"
+    ]
+  },
+  "cases": {
+    "pb-0002": {
+      "baseline_solution": "e20e5d88c72fa960f924323d0feb5eb6918a6a9621081a58a20d5008a41a1d76",
+      "objective_b_solution": "de4432081233cbd3c45fdc2a85c935d3efba6bd944a87be45caa3dec9ea134ab"
+    },
+    "pb-0005": {
+      "baseline_solution": "255dc1ca4963bbf37736204f0ccb8e733a83b09238d0436f123065835f9dc60c",
+      "objective_b_solution": "35cf39f070443478d05a68359c0add6311d79994c8ff71d2e21d0aeed6ae0038"
+    },
+    "pb-0008": {
+      "baseline_solution": "49930cecc5155c3d67a623b236e7441f446a246ded2ef4596274e35f61bfce95",
+      "objective_b_solution": "466be3cbab40df135050baa8f8c85e7aabfb4cacf993bd09446c561004d3d7f1"
+    },
+    "pb-0009": {
+      "baseline_solution": "e8d00c2d585068242770c368a09c6933fd85175e59c57fe8e273eadec75a3972",
+      "objective_b_solution": "b29dcd64654a13c6e63a652c32aad07d30c220f7ab74291c78b5a1d63218e9c1"
+    },
+    "pb-0010": {
+      "baseline_solution": "b2ec0aaba8c458b1601da8d37da486214a31159e44c5b04e16042cc5bb72c2f7",
+      "objective_b_solution": "e93fdced9da0dd85f59e963d88cab9b83f1c91196cfbd75c722d4d2af4068741"
+    },
+    "pb-0012": {
+      "baseline_solution": "c4c625ff58ef3490ac650e2e5ae1630e2adcfc68049cb8492193c2a6b7a4ceaa",
+      "objective_b_solution": "5947e65421f3e09cb5062561e461daf05d9d8cd1906b4a36395528cee1c7772e"
+    },
+    "pb-0015": {
+      "baseline_solution": "8bd1b010ddaf01ff096a6f3dd3416f6e44699a86b657fe781ce5f179c58e5575",
+      "objective_b_solution": "601409e22fdce2fd178793e5e473962931434f51c71069602c270230245f51ad"
+    },
+    "pb-0016": {
+      "baseline_solution": "f93127688cca9a3d13840472072a7513af0d243dd126c756b121f9d8b6fa6076",
+      "objective_b_solution": "3b37f38b7c641e90ec80fd4e93898aae6984b6a6b8ca99e89699bb2555772d2b"
+    },
+    "pb-0017": {
+      "baseline_solution": "3094e50121e114b7f639ce3b956e6b278167298f40f7d8f717a9b6b3fb27c52d",
+      "objective_b_solution": "3ca185267bf6870c87138d237a9202ac39de3af3ee5cc01ab360a8d7d5dd5936"
+    },
+    "pb-0019": {
+      "baseline_solution": "dbc0570a005c8b92acb126b51b5dd6e18b3744278e3cb1729f5703a784fdc7f8",
+      "objective_b_solution": "ceb99a16caebf6b1740750f79976e11af5d19e26760412a820eea446f40c648c"
+    },
+    "pb-0027": {
+      "baseline_solution": "95482d94569b1f9c07ae48da67806731a93a7d7cc55dbdc0f10f61fdea6e5e5a",
+      "objective_b_solution": "6de649cecec7a94a5e5592ac2865e356b404925969d376e693ed417368b12404"
+    },
+    "pb-0036": {
+      "baseline_solution": "7ff9db512e0829e080647dc5c7f6e61678417da5ff4b2de314affe77a18002c6",
+      "objective_b_solution": "e6cfd6cf191857b4622cb25b4d190fcb3e7b4fc46bb08e622dabe33d7ec01d07"
+    },
+    "pb-0047": {
+      "baseline_solution": "2eeae12841c444d83e937f159481c089c01fcd88a2d4ef6f25249756f2a393b2",
+      "objective_b_solution": "1cda0eea5bfa13d950f3262c93a2f0e5a2579963844182ef48eccee793682596"
+    },
+    "pb-0059": {
+      "baseline_solution": "38b6f20d226a2467b857a972ef98904c0c425354a6055f5997c086326abf6b17",
+      "objective_b_solution": "7d6703ec44c414ae0a78fb0bd41d5facf04c41ecdf81132fd3a401daaca37f25"
+    },
+    "pb-0072": {
+      "baseline_solution": "9980e9a1e19a9f6406b82e237a85a01d1136f9a531931047c3455e93f7b4c2cc",
+      "objective_b_solution": "ae8a074115fab4a0d81c980818d2603038f5a8b549d7a6d034bbe70bf8a8f96d"
+    },
+    "pb-0073": {
+      "baseline_solution": "0687fbfc2c8e91641638ebc24081e13f37a45dca79dc2afb714b3cb1907b365f",
+      "objective_b_solution": "7a7b1344c9df8088efbdf51cabd36df92e93155a842ad8fbd601505186696756"
+    },
+    "pb-0074": {
+      "baseline_solution": "75bf06809baee5bc24b512c0cc3350ae68e02041a49c477c4d32f2a2f33bdd9d",
+      "objective_b_solution": "69afec79ec49420eae81bf8c173534bb1559f12836db9ead9c8d8721445a2f03"
+    },
+    "pb-0075": {
+      "baseline_solution": "649dde6a7316aa94955fd8fc7b6a1062d98599352691a9423bfd1f045785f583",
+      "objective_b_solution": "e909fab92672e22797da4ae3bffd87bf09f502356f341d970ae47558c129ee5e"
+    },
+    "pb-0083": {
+      "baseline_solution": "d3a9e1ed6e1bb8ecad5d0ebee26e0e8b5f6c4d776f809cc31fb65c81f3f569c1",
+      "objective_b_solution": "59ce37a28d581cab4dc24585b668a3abbe7a8ea6288128ccf2f9eb02fef87c2c"
+    },
+    "pb-0084": {
+      "baseline_solution": "33cfc939f6ccd82f9d2e6d5683ca9378bb316baee253a51a3b0c6a5edd1fd84e",
+      "objective_b_solution": "334760bb1f1b835c3a214f6fbf721b9d76c3d5b464ca41bca767ccd779d37152"
+    },
+    "pb-0085": {
+      "baseline_solution": "7dd71bd79756ceb047956885ac9c2fcfb16822ce31607844f0bf13ff7422008b",
+      "objective_b_solution": "d2760e515d38569b6f0efe4964934b265f5d854c437870f0e3379063c1f6151c"
+    },
+    "pb-0089": {
+      "baseline_solution": "ba368bca8a10a08bbeb8221e0b6213e8281b1a9d2d947866dfeb64912a598312",
+      "objective_b_solution": "08bfba5f6dbff11737289db3c16b71d196e2b61e3018735ced700ce35e72a689"
+    },
+    "pb-0090": {
+      "baseline_solution": "960f4d562962982463989789c78d55995992fe9cbd14b582b28551ac65afc295",
+      "objective_b_solution": "c526a96b2a2857c7d031f9a9fa905f89179fb7a107f39b081635be9bca1d0700"
+    },
+    "pb-0091": {
+      "baseline_solution": "3eb81f32e755b6794aa3be756eb51ec5ccefde16b6a4f0a9fb5cdc0b4064ff1a",
+      "objective_b_solution": "b595b08f3b9660384a21540306401e13179f2c11ea64ac78d50f8384536a86bd"
+    },
+    "pb-0092": {
+      "baseline_solution": "0899bc06ec47d1700b610128b82868cdef2138f8e0263bbf1b0afe039eaff1ee",
+      "objective_b_solution": "8e96e56e9d9d81497c66ac5037a24a4bd85ebd3d140fcba5b7eed9281ba9eee7"
+    },
+    "pb-0094": {
+      "baseline_solution": "a3e6d7efb0f85e2d897f870865239103adbfaa8a794010399343104af2b7de15",
+      "objective_b_solution": "3fc6c4a4babb85351e695da0b26e88c385718d3d747c544e8a7e9b106077e0fe"
+    },
+    "pb-0095": {
+      "baseline_solution": "73bd781b256ba11fc4e9d75ee4ced20c794fb7c7747f26d8f1b2cbc37d6f4f92",
+      "objective_b_solution": "c9db63d21cc879e88b9fab1e23c127899d32a744d56a583549d6097c61ab9ef4"
+    },
+    "pb-0098": {
+      "baseline_solution": "c75c75f3deaff1e853f6d47eddf1f75904fc34e48e6c2bfe540c0c947bf8c395",
+      "objective_b_solution": "35fa883946cf3420fadbb6675cfef80c1144e33425ecdee7c146de314bca0246"
+    },
+    "pb-0099": {
+      "baseline_solution": "e78aff38139bdd30b65a83d158d3ff059632d017238ec1fef1acbb5d0ef4002c",
+      "objective_b_solution": "8fb03b517d3ee7f53e405d4173ed9017ea3119ea1b3ed9fea6ad000217973039"
+    },
+    "pb-0101": {
+      "baseline_solution": "a4cd28b6bebc296c617d614cd9ee241f28ec0c61e4570c4faef530d8c345136b",
+      "objective_b_solution": "2b8408e9695206d77c7fe6b0df7c216e580042f6fd4d9d416291bc17904a94b7"
+    },
+    "pb-0102": {
+      "baseline_solution": "598fc01465a8e0d5528f81e2130a1141b96011bb9a227d1f436dd430312466bc",
+      "objective_b_solution": "033b458e413bd5960219fa8e60ce1822f49868b82b5408a2f973d1fa0a9fd629"
+    },
+    "pb-0106": {
+      "baseline_solution": "35ec048c147a5c92618ec53caf678d1f879cfb3aa6b53f1129c12e3f438207d9",
+      "objective_b_solution": "65b6ac8ebb4200feb2c9171b0e936d2b0179541fcc1365943df6bb4eddf20963"
+    },
+    "pb-0109": {
+      "baseline_solution": "302fe1b82048ebbae54b70bd157a03d97116326f10e46891bbca83213775121c",
+      "objective_b_solution": "7d417877469bbecf491123ef2527bbd27a7ec8362986f92d7f538dbb9971625b"
+    },
+    "pb-0110": {
+      "baseline_solution": "91e7aa4e67986b8dc83e45f77ed8778f847cbe9670e8365a060699fe7071284c",
+      "objective_b_solution": "8fec34c82e2592ca2caef7073753ef7f32a03a67f1995621a496be73c4924d10"
+    },
+    "pb-0114": {
+      "baseline_solution": "9c5fca86d960442c50894301c401b88bac52485174093d5a0c8a72aad2016a74",
+      "objective_b_solution": "8d9b0fd479c14c178841a69a20ad64e123f6ed4cccd1cb1674143acf075eacb5"
+    },
+    "pb-0171": {
+      "baseline_solution": "9c83da207c2e2d494b4688f534c5c9b31922676154147aee96e6938b79664fa1",
+      "objective_b_solution": "0f4cedfd1ee91688d83be6c09e80743df115256794f589bca8855bf9a5798d16"
+    },
+    "pb-0179": {
+      "baseline_solution": "7adb567831b730144afe39b824adb86cb8384a1e9ef618ec1ac4941dab6c1d0a",
+      "objective_b_solution": "0071005cd878507453dbcc1bdb13ce9245d88db55a53aeb7a2111d7be20a7db4"
+    },
+    "pb-0188": {
+      "baseline_solution": "3a18f1f18caf8e8a2b487d1478ca69c7c11c33efc51067f85c25ee635be60487",
+      "objective_b_solution": "54e2d556e27d1474a9670eddbdbb1c2b77d03bcc19057b4f7457514547051010"
+    },
+    "pb-0193": {
+      "baseline_solution": "11efd8ffc4600079233751968518cc99c2f053e228d5d47ab52faf17c7332070",
+      "objective_b_solution": "46bae4569a36a4e60ac65774c352815de31604247aac6c833c48671fd910945a"
+    },
+    "pb-0205": {
+      "baseline_solution": "84df9401d64142f3f352b9b5afdd2beb3d85d14bf6a91dc0335dab9f7e1c63d4",
+      "objective_b_solution": "13595d3100ad09eb7f92e9196058facd1ca89e12da271111a9503a1c3d7febc1"
+    },
+    "pb-0206": {
+      "baseline_solution": "51e7dd0b57ba5d4231445a3e30ac983f381f14351e555c377a0ba134b65c9d03",
+      "objective_b_solution": "0cc4668fc88d0f5b8a3947d91c5c66ec8bd119ed13aba8dafbb38031d1167671"
+    },
+    "pb-0208": {
+      "baseline_solution": "9767b2233809b625ef291f23c91113623690cd3602fec4bf9a568aa2da23859f",
+      "objective_b_solution": "6fd3e7abb3255287916b9380c3188246d6331195e3ac018e989454ba84a56ccb"
+    },
+    "pb-0209": {
+      "baseline_solution": "ce02417e30d5ad4c86ac969219d579d62f93f7783dd7734865e33905a8ee5b80",
+      "objective_b_solution": "53cf36e399d3d00cd86f9c8a0f5cbb54d78afd5d1e113935a1338954f4efaaa1"
+    },
+    "pb-0210": {
+      "baseline_solution": "fbaefc9a85e162c4cc8f02f871c2d02a45fe614b3573a47e2fee9f44010236c3",
+      "objective_b_solution": "5dbcb2530e00de80ee923460524f5d59d2a51a3201662d1917ff9e3318c0eae1"
+    },
+    "pb-0213": {
+      "baseline_solution": "4eaef0689cee848574dd878d9c9768c057f26c4c720756a95c8341fa0818fdc6",
+      "objective_b_solution": "57b1dc0c417571721643aa12e7f3b2fa1cb20b92d99f31a65982b103cee12e7f"
+    },
+    "pb-0214": {
+      "baseline_solution": "af46c332077308393ef2ea153da97e97f31b3f34ab19080a6c60ea53df11c1d2",
+      "objective_b_solution": "5edbbda6b6b5210b17c5db1e11abb62b15f159fd4b5653f7e1203b2de9754a83"
+    },
+    "pb-0216": {
+      "baseline_solution": "bebbd955f3bc609f04684137dce6a12ec3d965a2759e6e4ba53c98c40ab54231",
+      "objective_b_solution": "f0c3915e8a23e74d0e0664306d4929d4fd216cfb60ed0932fe1a730b7e230dad"
+    },
+    "pb-0220": {
+      "baseline_solution": "43e06aed09dbb6d957cdb9dfa61214cb55c93243f5022290bc20dcb66ad7b9b6",
+      "objective_b_solution": "d49f9fc4b78c58e3f62121cd90b049e71ace64ce40099e904b5ea761db3aaff9"
+    },
+    "pb-0221": {
+      "baseline_solution": "d03f12cacaf4de11244c36495fe961e77a4b683b1c6b9f76805d599baae16502",
+      "objective_b_solution": "dfdb7ec339c4ddfdeb2593e2ef056709f3ba4eecefd3d7179ade899a0ab949f2"
+    },
+    "pb-0222": {
+      "baseline_solution": "56610ee2fe44297690d6fc898eeede86d5172e345edadc2ab3a8409c840d6a5a",
+      "objective_b_solution": "759f15971272b7a1110dd30f66ae307ec63bc6de279645a1f1316772aab02e83"
+    },
+    "pb-0223": {
+      "baseline_solution": "ed1b1164bc9234301f5cb0162cb45a36aee3ec2f2fd4757bdb8821f1fe0a564a",
+      "objective_b_solution": "dc499b087b7e59fcac5bd3c55d8facd0b8b7da755aa8b26940427dfdf056e19f"
+    },
+    "pb-0224": {
+      "baseline_solution": "ea4bd8b2a9b40d800854ad8df27467a23f3505d77c803ed70e09114156b32a99",
+      "objective_b_solution": "036aa1f2ff3edb5f8bb3b979b1e6029357693160df9432855d2473bfe25ddb16"
+    },
+    "pb-0225": {
+      "baseline_solution": "f6ac615cbc18c14b18b069ebacbdd3dd2c562f3f403a51a01fe31ac6bd14fe2f",
+      "objective_b_solution": "b6d64156ad8668f82bdbab28a2ec574efe92d13868e4330893ce35aa93c7fab4"
+    },
+    "pb-0226": {
+      "baseline_solution": "18c9825029361f3fb60794db16b9e4dfb03bfdf07e355574b5421c7bcf336c0a",
+      "objective_b_solution": "66076792592d6f6eff8cfdbb70f8358c3e2491da50e4d790a6195aa24835146c"
+    },
+    "pb-0230": {
+      "baseline_solution": "b1cc071dbd0a7c338e2599ca91b708a64702016adaca1ab8220b07d2e6e39094",
+      "objective_b_solution": "63edc0b2a3b077bd3563bbe525895ed2b136b3d0e13980345e3aac6c775b49db"
+    },
+    "pb-0231": {
+      "baseline_solution": "ed6918da5918edc15c20811b75ba7764e51d4a2f211e944ea51280f5d9800b39",
+      "objective_b_solution": "fad85cf1c00d2e0c8c42e9684db445ae7a27bc7334976b0a110a5cb149f9c80c"
+    },
+    "pb-0237": {
+      "baseline_solution": "699564b45daa918fba4e022b36253a81c1833c0e07e09ff28fcd904dcfb473f6",
+      "objective_b_solution": "2e5d4d454162c3318fec8b3b38feb97265306cc802ee1a0e21786dd7b041708d"
+    }
+  }
+}

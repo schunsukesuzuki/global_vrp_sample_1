@@ -1687,5 +1687,91 @@
     "run_id": "b430a82b82f5",
     "iteration": null,
     "origin": "retrospective_import"
+  },
+  {
+    "kind": "retrospective_assessment",
+    "version": "0.6.0",
+    "payload": {
+      "observation": "NA development run 258786fbcdf8: pb-0188 vehicle flag true; baseline served 336, objective B served 317; both 16 vehicles, both eight starts. Local insertion prefers already active routes, a plausible cause, not isolated causally.",
+      "source_archive_sha256": "d74aa1554015a4bc7e90c78dbd5303cec71908382cd600ac68c4f007d4b6ac64",
+      "case_result": {
+        "case_id": "pb-0188",
+        "split": "na_train",
+        "stops": 601,
+        "artifact_sha256": "947270c93095ad5b98bfb3fe1e3f5037f79ea78eac84fc29c5665f68b324d8c6",
+        "historical_baseline": {
+          "served_count": 336,
+          "unserved_count": 265,
+          "used_vehicle_count": 16,
+          "total_travel_seconds": 287915,
+          "all_served": false,
+          "objective_vector": [
+            265,
+            16,
+            287915
+          ],
+          "algorithm_seconds": 4.69389241799999,
+          "attempts": 8,
+          "insertion_trials": 1025512,
+          "time_limit_reached": false,
+          "budget_seconds": 5.0,
+          "within_budget": true
+        },
+        "minimize_vehicles": true,
+        "status": "VERIFIED_PAIR",
+        "priority": [
+          "unserved_count",
+          "used_vehicle_count",
+          "total_travel_seconds"
+        ],
+        "comparison": "REGRESSED",
+        "baseline": {
+          "served_count": 336,
+          "unserved_count": 265,
+          "used_vehicle_count": 16,
+          "total_travel_seconds": 287915,
+          "all_served": false,
+          "objective_vector": [
+            265,
+            16,
+            287915
+          ],
+          "algorithm_seconds": 4.860619836000069,
+          "attempts": 8,
+          "insertion_trials": 1025512,
+          "time_limit_reached": false,
+          "budget_seconds": 5.0,
+          "within_budget": true
+        },
+        "objective_b": {
+          "served_count": 317,
+          "unserved_count": 284,
+          "used_vehicle_count": 16,
+          "total_travel_seconds": 293379,
+          "all_served": false,
+          "objective_vector": [
+            284,
+            16,
+            293379
+          ],
+          "algorithm_seconds": 4.600618378000036,
+          "attempts": 8,
+          "insertion_trials": 1028019,
+          "time_limit_reached": false,
+          "budget_seconds": 5.0,
+          "within_budget": true
+        },
+        "execution_order": [
+          "objective_b",
+          "baseline"
+        ],
+        "wall_seconds": 9.551813712000012
+      },
+      "proposed_next": "Coverage-first initialization and independently verified lexicographic incumbent preservation; paired counted and wall budgets."
+    },
+    "key": "local-source:258786fbcdf8",
+    "run_id": "258786fbcdf8",
+    "iteration": null,
+    "origin": "retrospective_import"
   }
 ]

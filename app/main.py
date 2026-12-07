@@ -7,7 +7,7 @@ from typing import Literal
 from app.harness import ROOT,run,config,read,state
 
 from app.problem import load_real_splits
-from app import journal, dataset_profile as dp, fleet_experiment as fe, fleet_selection as fs, objective_experiment as oe
+from app import journal, dataset_profile as dp, fleet_experiment as fe, fleet_selection as fs, objective_experiment as oe, local_experiment as le
 from contextlib import asynccontextmanager
 
 @asynccontextmanager
@@ -19,6 +19,7 @@ async def lifespan(app):
     fe.recover(ROOT)
     fs.recover(ROOT)
     oe.recover(ROOT)
+    le.recover(ROOT)
     yield
 app=FastAPI(title='Scientific Logistics Harness',version=journal.VERSION,lifespan=lifespan); lock=threading.Lock(); active=None
 class Request(BaseModel):
@@ -48,7 +49,7 @@ def export_journal(format:Literal['jsonl','md']='md',run_id:str|None=None):
 @app.post('/journal/reviews',status_code=201)
 def add_review(review:Review):
     target=next((e for e in journal.events(ROOT) if e['seq']==review.event_seq),None)
-    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted','fleet_baseline_finished','fleet_baseline_failed','fleet_baseline_interrupted','selection_decision','selection_failed','selection_interrupted','selection_frozen','objective_finished','objective_failed','objective_interrupted'):
+    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted','fleet_baseline_finished','fleet_baseline_failed','fleet_baseline_interrupted','selection_decision','selection_failed','selection_interrupted','selection_frozen','objective_finished','objective_failed','objective_interrupted','local_finished','local_failed','local_interrupted'):
         raise HTTPException(404,'Reviewable journal event not found')
     if not review.reviewer.strip() or not review.rationale.strip(): raise HTTPException(422,'Reviewer and rationale are required')
     journal.append(ROOT,'human_review',review.model_dump()|{'target_version':target['version'],'scientific_gate_unchanged':True},run_id=target['run_id'],iteration=target['iteration'],version=target['version'],origin='human')
@@ -309,3 +310,51 @@ def download_objective(rid:str):
             if f.is_file() and not f.name.endswith('.tmp'):z.write(f,f.relative_to(p))
         rows=journal.events(ROOT,rid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
     buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="objective_{rid}.zip"'})
+
+
+class LocalRequest(BaseModel):
+    scope:Literal['controlled','regression','na_validation','na_development']='controlled'
+    mode:Literal['wall','evaluations']='evaluations'
+    limit:float=Field(default=10000,gt=0,le=5000000)
+    seeds:list[int]=Field(default_factory=lambda:[42],min_length=1,max_length=5)
+    accept_noncommercial:bool=False
+
+@app.get('/fleet/local/readiness')
+def local_readiness():return le.readiness(ROOT)
+
+@app.get('/fleet/local/runs')
+def local_runs():return [dp.read(p) for p in sorted((ROOT/'local_runs').glob('*/status.json'),key=lambda p:p.stat().st_mtime,reverse=True)]
+
+@app.post('/fleet/local/runs',status_code=202)
+def start_local(req:LocalRequest):
+    global active
+    if (req.mode=='wall' and not .5<=req.limit<=180) or (req.mode=='evaluations' and (req.limit!=int(req.limit) or req.limit<100)) or len(set(req.seeds))!=len(req.seeds) or any(not 0<=s<=100000 for s in req.seeds):raise HTTPException(422,'Invalid budget or seeds')
+    with lock:
+        if active and active.is_alive():raise HTTPException(409,'One experiment at a time')
+        if req.scope!='controlled':
+            if not req.accept_noncommercial:raise HTTPException(422,'Review and accept dataset license first')
+            ready=le.readiness(ROOT)
+            if not ready['ready']:raise HTTPException(422,ready.get('error','Frozen NA files missing'))
+        rid=uuid.uuid4().hex[:12];p=le.folder(ROOT,rid);p.mkdir(parents=True)
+        dp.atomic(p/'status.json',{'run_id':rid,'phase':'queued','done':False,'processed':0,'total':0,'results':[]})
+        active=threading.Thread(target=le.run,args=(ROOT,rid,req.scope,req.mode,req.limit,req.seeds),daemon=True);active.start();return {'run_id':rid}
+
+def local_folder(rid):
+    try:p=le.folder(ROOT,rid)
+    except ValueError:raise HTTPException(404)
+    if not (p/'status.json').is_file():raise HTTPException(404)
+    return p
+
+@app.get('/fleet/local/runs/{rid}')
+def get_local(rid:str):return dp.read(local_folder(rid)/'status.json')
+
+@app.get('/fleet/local/runs/{rid}/download')
+def download_local(rid:str):
+    p=local_folder(rid)
+    if not dp.read(p/'status.json').get('done'):raise HTTPException(409,'local run active')
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+        for f in p.rglob('*'):
+            if f.is_file() and not f.name.endswith('.tmp'):z.write(f,f.relative_to(p))
+        rows=journal.events(ROOT,rid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
+    buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="local_{rid}.zip"'})
