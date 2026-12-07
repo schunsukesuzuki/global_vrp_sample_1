@@ -1549,5 +1549,143 @@
     "run_id": "9e8bdee979a3",
     "iteration": null,
     "origin": "retrospective_import"
+  },
+  {
+    "version": "0.4.3",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_archive": "fleet_598335b89638.zip",
+      "archive_sha256": "804d7e4ac29ebd4dee6291bc586c26f869731e1420fb3eedc3e6a32779b08abf",
+      "note": "Retrospective summary of supplied evidence; not a contemporaneous experiment event. Freeze was reported by user on Mac, file itself not provided.",
+      "summary": {
+        "status_counts": {
+          "VERIFIED_ALL_SERVED": 44,
+          "VERIFIED_PARTIAL": 40
+        },
+        "verified_nonempty": 84,
+        "verified_all_served": 44,
+        "budget_pass": 49,
+        "case_count": 84,
+        "total_wall_seconds": 234.46281456399993,
+        "next_direction": "Review per-case feasibility, coverage, runtime and support before v0.5. These are exploratory results; freeze a new evaluation protocol before model comparison."
+      }
+    },
+    "key": "objective-b-source:598335b89638",
+    "run_id": "598335b89638",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.5.0",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_archive": "selection_b430a82b82f5.zip",
+      "archive_sha256": "e0441fe3f3860718999c3043b0da17fd30622cc6e55bf3b8aeb427abf7bcef0c",
+      "note": "Retrospective summary of supplied evidence; not a contemporaneous experiment event. Freeze was reported by user on Mac, file itself not provided.",
+      "summary": {
+        "eu_holdout": {
+          "planned": 27,
+          "included": 27,
+          "excluded_unsupported": 0,
+          "blocked": 0,
+          "types": {
+            "cvrp": 21,
+            "cvrptw": 6
+          },
+          "sizes": {
+            "50–99": 3,
+            "1–49": 5,
+            "100–200": 4,
+            "201+": 15
+          },
+          "source_fleet_flag": {
+            "False": 24,
+            "True": 3
+          },
+          "proven_all_served_infeasible": 5,
+          "or_status_counts": {
+            "VERIFIED_ALL_SERVED": 15,
+            "VERIFIED_PARTIAL": 12
+          },
+          "visits": 33085,
+          "served": 27714,
+          "within_budget": 14,
+          "max_stops": 3055,
+          "coverage_fraction": 0.8376605712558561,
+          "algorithm_seconds_median": 0.17450812499998847,
+          "algorithm_seconds_max": 5.000251085999992,
+          "wall_seconds_total": 86.73919420700015
+        },
+        "na_train": {
+          "planned": 46,
+          "included": 46,
+          "excluded_unsupported": 0,
+          "blocked": 0,
+          "types": {
+            "cvrp": 43,
+            "cvrptw": 3
+          },
+          "sizes": {
+            "50–99": 6,
+            "1–49": 3,
+            "201+": 34,
+            "100–200": 3
+          },
+          "source_fleet_flag": {
+            "False": 45,
+            "True": 1
+          },
+          "proven_all_served_infeasible": 5,
+          "or_status_counts": {
+            "VERIFIED_ALL_SERVED": 25,
+            "VERIFIED_PARTIAL": 21
+          },
+          "visits": 33600,
+          "served": 28600,
+          "within_budget": 29,
+          "max_stops": 2380,
+          "coverage_fraction": 0.8511904761904762,
+          "algorithm_seconds_median": 1.1251758964999965,
+          "algorithm_seconds_max": 5.000204709999991,
+          "wall_seconds_total": 116.62114492799986
+        },
+        "na_validation": {
+          "planned": 11,
+          "included": 11,
+          "excluded_unsupported": 0,
+          "blocked": 0,
+          "types": {
+            "cvrp": 10,
+            "cvrptw": 1
+          },
+          "sizes": {
+            "1–49": 1,
+            "50–99": 1,
+            "201+": 9
+          },
+          "source_fleet_flag": {
+            "False": 11
+          },
+          "proven_all_served_infeasible": 4,
+          "or_status_counts": {
+            "VERIFIED_PARTIAL": 7,
+            "VERIFIED_ALL_SERVED": 4
+          },
+          "visits": 9669,
+          "served": 7478,
+          "within_budget": 6,
+          "max_stops": 2303,
+          "coverage_fraction": 0.7733995242527666,
+          "algorithm_seconds_median": 1.9718417919999922,
+          "algorithm_seconds_max": 5.0002220859999795,
+          "wall_seconds_total": 31.10247542899991
+        }
+      },
+      "gate_pass": true
+    },
+    "key": "objective-b-source:b430a82b82f5",
+    "run_id": "b430a82b82f5",
+    "iteration": null,
+    "origin": "retrospective_import"
   }
 ]

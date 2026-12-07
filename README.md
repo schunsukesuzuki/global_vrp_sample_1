@@ -1,10 +1,14 @@
-# Global Logistics Scientific Harness v0.5 — Fleet Dataset Selection & Frozen Protocol
+# Global Logistics Scientific Harness v0.6 — Objective B
 
 Mac Studio 64GB / Apple Silicon. Docker Compose + JAX/Flax EARLI-inspired + PyVRP + closed-loop journal; optional MLX/E2B. No synthetic fallback, no automatic constraint relaxation. The legacy solver and NN are unchanged. Fleet-v2 has a separate constructive OR baseline and verifier.
 
+## v0.6 — conditional lexicographic objective
+
+See [UPGRADE_v0.6.md](UPGRADE_v0.6.md) and [docs/objective_b.md](docs/objective_b.md). Section 00d runs five synthetic oracle cases, then paired comparisons on frozen NA validation or NA development. Reuses the exact v0.5 manifest and source OR evidence. No EU routes are accessed. The old OR code remains byte-identical for provenance checks. No NN retraining, PyVRP change or global-optimality claim. Actual real-data run is pending on the Mac.
+
 ## v0.5 — selection and freeze
 
-**[UPGRADE_v0.5.md](UPGRADE_v0.5.md)** and **[docs/fleet_selection.md](docs/fleet_selection.md)**. Reuse the v0.4.2 profile and run the unchanged OR baseline on all 84 candidates at 5 seconds/case, seed 42 (reuse a qualifying completed local run). The fixed metadata assignment is NA train 46 / NA validation 11 / EU exploratory holdout 27 before technical exclusions. Section 00c audits all OR evidence with independent replay and freezes one manifest only after human approval. No selection by achieved coverage, travel, or runtime. No NN, Objective B, PyVRP, legacy importer or fleet OR changes. EU is exposed and is not a blind test set. Actual all-case OR and selection are pending on the Mac. The 8-case smoke run 9e8bdee979a3 is recorded retrospectively.
+**[UPGRADE_v0.5.md](UPGRADE_v0.5.md)** and **[docs/fleet_selection.md](docs/fleet_selection.md)**. Reuse the v0.4.2 profile and run the unchanged OR baseline on all 84 candidates at 5 seconds/case, seed 42 (reuse a qualifying completed local run). The fixed metadata assignment is NA train 46 / NA validation 11 / EU exploratory holdout 27 before technical exclusions. Section 00c audits all OR evidence with independent replay and freezes one manifest only after human approval. No selection by achieved coverage, travel, or runtime. No NN, Objective B, PyVRP, legacy importer or fleet OR changes. EU is exposed and is not a blind test set. Historical release description: all-case OR and selection were subsequently completed on the Mac. The 8-case smoke run 9e8bdee979a3 is recorded retrospectively.
 
 ## v0.4.3 — verified heterogeneous OR baseline
 

@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "files": {
     "Dockerfile": "9044c14e1b7df12afed43d8519a5398146e9c7e35b82be6eaa20d07bbb381bf5",
     "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11,9 +11,13 @@
     "app/fleet_selection.py": "0445f7cf74c49a91fb00266fe22941aec2b72d2000aaea4e83f1cdb3f9e765f8",
     "app/fleet_verify.py": "29a0300f74362ca1631b27dd33e0e6c084dc6530142b3a0675489a1ac4c8a32b",
     "app/harness.py": "109355528a7f810c78b3448ad8de45ed1b2720b5ce0b8ce76d2fa6c6c1d9601c",
-    "app/history_seed.json": "1de9d1d26f2445065449e79eb985ac89d60c2a7cede94e65800744e76e53397b",
-    "app/journal.py": "7513a6aeb4837c29957849aa30ac6c3700f7fc7a12b2df82dfdeef904d201aea",
-    "app/main.py": "ef11758b49d57398238e0b87012ef0256c246cfe68cc5dc6e064b523c89f81a5",
+    "app/history_seed.json": "cf59e2eb4a9be489402d99aabf172d4b8e5da3855f2650504f1eefb413773cba",
+    "app/journal.py": "dd0f2e2e17a4a76a4011168f2e7a265d83fc07b3576a8141fb80206c8ea5a960",
+    "app/main.py": "49029473d76bb30368996b7a3b0d8a7722561b67b04429d39ac668d43c8edf52",
+    "app/objective_controls.py": "8b999014846fdbc80a2f0c7db26ebc70e2bf14d8b3e1095e8c0b87ab9bd2fe8f",
+    "app/objective_eval.py": "b43a159a89fd97eddde88bcab4c1a03a32e6c2bbb8365d54ef8ca0552526837b",
+    "app/objective_experiment.py": "0245315a7c5d3a1ed9a3f8630083de839f6baef7074fa98b994f198df671a788",
+    "app/objective_solver.py": "9ef2328a67022e0c0c02c4c54370b0aa249864c4050fe445c5a4255f35cc71ea",
     "app/preflight.py": "539d9fcdd6d55ad64bbacb84c685a00ade2280b420bc56f5afa52d1614b4bd00",
     "app/problem.py": "ee0294773038582f11e3c81a706e8a77cb98416906a97b807fd01c25c7412a6d",
     "app/profile_baseline.json": "c8ac719b7069552806fd198ce67a24a3108531c159819266b72a312e82dbb892",
@@ -29,6 +33,7 @@
     "docs/fleet_schema.md": "e39908b3cdf94b6f748a81309036455cbc473491ab906f7881384dec50535363",
     "docs/fleet_selection.md": "6c0287739eb2a6df2582f66619adb57fd0cf088ef72e0ceba563037869d2e674",
     "docs/gcp.md": "2868a857c45516ac7d7b7e362fcbd6133cabdef68d41bace825ed8735435454b",
+    "docs/objective_b.md": "24754f8bb292ba7bd8f6db8d670455628e1e5b19ba00f981efaf4482dd529547",
     "docs/problem_validity.md": "4a3446332fded2d6aefe334f7a6bb32bc75c56496e91038b55e96d9460ae40ab",
     "docs/real_data.md": "3abeef325cbc4d919dab8a57d0f7fafa8804f843be41f72f124e6615c1f35334",
     "docs/validation.md": "85d78ed0a0f0892d38dd69ec3d691d45765db903dae510b48855cdf4b025108b",
@@ -36,10 +41,11 @@
     "frontend/nginx.conf": "fb8556503959f53420dcc6cb58831a91dd6e57ac0119696e130e6600eadf4f80",
     "frontend/package.json": "e3803303e653e562e45588dec16c0fd99b82d856e2e38ff9f0c53cda7029ea9c",
     "frontend/src/Fleet.jsx": "dfa1e9b220de58fe632c4c508d8e02c008f15d1db80fbfbb97d5d92ec77501f5",
-    "frontend/src/Journal.jsx": "a35af0eeeb386060fa158149aeef80b7ef913212569ac3f66891afbf3ac96e2f",
+    "frontend/src/Journal.jsx": "5545c94dca06809885b64551201ffd3ce571fcba5c9830b70f67be7db7933c30",
+    "frontend/src/Objective.jsx": "d51051fcdcaea8d98da1e0ababf754d2d2a78b51ffa44bc778d7ec39f23b1e82",
     "frontend/src/Profile.jsx": "0a9c31e230455d96b08b3fd7f7ee46244686c255697efe2f52f964aef3216ed7",
     "frontend/src/Selection.jsx": "311e0609cec849dd7c6206154c7163656d320c360ae206dc666bfa84b1470c40",
-    "frontend/src/main.jsx": "187dea1781d5629a63034355e4c92fa038c5f07a10a369936de3fbe0af002d02",
+    "frontend/src/main.jsx": "80228ff4272571c6ce442d9c1438e2241094e36bd637cf14d7ed7dccd1a10bbc",
     "frontend/src/style.css": "4d7d8a47d027e69651ac7975c7d973f2d71d1f51a0f7ace8a55299d73554d121",
     "requirements.txt": "10e15db289e28b633f19d55dee9819ea48cf92276e33d534be6dc2a5cde44638",
     "scripts/import_routific.py": "f12a2f6f73efc43020a59be6263747b4fa56537104e6097da4e94ac532f5bb19",
@@ -52,7 +58,8 @@
     "tests/test_fleet_or.py": "73ed54f4e989b562bc18d2512ea0a5fa34f7968e4d39120f2e2e8c9828e2df24",
     "tests/test_fleet_schema.py": "713b50e3f549fdca7f662a3b63dcb55fc3ff2a97ae9d4cee95631adc5fc61494",
     "tests/test_fleet_selection.py": "248a6634258d3f365277edb5bea7514541b4e62eb57b16b3243c634d9cfe6b39",
-    "tests/test_journal.py": "730c9774f4b7ef1c865b130ac9623f608f9c735243f20a11c8d5d194740522ce",
+    "tests/test_journal.py": "dea6ce333080a5e45e97d1298e4f2d5e3d9c33bd0b4ac433032e35ece98b9e6f",
+    "tests/test_objective_b.py": "94336114b7746a9817b1836ff7f672034a36514870ad0942f2038ef8fe6f6850",
     "tests/test_preflight.py": "99e7ab981aff346b529e86eca570bf249c6831130c31f638d3af556c9a00203a",
     "tests/test_problem.py": "5811892b01e92cd35670a3fe7e1d046973dce2b728e8ca06089cd5a2154cdcf2",
     "tests/test_real_data.py": "f0a4e096721779230514f224d1bb99446c276144f0130cbfbc4d5fb596c3bd02",
@@ -60,5 +67,5 @@
     "worker/main.py": "e0b98798a9e816a0c6e693fb196882029742ff56deaa9fd1939e582aa4892610",
     "worker/policy.py": "852c19fcc28a60e9747c1059aeed8cf2d5eeabed24c2727733110e6cca3c7b48"
   },
-  "build_sha256": "ebfda4ee7100fd45adf6ebe34d544dca50d9b880e354a4e5650ec98ea9543577"
+  "build_sha256": "2e158693406ce8dbc443787915e3eb16a26f47ff95325ead8846cc511d320ff3"
 }

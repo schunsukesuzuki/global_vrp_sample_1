@@ -7,7 +7,7 @@ from typing import Literal
 from app.harness import ROOT,run,config,read,state
 
 from app.problem import load_real_splits
-from app import journal, dataset_profile as dp, fleet_experiment as fe, fleet_selection as fs
+from app import journal, dataset_profile as dp, fleet_experiment as fe, fleet_selection as fs, objective_experiment as oe
 from contextlib import asynccontextmanager
 
 @asynccontextmanager
@@ -18,6 +18,7 @@ async def lifespan(app):
     dp.recover(ROOT)
     fe.recover(ROOT)
     fs.recover(ROOT)
+    oe.recover(ROOT)
     yield
 app=FastAPI(title='Scientific Logistics Harness',version=journal.VERSION,lifespan=lifespan); lock=threading.Lock(); active=None
 class Request(BaseModel):
@@ -47,7 +48,7 @@ def export_journal(format:Literal['jsonl','md']='md',run_id:str|None=None):
 @app.post('/journal/reviews',status_code=201)
 def add_review(review:Review):
     target=next((e for e in journal.events(ROOT) if e['seq']==review.event_seq),None)
-    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted','fleet_baseline_finished','fleet_baseline_failed','fleet_baseline_interrupted','selection_decision','selection_failed','selection_interrupted','selection_frozen'):
+    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted','fleet_baseline_finished','fleet_baseline_failed','fleet_baseline_interrupted','selection_decision','selection_failed','selection_interrupted','selection_frozen','objective_finished','objective_failed','objective_interrupted'):
         raise HTTPException(404,'Reviewable journal event not found')
     if not review.reviewer.strip() or not review.rationale.strip(): raise HTTPException(422,'Reviewer and rationale are required')
     journal.append(ROOT,'human_review',review.model_dump()|{'target_version':target['version'],'scientific_gate_unchanged':True},run_id=target['run_id'],iteration=target['iteration'],version=target['version'],origin='human')
@@ -262,3 +263,49 @@ def download_selection(sid:str):
         if m and m['selection_id']==sid:z.writestr('frozen_dataset.json',__import__('json').dumps(m,ensure_ascii=False,indent=2))
         rows=journal.events(ROOT,sid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
     buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="selection_{sid}.zip"'})
+
+class ObjectiveRequest(BaseModel):
+    scope:Literal['controlled','na_validation','na_development']='controlled'
+    budget:float=Field(default=5,ge=.5,le=180)
+    seed:int=Field(default=42,ge=0,le=100000)
+    accept_noncommercial:bool=False
+
+@app.get('/fleet/objective/readiness')
+def objective_readiness():return oe.readiness(ROOT)
+
+@app.get('/fleet/objective/runs')
+def objective_runs():
+    return [dp.read(p) for p in sorted((ROOT/'objective_runs').glob('*/status.json'),key=lambda p:p.stat().st_mtime,reverse=True)]
+
+@app.post('/fleet/objective/runs',status_code=202)
+def start_objective(req:ObjectiveRequest):
+    global active
+    with lock:
+        if active and active.is_alive():raise HTTPException(409,'One experiment at a time')
+        if req.scope!='controlled':
+            if not req.accept_noncommercial:raise HTTPException(422,'Review and accept dataset license first')
+            ready=oe.readiness(ROOT)
+            if not ready['ready']:raise HTTPException(422,ready.get('error','Frozen NA files missing'))
+        rid=uuid.uuid4().hex[:12];p=oe.folder(ROOT,rid);p.mkdir(parents=True)
+        dp.atomic(p/'status.json',{'run_id':rid,'phase':'queued','done':False,'processed':0,'total':0,'results':[]})
+        active=threading.Thread(target=oe.run,args=(ROOT,rid,req.scope,req.budget,req.seed),daemon=True);active.start();return {'run_id':rid}
+
+def objective_folder(rid):
+    try:p=oe.folder(ROOT,rid)
+    except ValueError:raise HTTPException(404)
+    if not (p/'status.json').is_file():raise HTTPException(404)
+    return p
+
+@app.get('/fleet/objective/runs/{rid}')
+def get_objective(rid:str):return dp.read(objective_folder(rid)/'status.json')
+
+@app.get('/fleet/objective/runs/{rid}/download')
+def download_objective(rid:str):
+    p=objective_folder(rid)
+    if not dp.read(p/'status.json').get('done'):raise HTTPException(409,'objective run active')
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+        for f in p.rglob('*'):
+            if f.is_file() and not f.name.endswith('.tmp'):z.write(f,f.relative_to(p))
+        rows=journal.events(ROOT,rid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
+    buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="objective_{rid}.zip"'})
