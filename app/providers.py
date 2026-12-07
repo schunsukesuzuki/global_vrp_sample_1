@@ -30,6 +30,7 @@ def parse_proposal(raw):
 def sandbox_candidate(code,p,seed):
     # Never execute untrusted source on host. No credentials or private data are passed.
     if not p.get('public') or os.getenv('ALLOW_PUBLIC_E2B')!='1': raise RuntimeError('public-data E2B opt-in required')
+    if p.get('data_kind')=='real_customer_derived' and os.getenv('ALLOW_ROUTIFIC_E2B')!='1': raise RuntimeError('Confirm dataset license permits external E2B processing; ALLOW_ROUTIFIC_E2B=1 required')
     if not os.getenv('E2B_API_KEY'): raise RuntimeError('E2B_API_KEY missing')
     from e2b_code_interpreter import Sandbox
     sb=Sandbox.create(timeout=120,allow_internet_access=False)

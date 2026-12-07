@@ -1,0 +1,7 @@
+.env
+.venv*
+artifacts
+data
+frontend
+.git
+**/__pycache__

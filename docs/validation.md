@@ -1,13 +1,18 @@
-# Validation record (generation environment)
+# v0.2 Validation record
 
-- Python `compileall`: passed for app, worker, scripts, tests.
-- `python -m pytest -q tests`: 6 passed, 1 skipped.
-  - verifier accepts feasible routes and rejects missing/duplicate/invalid visits, capacity and time-window violations
-  - exact enumeration on tiny case
-  - LLM proposal schema parsing
-  - Routific converter on a fabricated schema fixture (not actual dataset)
-  - harness integration using a clearly identified fake solver, real verifier, saved evidence, GeoJSON, PNG and AIOps output
-  - PyVRP adapter test skipped: PyVRP is not installed and dependency retrieval did not succeed in this environment
-- Compose YAML parsed successfully; shell scripts supplied. Docker engine unavailable; no image build or Compose startup test. Frontend dependencies unavailable; React build untested.
-- Apple Silicon / Metal, Flax/Optax policy training and Orbax restoration, MLX model inference, E2B credentials and sandbox network, real dataset import, and actual AWS/GCP deployments were not run. No performance results claimed.
-- The first real verification on Mac should be `bash scripts/native_setup.sh`, then `docker compose run --rm api python -m pytest -q tests`, then demo, Metal mode, Agent mode. Do not interpret a successful mock integration as optimization performance.
+- Python compileall: passed for app, worker, scripts, tests.
+- pytest: 12 passed, 1 skipped (PyVRP not installed). Includes fail-closed dataset loading, source split leakage rejection, exact matrix preservation, scalar capacity conversion, open-end matrix semantics, independent real-split orchestration with mock worker/solver, original verification tests. Fixtures are fabricated to validate schema/logic only, not real datasets or solver quality.
+- Official Routific README, standard contract, schema and manifest verified via public web sources. GitHub binary download from generation environment failed; real source data not retrieved, actual compatible counts/import not verified.
+- Docker / PyVRP / frontend build / native CPU or GPU / E2B / MLX integration not run here. Previous v0.1 CPU smoke + integration succeeded on user's Mac, but v0.2 must be tested separately. macOS 14.5 Metal backend observed input mutation; CPU default, optional MPS requires passing numerical tests.
+- No performance claims; no deployment claims.
+
+
+## v0.4 Gate 0
+See [Problem Validity](problem_validity.md). Run `python -m pytest -q` with requirements installed. The new suite tests assignment lower bound against enumeration, asymmetric/nonmetric travel, source mismatch, explicit objective acknowledgement, leakage, blocked orchestration, audit-only and local importer/exclusion. Tests use fabricated fixtures only.
+
+## v0.4.1
+Tests include full inventory with fabricated raw gzip fixtures, partial downloads, unsupported types/fleets, optional vs mandatory visits candidate pools, raw/normalized demand mismatch, persistent per-case events, interruption and API download/review lifecycle. No real-source full profiling, actual Docker/Vite build, JAX/OR integration or live network test in this release.
+
+## v0.4.2
+
+46 passed, 1 skipped in local pytest (fixtures; PyVRP integration unavailable). New tests include mixed scalar/named quantities, partial capacity, capacity proof, preservation of unknown extensions and precedence, independent matrix/vehicle tampering, >200 visits, compressed artifact recovery, journal append, hash-paired baseline comparison. The actual 264 original gzip files were not supplied; no actual v0.4.2 coverage improvement has been measured. Docker/React build on Mac remains to be verified. OR, NN, E2B, MLX and Objective B execution remain unchanged.

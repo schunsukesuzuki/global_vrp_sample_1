@@ -1,95 +1,76 @@
-# Global Logistics Studio
-## Scientific Harness for Global Logistics Optimization — v0.1 PoC
+# Global Logistics Scientific Harness v0.4.2 — Heterogeneous Fleet Schema & Semantic Validation
 
-Wismettac向けの研究開発デモ。VRPTWのNN＋OR、独立した数理評価、AIによる候補アルゴリズム変更、実験証跡・地域別検証・VLM説明・AIOps提案を一つの環境で扱います。Mac Studio 64GB / Apple Silicon を想定。
+Mac Studio 64GB / Apple Silicon. Docker Compose + JAX/Flax EARLI-inspired + PyVRP + closed-loop journal; optional MLX/E2B. This release adds **Gate 0 before any learning or optimization**. No synthetic fallback, no automatic constraint relaxation. The existing solver and NN are unchanged.
 
-**現時点の検証範囲**: Python構文チェックとローカル単体テストのみ。Docker、PyVRP実ソルバー、E2B API、Mac Metal/MLX実機は本生成環境で未実行。依存関係のインストールや実機での調整が必要な可能性があります。モデル重み・実データ・APIキーは同梱していません。EARLI-inspiredの縮小実装でありNVIDIA原著の完全再現ではありません。
+## v0.4.2 — fleet-v2 representation audit
 
-## 1. 最短起動（APIキー不要）
+**[UPGRADE_v0.4.2.md](UPGRADE_v0.4.2.md)** and **[docs/fleet_schema.md](docs/fleet_schema.md)**. Full pinned-manifest re-profile with an independent roundtrip audit. Per-vehicle endpoints, capacity dimensions, shifts, visit demands, windows, precedence and original asymmetric matrix are preserved, including cases beyond 200 stops. The uploaded v0.4.1 profile `08978dad1ae5` is the fixed comparison baseline, paired by revision and raw gzip SHA256. No OR/NN implementation changes, no selected data split, no objective B implementation. Fleet-v2 artifacts are never active solver inputs. Report ZIP excludes potentially large case gzip files; they remain in the host artifacts directory. Actual 264-case re-profile must run on the Mac.
 
-前提: Docker Desktop (Apple Silicon), Docker Compose v2。ZIPを展開し、ルートで実行。
+## v0.4.1 — profile before selecting datasets
 
-```sh
-cp .env.example .env
-mkdir -p artifacts data/NA data/EU
-docker compose up --build
+**[UPGRADE_v0.4.1.md](UPGRADE_v0.4.1.md)**: preserve existing datasets, artifacts, `.env` and `.venv-metal`. Start Compose; choose **00 / Dataset profiling** and run a full pinned-manifest inventory after reviewing the license. No native worker required. Raw and converted constraint distribution, mathematical bounds, objective B draft and candidate pools are saved and reviewable. No dataset or solver change. See **[docs/dataset_profiling.md](docs/dataset_profiling.md)**. Actual full source inventory has not been run during release creation; test fixtures only.
+
+## 1. v0.4 inherited Gate 0 / audit
+
+See **[UPGRADE_v0.4.md](UPGRADE_v0.4.md)** for copy/paste commands that preserve `.env`, `.venv-metal`, real data, and `artifacts/`. Use the new **Gate 0 / Audit only** mode before launching the native worker. Review the objective warning, mathematical bounds, raw-source checks, dataset profiles and split checks. If any blocker is present, no OR, JAX, LLM or E2B execution occurs. Audit-only results can be exported and reviewed in the journal. The Run button can also record a missing dataset failure.
+
+## 2. Real data and new source cache
+
+Source: https://github.com/routific/route-quality-benchmark/tree/main/datasets/public-benchmark (Routific customer-derived, geomasked coordinates and modeled OSRM travel seconds, not GPS actuals). License CC BY-NC 4.0; OSM attribution under ODbL. Confirm the terms for your intended use, including recruitment/employer demonstration and any external processing. No original data are bundled. Prior normalized data alone cannot verify source conversion. Reimport using the v0.4 importer to cache raw gzip files. A new cohort may explicitly exclude mathematically proven infeasible cases:
+
+```bash
+python3 -m scripts.import_routific --accept-noncommercial \
+  --revision ab0f89e0b24c00d5888379c8bdf81e4626b3bf6c \
+  --exclude-proven-infeasible
 ```
 
-http://localhost:5173 を開く。`Demo / OR + heuristic` を選び Run experiment。FastAPI Swagger は http://localhost:8000/docs 。初回の依存インストールにはネット接続が必要。合成のChicago周辺・Düsseldorf周辺データを使用し、北米validationとEU holdoutを分ける。デモではNN・E2B・基盤モデルは呼ばない。APIキー不要の比較基準モード。停止: `docker compose down`。
+Defaults remain 2 NA train / 2 NA validation / 2 geographic Europe holdout. The revision is pinned to the previous evidence. Selection by size/compatibility is not representative; full dataset-selection redesign is deferred. Original fleet-minimization is **not** reproduced. Acknowledge travel-only objective explicitly in the UI if appropriate; no override of mathematical or source blockers. Necessary conditions do not prove feasibility. No holdout optimization feedback is sent to the proposal loop, but already-inspected EU cases are exploratory. See **[docs/problem_validity.md](docs/problem_validity.md)** for the proof assumptions, statuses and artifact descriptions.
 
-## 2. Macネイティブ JAX / Metal（EARLI-inspired）
+## 3. Native JAX worker (CPU default, Metal experimental)
 
-Docker内ではMetalを直接使用しない。別ターミナルでmacOSネイティブに起動。`uv` と Python 3.12、対応macOSが必要。
+Reuse your existing `.venv-metal` in the same project path. CPU has passed your previous smoke and integration run; your macOS 14.5 / jax-metallib 0.9.4.5 / JAX 0.9.2 exhibited an input-immutability failure on Metal. v0.2 retains jax-metallib as an optional backend but defaults to CPU. Do not enable MPS unless its full numerical gate passes in your environment. Fresh installation only: `bash scripts/native_setup.sh` (requires uv, may build jax-metallib). Existing env:
 
-```sh
-# .env の WORKER_TOKEN を長いランダム値に変更してから実行
-# 例: openssl rand -hex 32
-bash scripts/native_setup.sh
-bash scripts/start_native.sh
+```bash
+JAX_PLATFORMS=cpu .venv-metal/bin/python -m scripts.metal_smoke
+JAX_PLATFORMS=cpu bash scripts/start_native.sh
 ```
 
-`native_setup.sh` は jax-metallib、Flax、Optax、Orbaxを独立venvに導入し、実機Metal smoke（JIT、scan、grad、vmapを含むRL、categorical、checkpoint restore）を実行する。`metal-resolved.txt` に解決済みバージョンを保存。動作環境の依存関係はここで固定し、既存JAX環境と混在させない。失敗した場合はGitHub/PyPIの対応バージョンを確認。CPU参照を試す場合は `JAX_PLATFORMS=cpu bash scripts/start_native.sh` と明示し、Metal実行とは区別する。
+Separate terminal: `curl -s http://localhost:8100/health | python3 -m json.tool`. In UI select `Real data / EARLI-inspired (CPU or Metal)`. The worker now receives only the actual NA training split via `/train` (new API; restart old worker!). EU is independently evaluated for EARLI even when not selected. EU results are not fed back into the proposal loop during that run. Inspecting EU and rerunning repeatedly undermines holdout independence. Learning is limited by the number of real training cases and episode budget. Original EARLI population GA is not reproduced: only the best feasible learned warm start goes to PyVRP ILS.
 
-```sh
-curl http://localhost:8100/health
-```
+Optional experimental GPU validation: `JAX_PLATFORMS=mps .venv-metal/bin/python -m scripts.metal_smoke`; failure means do not use MPS. Native worker binds 0.0.0.0 to permit Docker connection; protect with firewall and strong unique WORKER_TOKEN.
 
-backendが `mps` であることを確認し、Composeを `.env` 更新後に再作成する。UIの `Metal / EARLI-inspired` を選ぶ。RLのepisodesは12（smoke用。科学的比較は増やす）、budgetはJITを含むため最初は30～120秒程度を試す。短い予算ではwarm-startが棄却されても正常。Orbax checkpointは `artifacts/<run_id>/checkpoint/` に書く。JAXワーカーのGPUはMLXと共有されるため、最初はLLMを立ち上げず検証する。
+## 4. Optional MLX/E2B (after real-data OR/EARLI validation)
 
-## 3. E2B + open models / MLX
+Only if dataset terms permit your processing, explicitly set `ALLOW_PUBLIC_E2B=1`, `ALLOW_ROUTIFIC_E2B=1`, and a new `E2B_API_KEY` in `.env` (no spaces around `=`). Agent execution is cloud-based; the dataset can leave your Mac. Leave these flags disabled otherwise. Do not use private business data. LLM/VLM model identifiers are configurable.
 
-公開データだけをE2Bに送信することを明示的に許可する。E2Bはクラウドで実行されるため、完全オフラインではない。APIキーと利用料金が必要。業務データは送信しない。ローカル基盤モデルはMetal/MLXで推論する。
-
-`.env` の `E2B_API_KEY`、`ALLOW_PUBLIC_E2B=1`、`LLM_MODEL`、`VLM_MODEL` を設定。モデルIDは候補であり利用可能なMLX形式に変更可能。API認証を使う場合は `LLM_API_KEY` / `VLM_API_KEY` を設定。
-
-```sh
+```bash
 uv venv --python 3.12 .venv-mlx
 uv pip install --python .venv-mlx/bin/python mlx-openai-server
-# それぞれ別ターミナル
+# separate terminals
 bash scripts/start_mlx.sh llm
 bash scripts/start_mlx.sh vlm
-# .env を読み直す
-# 既存コンテナ停止の必要はない
+# after .env changes
 docker compose up -d --build --force-recreate
 ```
 
-`curl http://localhost:8081/v1/models` と `curl http://localhost:8082/v1/models` で確認。実際のserved model IDと.envを一致させる。モデルダウンロードにはディスクと通信が必要。メモリ不足なら8B等へ下げるか、手動で不要プロセスを停止する。ネイティブAPIはDockerから到達できるよう0.0.0.0にbindするため、Macのファイアウォールで外部接続を制限すること。
+Check /v1/models on localhost ports 8081/8082; match actual served model IDs. In UI choose Agent, budget 60–120 sec and 1–2 iterations. The agent changes only the initializer, not the frozen evaluator. E2B startup time counts toward optimization budget. MLX and E2B are unchanged integration paths from v0.1 except the new dataset permission flag, and remain unverified here.
 
-UIで `Agent / Metal + E2B + LLM/VLM`、初期budget 60–120秒、Agent iterations 1–2、RL episodes 12–50。Agentは公開NAケースの結果と差分をLLMに渡し、候補生成関数を提案、E2Bで各ケースを隔離実行する。E2B起動時間込みのため短いbudgetでは不利。失敗時は棄却として記録、別のローカル実行へ黙ってフォールバックしない。VLMは選択後のEU地図と定量結果を説明する。モデル設定やキー不足のエラーも明示する。
+## 5. Closed-loop development journal (new in v0.3)
 
-## 4. 北米・EUの実データ
+The **05 / Closed-loop development journal** section is visible even before you start an experiment. Startup imports the two supplied v0.1/v0.2 evidence summaries once, and backfills any other completed local runs from existing status.json files. Imported events are labelled `retrospective_import` and do not pretend that an original hypothesis was observed. Original ZIPs remain separate; the imported summary contains hashes, not copies of raw data or checkpoints.
 
-同梱デフォルトは**合成データ**。実データはユーザー側で取得し、Routificの匿名化公開ベンチマークから単一デポ・同質車両・単一容量・単一時間窓・最大200配送先の厳格な部分集合を取り込む。元データのライセンス CC BY-NC 4.0 に従うこと（企業内/面接用途が許容されるか確認）。OSRM行列を使用、座標は匿名化されている。元のminimize_vehiclesフラグは保存するが、今回の実験目的は総移動秒数のみであり、元ベンチマークのランキング再現ではない。
+- SQLite: `artifacts/development_history.sqlite3`, with WAL sidecars while running. The Compose bind mount preserves the database across container rebuilds. Each event is committed separately; no update/delete API. This is an application-level append-only log, not a cryptographically tamper-proof or authenticated audit system.
+- Version fingerprint and run config, protocol and dataset hashes, hypothesis, candidate and source diff hashes, per-case metrics/errors, deterministic gate, model proposal/review (Agent only), incumbent before/after, improvement vs same-run OR baseline, next direction, failure and interruption. A separate `loop_summary.json` is saved for each finished iteration. A restart marks unfinished runs interrupted instead of silently resuming.
+- Human review: click **Review direction** on a version or loop decision, enter reviewer, verdict, rationale and optional next hypothesis. The review is a new event referencing the original event ID. It cannot alter the scientific decision. Click **Use hypothesis in next run** to populate a new run plan and parent run ID. The human hypothesis is recorded, not automatically applied as a code or Agent command; the operator must select appropriate settings or make a version change.
+- Agent Mode: the next proposal receives previous NA results, the previous candidate, current incumbent, deterministic advice and the previous model's advisory review. All prompts/responses and invalid proposals are logged. EU outcomes are not provided as selection feedback. Fixed Demo/EARLI comparisons are not model-driven iterations.
+- Exports: download full history `.md` / `.jsonl` in the UI or `curl -s 'http://localhost:8000/journal/export?format=md' -o development_history.md`. Each run's evidence ZIP includes its own history. Keep `artifacts/` on upgrades; use SQLite backup or stop the API before copying the database. Keep exports separately when sharing; logs may include generated code and model responses. Do not publish them without reviewing contents/license.
+- v0.4 changes the importer/audit and preflight orchestration, not the solver, RL policy, objective or acceptance thresholds. Repeated EU cases are exploratory, not an independent confirmatory holdout. No objective improvement across different datasets can be inferred.
+- Maintain `app/journal.py` VERSION and release purpose/change list for future version bumps; preserve existing artifacts and seed keys. See `docs/closed_loop_journal.md`.
 
-```sh
-git clone --depth 1 https://github.com/routific/route-quality-benchmark.git /tmp/route-quality-benchmark
-python3 -m scripts.import_routific /tmp/route-quality-benchmark --count 3
-```
+## 6. Evidence, limitations, tests
 
-各regionの `data/NA/*.json`、`data/EU/*.json` が存在すればそれを利用。対応条件を満たさないケースはスキップ。未確認のデータセット版ではimporter調整が必要な可能性あり。独自データも同じ契約で配置可能。`app/problem.py` を参照。公開利用が承認されていない独自データは `public:false` にし、AgentではE2Bへの送信を拒否する。学習データは現版では合成NA固定。データマニフェスト・SHA256・入力スナップショットを保存する。
+Per-run evidence: dataset_manifest.json, training_inputs.json, validation_inputs.json, holdout_inputs.json, references.json, training.json, checkpoint/, each iteration's algorithm/diff/results/decision, independent EARLI EU results, spatial/VLM reports, AIOps. UI maps are coordinate-based schematics, not road geometry; no pretrained geospatial foundation model yet. Reference is exact for tiny cases or longer-budget heuristic, never a measured actual route. Fixed constraints gate; final selected vs baseline and separately EARLI on Europe. AWS/GCP delivery design remains in docs/aws.md and docs/gcp.md; not deployed.
 
-## 5. 面接デモの流れ
+`docker compose run --rm api python -m pytest -q tests`.
 
-1. Demo → OR単独・greedy warm start比較、制約とbudgetを確認。
-2. Metal → Transformerの学習とNN初期解をORに渡す。NNが常に勝つとは限らないことも示す。
-3. Agent → 反復の行をクリックし、アルゴリズム名・ソース・diff・判定・レビューを比較。
-4. EU holdout → 経路、目的関数、制約、基準解、VLM説明、AIOps提案を見る。NAの経路は各iteration詳細から表示。
-5. Evidence ZIP → 実行条件・入力・結果・Orbax・ソースを保存。最適化の性能値は実行で計算、画面には架空の改善率を埋め込まない。
-
-## 6. テスト
-
-```sh
-docker compose run --rm api python -m pytest -q tests
-```
-
-Mac smokeは `scripts/native_setup.sh`。テストの実行状況は `docs/validation.md` 。数学的条件は `app/problem.py` の独立verifier、候補採用は `app/harness.py`。評価器をAgentの変更対象に含めない。
-
-## 7. ソース構成
-
-- `app/` — FastAPI、VRPTW、PyVRP、E2B/LLMアダプタ、評価・証跡・AIOps、空間レポート
-- `worker/` — JAX/Flax/Optax REINFORCE policy、Orbax、Metal API
-- `frontend/` — React/Vite、地図模式図・比較・差分・ZIP
-- `scripts/` — ネイティブ起動、Metal smoke、実データimport
-- `docs/architecture.md` — 要件、研究設計、限界、参照資料
-- `docs/aws.md` / `docs/gcp.md` — クラウド固有の責務分離、デリバリー設計（未デプロイ）
-- `artifacts/` — 実験履歴。削除・再実行は手動。単一プロセス・単一runのPoC、サーバ再起動時の自動復旧はない。
+This generation environment could not fetch the real source files (network restriction), run Docker, or run PyVRP/JAX/MLX/E2B on your Mac. Converter tests use explicit fabricated schema fixtures; no real-data performance is claimed. Source schema/manifest/license were verified against the official public repository, but actual import success and compatible case counts must be confirmed on your Mac. See docs/validation.md and docs/real_data.md.

@@ -1,0 +1,1496 @@
+[
+  {
+    "version": "0.1",
+    "kind": "version_registered",
+    "payload": {
+      "purpose": "Synthetic end-to-end integration",
+      "source_archive": "74e5c4a3556b.zip",
+      "archive_sha256": "668b1cf8d321a0575c7274b6afea8d0a56637ea3ce6bcc9f9eadcf41496d14a7",
+      "note": "Retrospective summary from supplied evidence archive and known version change; not a contemporaneous plan. Scores across versions are not comparable."
+    },
+    "key": "legacy-release:0.1",
+    "run_id": null,
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.1",
+    "kind": "run_started",
+    "payload": {
+      "config": {
+        "run_id": "74e5c4a3556b",
+        "mode": "metal",
+        "budget": 30.0,
+        "steps": 12,
+        "iterations": 2,
+        "seed": 42
+      },
+      "data_kind": "synthetic",
+      "splits": {
+        "train": [],
+        "validation": [
+          {
+            "id": "NA-demo-20",
+            "sha256": "1e01b76eb35abf571ce1ab76c7366b93c53aa39bc50502a51b6df975f1509903",
+            "stops": null,
+            "source": "synthetic / approximate travel seconds"
+          },
+          {
+            "id": "NA-demo-21",
+            "sha256": "3e3ec3153030bca0be981eb84ee695f8740ed9a4040489b8902ee9662516bb95",
+            "stops": null,
+            "source": "synthetic / approximate travel seconds"
+          },
+          {
+            "id": "NA-demo-22",
+            "sha256": "a568dc4d37826d3e89a7e5e869e418c9ec9af42b52a1870477255eab469afc11",
+            "stops": null,
+            "source": "synthetic / approximate travel seconds"
+          },
+          {
+            "id": "NA-demo-99",
+            "sha256": "b8cc1bb314a4ef0d2b67d39a2cbf6d911a36d71fd669adae9b71c090182d61ef",
+            "stops": null,
+            "source": "synthetic / approximate travel seconds"
+          }
+        ],
+        "holdout": [
+          {
+            "id": "EU-demo-30",
+            "sha256": "c11dbfae4d79e48343a10c9592e2e334301c1e75d99b25dfa42b59f48ef1b9fd",
+            "stops": null,
+            "source": "synthetic / approximate travel seconds"
+          },
+          {
+            "id": "EU-demo-31",
+            "sha256": "befb4005c5f92d38fe394532c10b102889fbb44d445bda48a7d5209e0daff0df",
+            "stops": null,
+            "source": "synthetic / approximate travel seconds"
+          },
+          {
+            "id": "EU-demo-32",
+            "sha256": "25ee1b94fcb8e036c14a5ad7ecfe91f111dc981487c02e18dfde38f2fc7200e9",
+            "stops": null,
+            "source": "synthetic / approximate travel seconds"
+          }
+        ]
+      },
+      "source_archive": "74e5c4a3556b.zip",
+      "archive_sha256": "668b1cf8d321a0575c7274b6afea8d0a56637ea3ce6bcc9f9eadcf41496d14a7",
+      "note": "Original start timestamp not established; imported after completion."
+    },
+    "key": "74e5c4a3556b:start",
+    "run_id": "74e5c4a3556b",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.1",
+    "kind": "training_finished",
+    "payload": {
+      "history": [
+        {
+          "step": 0,
+          "reward": -0.48575,
+          "loss": 0.0
+        },
+        {
+          "step": 1,
+          "reward": -0.49825,
+          "loss": -0.025080811232328415
+        },
+        {
+          "step": 2,
+          "reward": -0.45525,
+          "loss": 0.05664147436618805
+        },
+        {
+          "step": 3,
+          "reward": -0.41886111111111113,
+          "loss": 0.11970468610525131
+        },
+        {
+          "step": 4,
+          "reward": -0.6130277777777777,
+          "loss": -0.2614070475101471
+        },
+        {
+          "step": 5,
+          "reward": -0.5493888888888889,
+          "loss": -0.09867175668478012
+        },
+        {
+          "step": 6,
+          "reward": -0.39716666666666667,
+          "loss": 0.16159361600875854
+        },
+        {
+          "step": 7,
+          "reward": -0.4697777777777778,
+          "loss": 0.030631262809038162
+        },
+        {
+          "step": 8,
+          "reward": -0.4643888888888889,
+          "loss": 0.039163049310445786
+        },
+        {
+          "step": 9,
+          "reward": -0.48675,
+          "loss": -0.006537702865898609
+        },
+        {
+          "step": 10,
+          "reward": -0.40675,
+          "loss": 0.12256836146116257
+        },
+        {
+          "step": 11,
+          "reward": -0.39344444444444443,
+          "loss": 0.15184785425662994
+        }
+      ],
+      "seconds": 2.826532458886504,
+      "backend": "cpu",
+      "steps": 12,
+      "seed": 42,
+      "learning_rate": 0.0003,
+      "width": 64,
+      "layers": 2
+    },
+    "key": "74e5c4a3556b:training",
+    "run_id": "74e5c4a3556b",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.1",
+    "kind": "iteration_decision",
+    "payload": {
+      "decision": {
+        "iteration": 0,
+        "algorithm": "PyVRP ILS",
+        "method": "or",
+        "score": 7349.75,
+        "gate": true,
+        "accepted": true,
+        "reason": "all constraints and budget pass; lower mean travel",
+        "cases": [
+          {
+            "id": "NA-demo-20",
+            "cost": 8185,
+            "elapsed": 30.013716096999815,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-21",
+            "cost": 11007,
+            "elapsed": 30.01226497200014,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-22",
+            "cost": 7358,
+            "elapsed": 30.012374722000004,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-99",
+            "cost": 2849,
+            "elapsed": 30.100716680000005,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          }
+        ]
+      },
+      "manifest": {
+        "algorithm": "PyVRP ILS",
+        "method": "or",
+        "reason": "fixed comparison",
+        "seed": 42,
+        "code_sha256": "2e35ee49ee66ce530fdd1e25248b4e0078a56395ac2c2aa6e435227ba8f7d897",
+        "spec_sha256": "0177d21ab88a77c7ebf9845205da11efd290df8954dda6b8a6d73ce528aa1cd3"
+      },
+      "requirement_checks": {
+        "R1-R4": true,
+        "R5": {
+          "mean_travel_seconds": 7349.75,
+          "reference_gaps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "R6": true,
+        "R7": "fixed verifier and NA-only selection",
+        "R8": "reference kinds preserved"
+      },
+      "candidate_info": [
+        {
+          "id": "NA-demo-20",
+          "info": {},
+          "errors": []
+        },
+        {
+          "id": "NA-demo-21",
+          "info": {},
+          "errors": []
+        },
+        {
+          "id": "NA-demo-22",
+          "info": {},
+          "errors": []
+        },
+        {
+          "id": "NA-demo-99",
+          "info": {},
+          "errors": []
+        }
+      ],
+      "artifacts": {
+        "algorithm.py": "2e35ee49ee66ce530fdd1e25248b4e0078a56395ac2c2aa6e435227ba8f7d897",
+        "algorithm.diff": "bdbf9e883ab7059b6dcdd2962c775e79138b4eb6221837f311c6984e19d29f56",
+        "results.json": "c02edbb9118d5ff76df1909b2e4287fcf46a862bbd456612f69323bd901c35a9",
+        "decision.json": "d987349fa448679468c861e6d2da1ed4014b99d0beaf411abc056ab45e0271a4"
+      },
+      "note": "Original proposal hypothesis and live stage events were not recorded; do not reconstruct them as observed facts."
+    },
+    "key": "74e5c4a3556b:decision:0",
+    "run_id": "74e5c4a3556b",
+    "iteration": 0,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.1",
+    "kind": "iteration_decision",
+    "payload": {
+      "decision": {
+        "iteration": 1,
+        "algorithm": "Greedy multi-start + PyVRP",
+        "method": "greedy",
+        "score": 7349.75,
+        "gate": true,
+        "accepted": false,
+        "reason": "no strict improvement or gate failed",
+        "cases": [
+          {
+            "id": "NA-demo-20",
+            "cost": 8185,
+            "elapsed": 30.011795472000358,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-21",
+            "cost": 11007,
+            "elapsed": 30.01260918099979,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-22",
+            "cost": 7358,
+            "elapsed": 30.012251805999767,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-99",
+            "cost": 2849,
+            "elapsed": 30.105303972,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          }
+        ]
+      },
+      "manifest": {
+        "algorithm": "Greedy multi-start + PyVRP",
+        "method": "greedy",
+        "reason": "fixed comparison",
+        "seed": 42,
+        "code_sha256": "458210df32fbd1f2286b0ea38a957814eb6383e7190711c208844aa1331018b6",
+        "spec_sha256": "0177d21ab88a77c7ebf9845205da11efd290df8954dda6b8a6d73ce528aa1cd3"
+      },
+      "requirement_checks": {
+        "R1-R4": true,
+        "R5": {
+          "mean_travel_seconds": 7349.75,
+          "reference_gaps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "R6": true,
+        "R7": "fixed verifier and NA-only selection",
+        "R8": "reference kinds preserved"
+      },
+      "candidate_info": [
+        {
+          "id": "NA-demo-20",
+          "info": {
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 12021
+          },
+          "errors": []
+        },
+        {
+          "id": "NA-demo-21",
+          "info": {
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 13349
+          },
+          "errors": []
+        },
+        {
+          "id": "NA-demo-22",
+          "info": {
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 9464
+          },
+          "errors": []
+        },
+        {
+          "id": "NA-demo-99",
+          "info": {
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 3117
+          },
+          "errors": []
+        }
+      ],
+      "artifacts": {
+        "algorithm.py": "458210df32fbd1f2286b0ea38a957814eb6383e7190711c208844aa1331018b6",
+        "algorithm.diff": "fb0530c7f46b57309b17f41547d8c7c59f6185260d52843d26572c4170a4364c",
+        "results.json": "cf959d687eedad8f8bbc9ca1a67cb19d51debd88652ef41c3465d570c15a540e",
+        "decision.json": "f1a74607b308a6dfd0d19ea6147edb3839457330bada0d246d16c47d36d331ba"
+      },
+      "note": "Original proposal hypothesis and live stage events were not recorded; do not reconstruct them as observed facts."
+    },
+    "key": "74e5c4a3556b:decision:1",
+    "run_id": "74e5c4a3556b",
+    "iteration": 1,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.1",
+    "kind": "iteration_decision",
+    "payload": {
+      "decision": {
+        "iteration": 2,
+        "algorithm": "EARLI-inspired Graph Transformer RL + PyVRP",
+        "method": "earli",
+        "score": 7349.75,
+        "gate": true,
+        "accepted": false,
+        "reason": "no strict improvement or gate failed",
+        "cases": [
+          {
+            "id": "NA-demo-20",
+            "cost": 8185,
+            "elapsed": 30.011213389000204,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-21",
+            "cost": 11007,
+            "elapsed": 30.01208230600014,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-22",
+            "cost": 7358,
+            "elapsed": 30.01352122199978,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "NA-demo-99",
+            "cost": 2849,
+            "elapsed": 30.098072888999923,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          }
+        ]
+      },
+      "manifest": {
+        "algorithm": "EARLI-inspired Graph Transformer RL + PyVRP",
+        "method": "earli",
+        "reason": "fixed comparison",
+        "seed": 42,
+        "code_sha256": "852c19fcc28a60e9747c1059aeed8cf2d5eeabed24c2727733110e6cca3c7b48",
+        "spec_sha256": "0177d21ab88a77c7ebf9845205da11efd290df8954dda6b8a6d73ce528aa1cd3"
+      },
+      "requirement_checks": {
+        "R1-R4": true,
+        "R5": {
+          "mean_travel_seconds": 7349.75,
+          "reference_gaps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "R6": true,
+        "R7": "fixed verifier and NA-only selection",
+        "R8": "reference kinds preserved"
+      },
+      "candidate_info": [
+        {
+          "id": "NA-demo-20",
+          "info": {
+            "backend": "cpu",
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 15745
+          },
+          "errors": []
+        },
+        {
+          "id": "NA-demo-21",
+          "info": {
+            "backend": "cpu",
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 18460
+          },
+          "errors": []
+        },
+        {
+          "id": "NA-demo-22",
+          "info": {
+            "backend": "cpu",
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 12452
+          },
+          "errors": []
+        },
+        {
+          "id": "NA-demo-99",
+          "info": {
+            "backend": "cpu",
+            "candidate_count": 8,
+            "valid_count": 8,
+            "warm_start_cost": 3070
+          },
+          "errors": []
+        }
+      ],
+      "artifacts": {
+        "algorithm.py": "852c19fcc28a60e9747c1059aeed8cf2d5eeabed24c2727733110e6cca3c7b48",
+        "algorithm.diff": "b0da6f5e6c57e96e82b6d3295c65ba854d870d51a89cea1a1fccf0f7a5826179",
+        "results.json": "f86eb1f1ffd71d4886a4a17fd1936777f225b3c7de4506e54643d99716485c7b",
+        "decision.json": "e497d1afa78d0196e009eb4ab9b561f693403a289a0adf1ad4c11b4c80491c42"
+      },
+      "note": "Original proposal hypothesis and live stage events were not recorded; do not reconstruct them as observed facts."
+    },
+    "key": "74e5c4a3556b:decision:2",
+    "run_id": "74e5c4a3556b",
+    "iteration": 2,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.1",
+    "kind": "run_finished",
+    "payload": {
+      "phase": "complete",
+      "winner": 0,
+      "holdout": [
+        {
+          "id": "EU-demo-30",
+          "reference_kind": "longer-budget heuristic reference",
+          "reference_cost": 8700,
+          "baseline": {
+            "cost": 8700,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.011369263999768,
+            "error": null,
+            "errors": []
+          },
+          "selected": {
+            "cost": 8700,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.01486938900007,
+            "error": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "EU-demo-31",
+          "reference_kind": "longer-budget heuristic reference",
+          "reference_cost": 9096,
+          "baseline": {
+            "cost": 9096,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.011587471999974,
+            "error": null,
+            "errors": []
+          },
+          "selected": {
+            "cost": 9096,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.013570012999935,
+            "error": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "EU-demo-32",
+          "reference_kind": "longer-budget heuristic reference",
+          "reference_cost": 8329,
+          "baseline": {
+            "cost": 8329,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.014901179999924,
+            "error": null,
+            "errors": []
+          },
+          "selected": {
+            "cost": 8329,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.01528547199996,
+            "error": null,
+            "errors": []
+          }
+        }
+      ],
+      "aiops": [
+        "Maintain feasibility and latency telemetry; no failure-based evidence for more complex AIOps yet."
+      ],
+      "limitations": [
+        "No proven improvement from NN under this protocol",
+        "Synthetic results are not comparable with real-data results"
+      ]
+    },
+    "key": "74e5c4a3556b:finish",
+    "run_id": "74e5c4a3556b",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.1",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "observation": "Equal validation scores; NN rejected. Need real-world data.",
+      "proposed_next": "Use customer-derived data with provenance and disjoint splits.",
+      "status": "proposed, not implemented in v0.3",
+      "author": "retrospective assistant assessment; human confirmation pending"
+    },
+    "key": "74e5c4a3556b:assessment",
+    "run_id": "74e5c4a3556b",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "version_registered",
+    "payload": {
+      "purpose": "Replace synthetic datasets with customer-derived Routific cases; independently evaluate EARLI on EU even when rejected in NA.",
+      "source_archive": "cbe405a66054.zip",
+      "archive_sha256": "54f9b826a03a7b4ecb488723d6c31bb6795f13134e513fcffd806e60f86f2b95",
+      "note": "Retrospective summary from supplied evidence archive and known version change; not a contemporaneous plan. Scores across versions are not comparable."
+    },
+    "key": "legacy-release:0.2",
+    "run_id": null,
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "run_started",
+    "payload": {
+      "config": {
+        "run_id": "cbe405a66054",
+        "mode": "metal",
+        "budget": 30.0,
+        "steps": 12,
+        "iterations": 2,
+        "seed": 42
+      },
+      "data_kind": "real_customer_derived",
+      "splits": {
+        "train": [
+          {
+            "id": "pb-0187",
+            "sha256": "de70b83a3983e10dc8c1e0f9c62ddddd299266216a6d2d7b4353c5cfbbbf79fc",
+            "stops": 30,
+            "source": "Routific real customer-derived benchmark / OSRM modeled travel seconds / geomasked coordinates"
+          },
+          {
+            "id": "pb-0257",
+            "sha256": "63ab136d0050d475f216e1c2503a1447a7b203633b103ef324622e60124cb790",
+            "stops": 31,
+            "source": "Routific real customer-derived benchmark / OSRM modeled travel seconds / geomasked coordinates"
+          }
+        ],
+        "validation": [
+          {
+            "id": "pb-0251",
+            "sha256": "185109beb4702e8371d133aef8e1ac3053c7e8f16d339a5efddf4e322456bc65",
+            "stops": 36,
+            "source": "Routific real customer-derived benchmark / OSRM modeled travel seconds / geomasked coordinates"
+          },
+          {
+            "id": "pb-0155",
+            "sha256": "dde2c1516407a351b514a99e3474084a17b8157b6cc70afa60be0d3255593920",
+            "stops": 37,
+            "source": "Routific real customer-derived benchmark / OSRM modeled travel seconds / geomasked coordinates"
+          }
+        ],
+        "holdout": [
+          {
+            "id": "pb-0126",
+            "sha256": "15d7e9a9dc12072e237eb226d5f19128e636c3e1970908daefe939f6f3bd991c",
+            "stops": 50,
+            "source": "Routific real customer-derived benchmark / OSRM modeled travel seconds / geomasked coordinates"
+          },
+          {
+            "id": "pb-0065",
+            "sha256": "14e2e5c7b3baa8cf84f1aa1a37b25ae25b7ada0469833b420e5ba55f1127e7b6",
+            "stops": 77,
+            "source": "Routific real customer-derived benchmark / OSRM modeled travel seconds / geomasked coordinates"
+          }
+        ]
+      },
+      "source_archive": "cbe405a66054.zip",
+      "archive_sha256": "54f9b826a03a7b4ecb488723d6c31bb6795f13134e513fcffd806e60f86f2b95",
+      "note": "Original start timestamp not established; imported after completion."
+    },
+    "key": "cbe405a66054:start",
+    "run_id": "cbe405a66054",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "training_finished",
+    "payload": {
+      "history": [
+        {
+          "step": 0,
+          "reward": -20.0,
+          "loss": 0.0
+        },
+        {
+          "step": 1,
+          "reward": -0.10416956219596943,
+          "loss": 45.091224670410156
+        },
+        {
+          "step": 2,
+          "reward": -20.0,
+          "loss": -5.394765853881836
+        },
+        {
+          "step": 3,
+          "reward": -0.09660643965716934,
+          "loss": 40.92363357543945
+        },
+        {
+          "step": 4,
+          "reward": -20.0,
+          "loss": -9.469807624816895
+        },
+        {
+          "step": 5,
+          "reward": -0.10360203845262914,
+          "loss": 38.02449417114258
+        },
+        {
+          "step": 6,
+          "reward": -20.0,
+          "loss": -12.998950004577637
+        },
+        {
+          "step": 7,
+          "reward": -0.09422052351169793,
+          "loss": 35.13652420043945
+        },
+        {
+          "step": 8,
+          "reward": -20.0,
+          "loss": -17.056764602661133
+        },
+        {
+          "step": 9,
+          "reward": -0.08516330785267547,
+          "loss": 33.203773498535156
+        },
+        {
+          "step": 10,
+          "reward": -20.0,
+          "loss": -17.976646423339844
+        },
+        {
+          "step": 11,
+          "reward": -0.09391938846421126,
+          "loss": 31.328857421875
+        }
+      ],
+      "seconds": 0.21750362496823072,
+      "backend": "cpu",
+      "steps": 12,
+      "seed": 42,
+      "learning_rate": 0.0003,
+      "width": 64,
+      "layers": 2,
+      "training_cases": [
+        {
+          "id": "pb-0187",
+          "sha256": "de70b83a3983e10dc8c1e0f9c62ddddd299266216a6d2d7b4353c5cfbbbf79fc"
+        },
+        {
+          "id": "pb-0257",
+          "sha256": "63ab136d0050d475f216e1c2503a1447a7b203633b103ef324622e60124cb790"
+        }
+      ]
+    },
+    "key": "cbe405a66054:training",
+    "run_id": "cbe405a66054",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "iteration_decision",
+    "payload": {
+      "decision": {
+        "iteration": 0,
+        "algorithm": "PyVRP ILS",
+        "method": "or",
+        "score": 16328,
+        "gate": true,
+        "accepted": true,
+        "reason": "all constraints and budget pass; lower mean travel",
+        "cases": [
+          {
+            "id": "pb-0251",
+            "cost": 10665,
+            "elapsed": 30.014979430001404,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "pb-0155",
+            "cost": 21991,
+            "elapsed": 30.01056805600092,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          }
+        ]
+      },
+      "manifest": {
+        "algorithm": "PyVRP ILS",
+        "method": "or",
+        "reason": "fixed comparison",
+        "seed": 42,
+        "code_sha256": "2e35ee49ee66ce530fdd1e25248b4e0078a56395ac2c2aa6e435227ba8f7d897",
+        "spec_sha256": "0177d21ab88a77c7ebf9845205da11efd290df8954dda6b8a6d73ce528aa1cd3"
+      },
+      "requirement_checks": {
+        "R1-R4": true,
+        "R5": {
+          "mean_travel_seconds": 16328,
+          "reference_gaps": [
+            0.0,
+            0.0
+          ]
+        },
+        "R6": true,
+        "R7": "fixed verifier and NA-only selection",
+        "R8": "reference kinds preserved"
+      },
+      "candidate_info": [
+        {
+          "id": "pb-0251",
+          "info": {},
+          "errors": []
+        },
+        {
+          "id": "pb-0155",
+          "info": {},
+          "errors": []
+        }
+      ],
+      "artifacts": {
+        "algorithm.py": "2e35ee49ee66ce530fdd1e25248b4e0078a56395ac2c2aa6e435227ba8f7d897",
+        "algorithm.diff": "bdbf9e883ab7059b6dcdd2962c775e79138b4eb6221837f311c6984e19d29f56",
+        "results.json": "0796ccb5c833fcdd91b8f9bfda05a1852dcb5f1c423d21b68d655574bb8f47c5",
+        "decision.json": "c952748e61663734ae4421edcfaff8b0d920496a04984b0e3b399f31885d8d48"
+      },
+      "note": "Original proposal hypothesis and live stage events were not recorded; do not reconstruct them as observed facts."
+    },
+    "key": "cbe405a66054:decision:0",
+    "run_id": "cbe405a66054",
+    "iteration": 0,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "iteration_decision",
+    "payload": {
+      "decision": {
+        "iteration": 1,
+        "algorithm": "Greedy multi-start + PyVRP",
+        "method": "greedy",
+        "score": 16328,
+        "gate": true,
+        "accepted": false,
+        "reason": "no strict improvement or gate failed",
+        "cases": [
+          {
+            "id": "pb-0251",
+            "cost": 10665,
+            "elapsed": 30.01341230500111,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "pb-0155",
+            "cost": 21991,
+            "elapsed": 30.0085823469999,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          }
+        ]
+      },
+      "manifest": {
+        "algorithm": "Greedy multi-start + PyVRP",
+        "method": "greedy",
+        "reason": "fixed comparison",
+        "seed": 42,
+        "code_sha256": "f69e5198c9e8d84d8828b432086f168cdf3f5d44aea8b391592a88860be9f645",
+        "spec_sha256": "0177d21ab88a77c7ebf9845205da11efd290df8954dda6b8a6d73ce528aa1cd3"
+      },
+      "requirement_checks": {
+        "R1-R4": true,
+        "R5": {
+          "mean_travel_seconds": 16328,
+          "reference_gaps": [
+            0.0,
+            0.0
+          ]
+        },
+        "R6": true,
+        "R7": "fixed verifier and NA-only selection",
+        "R8": "reference kinds preserved"
+      },
+      "candidate_info": [
+        {
+          "id": "pb-0251",
+          "info": {
+            "candidate_count": 8,
+            "valid_count": 8,
+            "unique_valid_count": 8,
+            "warm_start_cost": 12749
+          },
+          "errors": []
+        },
+        {
+          "id": "pb-0155",
+          "info": {
+            "candidate_count": 8,
+            "valid_count": 8,
+            "unique_valid_count": 6,
+            "warm_start_cost": 32808
+          },
+          "errors": []
+        }
+      ],
+      "artifacts": {
+        "algorithm.py": "f69e5198c9e8d84d8828b432086f168cdf3f5d44aea8b391592a88860be9f645",
+        "algorithm.diff": "966107a6fc6c778acf3dc6e9debcd9d378221427a27857e900bbf2e33af2ea6e",
+        "results.json": "65a29ff8f09a1071bb530a2f88de6599eac4e7968a9fe8450e885254cadcb4ad",
+        "decision.json": "158e87c624a20cef671513f59f7679ea6eb939ad045efb500e4effffb1b7b2a2"
+      },
+      "note": "Original proposal hypothesis and live stage events were not recorded; do not reconstruct them as observed facts."
+    },
+    "key": "cbe405a66054:decision:1",
+    "run_id": "cbe405a66054",
+    "iteration": 1,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "iteration_decision",
+    "payload": {
+      "decision": {
+        "iteration": 2,
+        "algorithm": "EARLI-inspired Graph Transformer RL + PyVRP",
+        "method": "earli",
+        "score": 16328,
+        "gate": true,
+        "accepted": false,
+        "reason": "no strict improvement or gate failed",
+        "cases": [
+          {
+            "id": "pb-0251",
+            "cost": 10665,
+            "elapsed": 30.013038639001024,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          },
+          {
+            "id": "pb-0155",
+            "cost": 21991,
+            "elapsed": 30.009668555001554,
+            "feasible": true,
+            "budget_pass": true,
+            "gap_pct": 0.0
+          }
+        ]
+      },
+      "manifest": {
+        "algorithm": "EARLI-inspired Graph Transformer RL + PyVRP",
+        "method": "earli",
+        "reason": "fixed comparison",
+        "seed": 42,
+        "code_sha256": "852c19fcc28a60e9747c1059aeed8cf2d5eeabed24c2727733110e6cca3c7b48",
+        "spec_sha256": "0177d21ab88a77c7ebf9845205da11efd290df8954dda6b8a6d73ce528aa1cd3"
+      },
+      "requirement_checks": {
+        "R1-R4": true,
+        "R5": {
+          "mean_travel_seconds": 16328,
+          "reference_gaps": [
+            0.0,
+            0.0
+          ]
+        },
+        "R6": true,
+        "R7": "fixed verifier and NA-only selection",
+        "R8": "reference kinds preserved"
+      },
+      "candidate_info": [
+        {
+          "id": "pb-0251",
+          "info": {
+            "backend": "cpu",
+            "candidate_count": 8,
+            "valid_count": 8,
+            "unique_valid_count": 8,
+            "warm_start_cost": 20398
+          },
+          "errors": []
+        },
+        {
+          "id": "pb-0155",
+          "info": {
+            "backend": "cpu",
+            "candidate_count": 8,
+            "valid_count": 8,
+            "unique_valid_count": 8,
+            "warm_start_cost": 59363
+          },
+          "errors": []
+        }
+      ],
+      "artifacts": {
+        "algorithm.py": "852c19fcc28a60e9747c1059aeed8cf2d5eeabed24c2727733110e6cca3c7b48",
+        "algorithm.diff": "c229fc57703111cc86f5f79f9e4b3c9cc7b0b6fa5a8c5304e92fc3714f81768b",
+        "results.json": "75bb2aa654dfa70b6560c513d2c7e66799e4ba59a9662edd6f13dfda871a0603",
+        "decision.json": "e3b72b70195f75c5b9b6a6cbe4bf6d19b6a36b6f69634b724290006b3346872f"
+      },
+      "note": "Original proposal hypothesis and live stage events were not recorded; do not reconstruct them as observed facts."
+    },
+    "key": "cbe405a66054:decision:2",
+    "run_id": "cbe405a66054",
+    "iteration": 2,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "run_finished",
+    "payload": {
+      "phase": "complete",
+      "winner": 0,
+      "holdout": [
+        {
+          "id": "pb-0126",
+          "reference_kind": "longer-budget heuristic reference",
+          "reference_cost": 106510,
+          "baseline": {
+            "cost": 106510,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.008849514000758,
+            "error": null,
+            "errors": []
+          },
+          "selected": {
+            "cost": 106510,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.008849514000758,
+            "error": null,
+            "errors": []
+          },
+          "earli": {
+            "cost": 106510,
+            "feasible": true,
+            "budget_pass": true,
+            "elapsed": 30.008024513001146,
+            "error": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "pb-0065",
+          "reference_kind": "longer-budget heuristic reference",
+          "reference_cost": null,
+          "baseline": {
+            "cost": null,
+            "feasible": false,
+            "budget_pass": true,
+            "elapsed": 30.019894222001312,
+            "error": null,
+            "errors": [
+              "capacity",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "depot horizon"
+            ]
+          },
+          "selected": {
+            "cost": null,
+            "feasible": false,
+            "budget_pass": true,
+            "elapsed": 30.019894222001312,
+            "error": null,
+            "errors": [
+              "capacity",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "time window",
+              "depot horizon"
+            ]
+          },
+          "earli": {
+            "cost": null,
+            "feasible": false,
+            "budget_pass": null,
+            "elapsed": null,
+            "error": "no valid warm start",
+            "errors": null
+          }
+        }
+      ],
+      "aiops": [
+        "Hard constraint alert; quarantine infeasible solutions, do not dispatch."
+      ],
+      "limitations": [
+        "No proven NN improvement",
+        "pb-0065 infeasible in imported problem; original vehicle semantics not verified",
+        "EU results already observed; reuse is exploratory, not fresh blind holdout"
+      ]
+    },
+    "key": "cbe405a66054:finish",
+    "run_id": "cbe405a66054",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.2",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "observation": "Equal validation scores; pb-0065 infeasible in imported problem; alternating RL penalty -20 on half of episodes.",
+      "proposed_next": "Audit raw constraints and add Problem Validity Gate; investigate decoder feasibility before scaling RL. Improve anytime metrics.",
+      "status": "proposed, not implemented in v0.3",
+      "author": "retrospective assistant assessment; human confirmation pending"
+    },
+    "key": "cbe405a66054:assessment",
+    "run_id": "cbe405a66054",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "kind": "retrospective_assessment",
+    "version": "0.3.0",
+    "run_id": "a7448fce6e05",
+    "origin": "retrospective_import",
+    "key": "v04:retrospective:a7448fce6e05",
+    "payload": {
+      "observation": "Gate 0 diagnostic replay on v0.3 exported normalized inputs; no raw source verification, no new solver run. Two cases proven infeasible for the all-visits-required contract.",
+      "cases": [
+        {
+          "case_id": "pb-0187",
+          "split": "train",
+          "feasibility": {
+            "status": "PROVEN_INFEASIBLE",
+            "proofs": [
+              {
+                "code": "FLEET_TIME_LOWER_BOUND",
+                "required": 34006,
+                "available": 28800
+              }
+            ],
+            "bounds": {
+              "demand": 0,
+              "fleet_capacity": 1,
+              "capacity_min_vehicles": 0,
+              "service_seconds": 9000,
+              "fleet_shift_seconds": 28800,
+              "incoming_arc_lower_bound": 16445,
+              "outgoing_arc_lower_bound": 16659,
+              "assignment_travel_lower_bound": 25006,
+              "travel_lower_bound": 25006,
+              "total_work_lower_bound": 34006
+            }
+          },
+          "source_minimize_vehicles": true
+        },
+        {
+          "case_id": "pb-0257",
+          "split": "train",
+          "feasibility": {
+            "status": "FEASIBILITY_UNKNOWN",
+            "proofs": [],
+            "bounds": {
+              "demand": 0,
+              "fleet_capacity": 1,
+              "capacity_min_vehicles": 0,
+              "service_seconds": 3720,
+              "fleet_shift_seconds": 86340,
+              "incoming_arc_lower_bound": 1837,
+              "outgoing_arc_lower_bound": 0,
+              "assignment_travel_lower_bound": 2477,
+              "travel_lower_bound": 2477,
+              "total_work_lower_bound": 6197
+            }
+          },
+          "source_minimize_vehicles": false
+        },
+        {
+          "case_id": "pb-0251",
+          "split": "validation",
+          "feasibility": {
+            "status": "FEASIBILITY_UNKNOWN",
+            "proofs": [],
+            "bounds": {
+              "demand": 0,
+              "fleet_capacity": 1,
+              "capacity_min_vehicles": 0,
+              "service_seconds": 4320,
+              "fleet_shift_seconds": 59340,
+              "incoming_arc_lower_bound": 7281,
+              "outgoing_arc_lower_bound": 7127,
+              "assignment_travel_lower_bound": 9701,
+              "travel_lower_bound": 9701,
+              "total_work_lower_bound": 14021
+            }
+          },
+          "source_minimize_vehicles": false
+        },
+        {
+          "case_id": "pb-0155",
+          "split": "validation",
+          "feasibility": {
+            "status": "FEASIBILITY_UNKNOWN",
+            "proofs": [],
+            "bounds": {
+              "demand": 0,
+              "fleet_capacity": 37,
+              "capacity_min_vehicles": 0,
+              "service_seconds": 15540,
+              "fleet_shift_seconds": 1531800,
+              "incoming_arc_lower_bound": 5851,
+              "outgoing_arc_lower_bound": 5764,
+              "travel_lower_bound": 5851,
+              "total_work_lower_bound": 21391
+            }
+          },
+          "source_minimize_vehicles": true
+        },
+        {
+          "case_id": "pb-0126",
+          "split": "holdout",
+          "feasibility": {
+            "status": "FEASIBILITY_UNKNOWN",
+            "proofs": [],
+            "bounds": {
+              "demand": 0,
+              "fleet_capacity": 50,
+              "capacity_min_vehicles": 0,
+              "service_seconds": 30000,
+              "fleet_shift_seconds": 1710000,
+              "incoming_arc_lower_bound": 52300,
+              "outgoing_arc_lower_bound": 51849,
+              "travel_lower_bound": 52300,
+              "total_work_lower_bound": 82300
+            }
+          },
+          "source_minimize_vehicles": true
+        },
+        {
+          "case_id": "pb-0065",
+          "split": "holdout",
+          "feasibility": {
+            "status": "PROVEN_INFEASIBLE",
+            "proofs": [
+              {
+                "code": "TOTAL_CAPACITY",
+                "required": 770,
+                "available": 380
+              },
+              {
+                "code": "FLEET_TIME_LOWER_BOUND",
+                "required": 26327,
+                "available": 23400
+              }
+            ],
+            "bounds": {
+              "demand": 770,
+              "fleet_capacity": 380,
+              "capacity_min_vehicles": 3,
+              "service_seconds": 13860,
+              "fleet_shift_seconds": 23400,
+              "incoming_arc_lower_bound": 10211,
+              "outgoing_arc_lower_bound": 10260,
+              "assignment_travel_lower_bound": 12467,
+              "travel_lower_bound": 12467,
+              "total_work_lower_bound": 26327
+            }
+          },
+          "source_minimize_vehicles": true
+        }
+      ],
+      "artifact_source": "a7448fce6e05.zip",
+      "input_sha256": {
+        "training_inputs.json": "505a779c1a6568b6b076ea6a16e38260e7e816680b0ed833c656aaa89751530d",
+        "validation_inputs.json": "8b3af1c41d8c3da0ac9b72cd5e2ba8535b5a7181de45301c857fe508f8e7b735",
+        "holdout_inputs.json": "99bce3d0cfcd5321f9dfbc736761c032ea5aed6d09fe1c4dfbdfb698eb2e085e"
+      },
+      "next_direction": "Add Gate 0 before any optimization; review source/objective alignment, re-import with explicit exclusions if desired."
+    }
+  },
+  {
+    "kind": "retrospective_assessment",
+    "version": "0.4.0",
+    "run_id": "17421b072cab",
+    "origin": "retrospective_import",
+    "key": "v041:retrospective:17421b072cab",
+    "payload": {
+      "source": "17421b072cab.zip / preflight.json and config.json",
+      "archive_sha256": "9b602827868ac826e929949aa73c9561252e932e5629e9019c9f2d493f5ab71d",
+      "observation": "Gate 0 blocked optimization; all selected cases have zero normalized positive demand. Full manifest inventory needed before selection.",
+      "config": {
+        "run_id": "17421b072cab",
+        "mode": "metal",
+        "budget": 30.0,
+        "steps": 12,
+        "iterations": 2,
+        "seed": 42,
+        "app_version": "0.4.0",
+        "hypothesis": "",
+        "parent_run_id": null,
+        "ack_travel_only": false
+      },
+      "dataset_profile": {
+        "train": {
+          "schema_valid_cases": 2,
+          "positive_demand_cases": 0,
+          "multi_vehicle_cases": 0,
+          "source_types": [
+            "tsp",
+            "vrptw"
+          ]
+        },
+        "validation": {
+          "schema_valid_cases": 2,
+          "positive_demand_cases": 0,
+          "multi_vehicle_cases": 1,
+          "source_types": [
+            "cvrptw"
+          ]
+        },
+        "holdout": {
+          "schema_valid_cases": 2,
+          "positive_demand_cases": 0,
+          "multi_vehicle_cases": 2,
+          "source_types": [
+            "cvrp",
+            "vrptw"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "case_id": "pb-0257",
+          "split": "train",
+          "status": "FEASIBILITY_UNKNOWN",
+          "blockers": []
+        },
+        {
+          "case_id": "pb-0251",
+          "split": "train",
+          "status": "FEASIBILITY_UNKNOWN",
+          "blockers": []
+        },
+        {
+          "case_id": "pb-0155",
+          "split": "validation",
+          "status": "OBJECTIVE_MISMATCH",
+          "blockers": [
+            "OBJECTIVE_MISMATCH"
+          ]
+        },
+        {
+          "case_id": "pb-0159",
+          "split": "validation",
+          "status": "OBJECTIVE_MISMATCH",
+          "blockers": [
+            "OBJECTIVE_MISMATCH"
+          ]
+        },
+        {
+          "case_id": "pb-0126",
+          "split": "holdout",
+          "status": "OBJECTIVE_MISMATCH",
+          "blockers": [
+            "OBJECTIVE_MISMATCH"
+          ]
+        },
+        {
+          "case_id": "pb-0137",
+          "split": "holdout",
+          "status": "FEASIBILITY_UNKNOWN",
+          "blockers": []
+        }
+      ],
+      "next_direction": "Profile every pinned manifest row; review objective B and matching criteria before v0.5. No performance comparison because optimization was blocked."
+    }
+  },
+  {
+    "version": "0.4.1",
+    "kind": "retrospective_assessment",
+    "run_id": "08978dad1ae5",
+    "origin": "retrospective_import",
+    "key": "profile-08978dad1ae5-assessment-v042",
+    "payload": {
+      "archive_sha256": "25992ab05d4680cd8a2f48dd886d05694543b69fdb0a7ca20a95f003df25943c",
+      "coverage": 264,
+      "legacy_converted": 22,
+      "legacy_unsupported": 67,
+      "heterogeneous_rejections": 61,
+      "legacy_scope_excluded": 175,
+      "demand_loss_ids": [
+        "pb-0155",
+        "pb-0159",
+        "pb-0186",
+        "pb-0247",
+        "pb-0248",
+        "pb-0249"
+      ],
+      "next_direction": "Preserve heterogeneous fleet and raw demand; compute per-dimension capacity pressure; separate representation from execution readiness."
+    }
+  }
+]

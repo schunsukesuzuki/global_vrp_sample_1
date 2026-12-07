@@ -34,8 +34,11 @@ def test_harness_integration_without_external_solver(tmp_path,monkeypatch):
         r=initial or construct(p,seed=seed)
         return verify(p,r)|{'elapsed':0.001,'solver':'test double','routes':r}
     monkeypatch.setattr(harness,'ROOT',tmp_path)
+    monkeypatch.setattr(harness,'audit_dataset',lambda *a,**kw: {'status':'PASS_NECESSARY_CHECKS','cases':[],'note':'Gate stub for orchestration-only test'})
     monkeypatch.setattr(harness,'solve',fake_solve)
-    monkeypatch.setattr(harness,'load_cases',lambda root,region,seeds:[demo(region,seeds[0],4)])
+    def fixture(region,seed):
+        p=demo(region,seed,4); p['provenance']={'test_fixture':True}; return p
+    monkeypatch.setattr(harness,'load_real_splits',lambda root: {'splits':{'train':[fixture('NA',1)],'validation':[fixture('NA',2)],'holdout':[fixture('EU',3)]}})
     cfg=harness.config('012345abcdef','demo',1,1,0,42)
     harness.run(cfg)
     folder=tmp_path/cfg['run_id']; status=json.loads((folder/'status.json').read_text())

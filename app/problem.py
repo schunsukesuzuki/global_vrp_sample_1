@@ -14,13 +14,26 @@ def demo(region, seed, n=24):
     return dict(id=f'{region}-demo-{seed}',region=region,source='synthetic / approximate travel seconds',public=True,nodes=nodes,matrix=matrix,capacity=20,vehicles=n, horizon=36000)
 
 
-def load_cases(root, region, seeds):
-    files=sorted((Path(root)/region).glob('*.json'))
-    if files:
-        cases=[json.loads(p.read_text()) for p in files]
-        for p in cases: validate(p); assert p['region']==region
-        return cases
-    return [demo(region,s) for s in seeds]
+def validate_real_splits(splits):
+    ids=set(); hashes=set()
+    for name,region in [('train','NA'),('validation','NA'),('holdout','EU')]:
+        cases=splits.get(name)
+        if not isinstance(cases,list) or not cases: raise ValueError(f'Missing real data split: {name}')
+        for p in cases:
+            validate(p)
+            prov=p.get('provenance',{})
+            if p.get('region')!=region or p.get('data_kind')!='real_customer_derived' or not prov.get('source_url') or not prov.get('raw_sha256') or not prov.get('revision'):
+                raise ValueError(f'Invalid real-data provenance/region: {p.get("id")}')
+            if p['id'] in ids or prov['raw_sha256'] in hashes: raise ValueError('Dataset leakage: duplicate source across splits')
+            ids.add(p['id']); hashes.add(prov['raw_sha256'])
+
+
+def load_real_splits(root):
+    # Raw JSON is deliberately returned to Gate 0; malformed case structure must be logged there.
+    path=Path(root)/'real'/'dataset.json'
+    if not path.is_file(): raise FileNotFoundError('Real dataset missing. Run python3 -m scripts.import_routific --accept-noncommercial after reviewing license. No synthetic fallback.')
+    data=json.loads(path.read_text())
+    return data
 
 
 def validate(p):
@@ -73,3 +86,8 @@ def construct(p, score=None, seed=0):
         if not r: break
         routes.append(r)
     return routes
+
+
+def route_coordinates(p,r):
+    ends=p.get('endpoints',{'start':p['nodes'][0],'end':p['nodes'][0]})
+    return [[x['lon'],x['lat']] for x in [ends['start']]+[p['nodes'][i] for i in r]+[ends['end']] if x is not None]
