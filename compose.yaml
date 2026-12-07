@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      ARTIFACT_DIR: /workspace/artifacts
+      DATA_DIR: /workspace/data
+    volumes:
+      - ./artifacts:/workspace/artifacts
+      - ./data:/workspace/data:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"
+    init: true
+    security_opt: [no-new-privileges:true]
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on: [api]
