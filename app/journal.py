@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from contextlib import contextmanager
 
-VERSION = '0.4.2'
+VERSION = '0.5.0'
 SCHEMA = 1
 LEGACY_HARNESS_HASHES = {'1f0634e389a331eebc60b56edfceda627046a1800e6f90d5dbeca0c098ad07c3': '0.1', 'ce319b482e5033da6fe052065de924cc4f32aba443b967e1b954f48385f3db00': '0.2'}
 SOURCE = Path(__file__).resolve().parents[1]
@@ -76,7 +76,7 @@ def initialize(root):
     if seed.exists():
         for e in json.loads(seed.read_text()): append(root,**e)
     build=source_manifest()
-    append(root,'version_registered',{'purpose':'Lossless heterogeneous fleet representation and paired raw-data audit.','parent_version':'0.4.1','changes':['fleet-v2 source contract and roundtrip audit','raw per-dimension capacity pressure','paired version comparison with profile 08978dad1ae5','per-case persisted schema artifacts'],'not_changed':['active dataset, legacy Gate 0, NN decoder, OR solver, active objective function, selection protocol'],'source':build},key='release:'+VERSION+':'+build['build_sha256'])
+    append(root,'version_registered',{'purpose':'Freeze outcome-independent fleet cohort after complete exploratory OR audit.','parent_version':'0.4.3','changes':['fixed metadata-based assignment','all-case evidence replay','explicit technical exclusions and blockers','human-approved immutable manifest'],'not_changed':['Fleet-v2 schema, OR baseline, NN, PyVRP, Objective B'],'source':build},key='release:'+VERSION+':'+build['build_sha256'])
 
 def import_local_legacy(root):
     known={r['run_id'] for r in events(root) if r['run_id'] and r['kind']!='retrospective_assessment'}

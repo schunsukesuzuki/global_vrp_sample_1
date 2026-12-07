@@ -1,10 +1,18 @@
-# Global Logistics Scientific Harness v0.4.2 — Heterogeneous Fleet Schema & Semantic Validation
+# Global Logistics Scientific Harness v0.5 — Fleet Dataset Selection & Frozen Protocol
 
-Mac Studio 64GB / Apple Silicon. Docker Compose + JAX/Flax EARLI-inspired + PyVRP + closed-loop journal; optional MLX/E2B. This release adds **Gate 0 before any learning or optimization**. No synthetic fallback, no automatic constraint relaxation. The existing solver and NN are unchanged.
+Mac Studio 64GB / Apple Silicon. Docker Compose + JAX/Flax EARLI-inspired + PyVRP + closed-loop journal; optional MLX/E2B. No synthetic fallback, no automatic constraint relaxation. The legacy solver and NN are unchanged. Fleet-v2 has a separate constructive OR baseline and verifier.
+
+## v0.5 — selection and freeze
+
+**[UPGRADE_v0.5.md](UPGRADE_v0.5.md)** and **[docs/fleet_selection.md](docs/fleet_selection.md)**. Reuse the v0.4.2 profile and run the unchanged OR baseline on all 84 candidates at 5 seconds/case, seed 42 (reuse a qualifying completed local run). The fixed metadata assignment is NA train 46 / NA validation 11 / EU exploratory holdout 27 before technical exclusions. Section 00c audits all OR evidence with independent replay and freezes one manifest only after human approval. No selection by achieved coverage, travel, or runtime. No NN, Objective B, PyVRP, legacy importer or fleet OR changes. EU is exposed and is not a blind test set. Actual all-case OR and selection are pending on the Mac. The 8-case smoke run 9e8bdee979a3 is recorded retrospectively.
+
+## v0.4.3 — verified heterogeneous OR baseline
+
+**[UPGRADE_v0.4.3.md](UPGRADE_v0.4.3.md)** and **[docs/fleet_or.md](docs/fleet_or.md)**. Reuse saved profile `d3d77eef5831` with the 84 audited candidates (NA 57 / EU 27). No full re-download if files remain. New UI section `00b / Heterogeneous OR baseline` with separate readiness from legacy data, 8-case smoke or all 84, independent replay and persistent evidence. The CPU baseline is a bounded multi-start insertion heuristic, not PyVRP or an exact solver; provisional coverage then travel only. No NN/Objective B final implementation or holdout selection. The supplied smoke run reports 8/8 independently verified nonempty solutions (5 all served); all 84 not yet evaluated in supplied evidence.
 
 ## v0.4.2 — fleet-v2 representation audit
 
-**[UPGRADE_v0.4.2.md](UPGRADE_v0.4.2.md)** and **[docs/fleet_schema.md](docs/fleet_schema.md)**. Full pinned-manifest re-profile with an independent roundtrip audit. Per-vehicle endpoints, capacity dimensions, shifts, visit demands, windows, precedence and original asymmetric matrix are preserved, including cases beyond 200 stops. The uploaded v0.4.1 profile `08978dad1ae5` is the fixed comparison baseline, paired by revision and raw gzip SHA256. No OR/NN implementation changes, no selected data split, no objective B implementation. Fleet-v2 artifacts are never active solver inputs. Report ZIP excludes potentially large case gzip files; they remain in the host artifacts directory. Actual 264-case re-profile must run on the Mac.
+**[UPGRADE_v0.4.2.md](UPGRADE_v0.4.2.md)** and **[docs/fleet_schema.md](docs/fleet_schema.md)**. Full pinned-manifest re-profile with an independent roundtrip audit. Per-vehicle endpoints, capacity dimensions, shifts, visit demands, windows, precedence and original asymmetric matrix are preserved, including cases beyond 200 stops. The uploaded v0.4.1 profile `08978dad1ae5` is the fixed comparison baseline, paired by revision and raw gzip SHA256. No OR/NN implementation changes, no selected data split, no objective B implementation. Fleet-v2 artifacts were not solver inputs in v0.4.2. They are inputs to the separate v0.4.3 baseline, not the legacy solver. Report ZIP excludes potentially large case gzip files; they remain in the host artifacts directory. Actual 264-case re-profile must run on the Mac.
 
 ## v0.4.1 — profile before selecting datasets
 

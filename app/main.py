@@ -7,7 +7,7 @@ from typing import Literal
 from app.harness import ROOT,run,config,read,state
 
 from app.problem import load_real_splits
-from app import journal, dataset_profile as dp
+from app import journal, dataset_profile as dp, fleet_experiment as fe, fleet_selection as fs
 from contextlib import asynccontextmanager
 
 @asynccontextmanager
@@ -16,6 +16,8 @@ async def lifespan(app):
     journal.import_local_legacy(ROOT)
     journal.recover_interrupted(ROOT)
     dp.recover(ROOT)
+    fe.recover(ROOT)
+    fs.recover(ROOT)
     yield
 app=FastAPI(title='Scientific Logistics Harness',version=journal.VERSION,lifespan=lifespan); lock=threading.Lock(); active=None
 class Request(BaseModel):
@@ -45,7 +47,7 @@ def export_journal(format:Literal['jsonl','md']='md',run_id:str|None=None):
 @app.post('/journal/reviews',status_code=201)
 def add_review(review:Review):
     target=next((e for e in journal.events(ROOT) if e['seq']==review.event_seq),None)
-    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted'):
+    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted','fleet_baseline_finished','fleet_baseline_failed','fleet_baseline_interrupted','selection_decision','selection_failed','selection_interrupted','selection_frozen'):
         raise HTTPException(404,'Reviewable journal event not found')
     if not review.reviewer.strip() or not review.rationale.strip(): raise HTTPException(422,'Reviewer and rationale are required')
     journal.append(ROOT,'human_review',review.model_dump()|{'target_version':target['version'],'scientific_gate_unchanged':True},run_id=target['run_id'],iteration=target['iteration'],version=target['version'],origin='human')
@@ -147,3 +149,116 @@ def download(rid:str):
         z.writestr('development_journal.md',journal.markdown(rows))
         # Native checkpoint is written into the shared per-run directory.
     buf.seek(0); return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="{rid}.zip"'})
+
+
+class FleetRequest(BaseModel):
+    profile_id:str=Field(pattern=r'^[0-9a-f]{12}$')
+    scope:Literal['smoke','all']='smoke'
+    budget:float=Field(default=5,ge=0.5,le=180)
+    seed:int=Field(default=42,ge=0,le=100000)
+    accept_noncommercial:bool=False
+
+@app.get('/fleet/readiness')
+def fleet_readiness():return fe.readiness(ROOT)
+
+@app.get('/fleet/runs')
+def fleet_runs():return [dp.read(p) for p in sorted((ROOT/'fleet_runs').glob('*/status.json'),key=lambda p:p.stat().st_mtime,reverse=True)]
+
+@app.post('/fleet/runs',status_code=202)
+def start_fleet(req:FleetRequest):
+    global active
+    if not req.accept_noncommercial:raise HTTPException(422,'Review and accept dataset license first')
+    with lock:
+        if active and active.is_alive():raise HTTPException(409,'One profile or experiment at a time')
+        if not any(x['profile_id']==req.profile_id and x['ready'] for x in fe.readiness(ROOT)['profiles']):raise HTTPException(422,'Fleet-v2 profile files missing or wrong revision; run full profile if necessary')
+        rid=uuid.uuid4().hex[:12];p=fe.folder(ROOT,rid);p.mkdir(parents=True)
+        dp.atomic(p/'status.json',{'run_id':rid,'phase':'queued','done':False,'processed':0,'total':len(fe.plan(req.scope)),'results':[]})
+        active=threading.Thread(target=fe.run,args=(ROOT,rid,req.profile_id,req.scope,req.budget,req.seed),daemon=True);active.start()
+        return {'run_id':rid}
+
+def fleet_folder(rid):
+    try:p=fe.folder(ROOT,rid)
+    except ValueError:raise HTTPException(404)
+    if not (p/'status.json').is_file():raise HTTPException(404)
+    return p
+
+@app.get('/fleet/runs/{rid}')
+def get_fleet(rid:str):return dp.read(fleet_folder(rid)/'status.json')
+
+@app.get('/fleet/runs/{rid}/download')
+def download_fleet(rid:str):
+    p=fleet_folder(rid)
+    if not dp.read(p/'status.json').get('done'):raise HTTPException(409,'run still active')
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+        for f in p.rglob('*'):
+            if f.is_file() and not f.name.endswith('.tmp'):z.write(f,f.relative_to(p))
+        rows=journal.events(ROOT,rid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
+    buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="fleet_{rid}.zip"'})
+
+class SelectionRequest(BaseModel):
+    run_id:str=Field(pattern=r'^[0-9a-f]{12}$')
+    accept_noncommercial:bool=False
+
+class FreezeRequest(BaseModel):
+    proposal_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    reviewer:str=Field(min_length=1,max_length=100)
+    rationale:str=Field(min_length=1,max_length=4000)
+    acknowledge_exploratory:bool=False
+
+@app.get('/fleet/selection/plan')
+def selection_plan():return fs.plan()
+
+@app.get('/fleet/selection/sources')
+def selection_sources():return fs.available_runs(ROOT)
+
+@app.get('/fleet/selection/frozen')
+def selection_frozen():return {'manifest':fs.frozen(ROOT)}
+
+@app.get('/fleet/selection/runs')
+def selection_runs():
+    return [dp.read(p) for p in sorted((ROOT/'fleet_selections').glob('*/status.json'),key=lambda p:p.stat().st_mtime,reverse=True)]
+
+@app.post('/fleet/selection/runs',status_code=202)
+def start_selection(req:SelectionRequest):
+    global active
+    if not req.accept_noncommercial:raise HTTPException(422,'Review and accept dataset license first')
+    with lock:
+        if active and active.is_alive():raise HTTPException(409,'One experiment at a time')
+        if fs.frozen(ROOT):raise HTTPException(409,'Dataset already frozen')
+        try:fs.validate_run(ROOT,req.run_id)
+        except (ValueError,OSError,KeyError) as e:raise HTTPException(422,str(e))
+        sid=uuid.uuid4().hex[:12];p=fs.folder(ROOT,sid);p.mkdir(parents=True)
+        dp.atomic(p/'status.json',{'selection_id':sid,'run_id':req.run_id,'phase':'queued','done':False,'processed':0,'total':len(fs.plan()['rows'])})
+        active=threading.Thread(target=fs.run,args=(ROOT,sid,req.run_id),daemon=True);active.start();return {'selection_id':sid}
+
+def selection_folder(sid):
+    try:p=fs.folder(ROOT,sid)
+    except ValueError:raise HTTPException(404)
+    if not (p/'status.json').is_file():raise HTTPException(404)
+    return p
+
+@app.get('/fleet/selection/runs/{sid}')
+def get_selection(sid:str):return dp.read(selection_folder(sid)/'status.json')
+
+@app.post('/fleet/selection/runs/{sid}/freeze',status_code=201)
+def freeze_selection(sid:str,req:FreezeRequest):
+    selection_folder(sid)
+    if not req.acknowledge_exploratory:raise HTTPException(422,'Acknowledge EU is exploratory and not blind')
+    with lock:
+        if active and active.is_alive():raise HTTPException(409,'One experiment at a time')
+        try:return fs.freeze(ROOT,sid,req.proposal_sha256,req.reviewer,req.rationale)
+        except (ValueError,OSError,KeyError) as e:raise HTTPException(409,str(e))
+
+@app.get('/fleet/selection/runs/{sid}/download')
+def download_selection(sid:str):
+    p=selection_folder(sid)
+    if not dp.read(p/'status.json').get('done'):raise HTTPException(409,'selection active')
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+        for f in p.iterdir():
+            if f.is_file() and not f.name.endswith('.tmp'):z.write(f,f.name)
+        m=fs.frozen(ROOT)
+        if m and m['selection_id']==sid:z.writestr('frozen_dataset.json',__import__('json').dumps(m,ensure_ascii=False,indent=2))
+        rows=journal.events(ROOT,sid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
+    buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="selection_{sid}.zip"'})

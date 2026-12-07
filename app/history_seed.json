@@ -1492,5 +1492,62 @@
       ],
       "next_direction": "Preserve heterogeneous fleet and raw demand; compute per-dimension capacity pressure; separate representation from execution readiness."
     }
+  },
+  {
+    "version": "0.4.2",
+    "kind": "retrospective_assessment",
+    "run_id": "d3d77eef5831",
+    "origin": "retrospective_import",
+    "key": "profile-d3d77eef5831-v043-review",
+    "payload": {
+      "archive_sha256": "619d3810eff8f0dedfdc59891221bdccce861703aee89548d1d70fa18c0a524c",
+      "findings": {
+        "preserved_cases": 263,
+        "heterogeneous_preserved": 177,
+        "raw_capacity_utilization_known": 128,
+        "paired_raw_hash_count": 264,
+        "legacy_heterogeneous_rejections_now_preserved": 61,
+        "prior_demand_loss_now_preserved": [
+          "pb-0155",
+          "pb-0159",
+          "pb-0186",
+          "pb-0247",
+          "pb-0248",
+          "pb-0249"
+        ]
+      },
+      "candidate_counts": {
+        "NA": 57,
+        "EU": 27
+      },
+      "next_direction": "Implement independent verified heterogeneous constructive OR baseline. Candidate pool is not a frozen holdout; no scientific performance claim."
+    }
+  },
+  {
+    "version": "0.4.3",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "observation": "Supplied 8-case smoke evidence, not the full 84-case run. Independent verifier reported 8 nonempty valid routes and 5 all-served cases.",
+      "source_archive": "fleet_9e8bdee979a3.zip",
+      "archive_sha256": "4c7149148d01551bc09863737265f556037203c0b739330e03ce3b9190a25000",
+      "summary": {
+        "status_counts": {
+          "VERIFIED_PARTIAL": 3,
+          "VERIFIED_ALL_SERVED": 5
+        },
+        "verified_nonempty": 8,
+        "verified_all_served": 5,
+        "budget_pass": 8,
+        "case_count": 8,
+        "total_wall_seconds": 1.171228333000002,
+        "next_direction": "Review per-case feasibility, coverage, runtime and support before v0.5. These are exploratory results; freeze a new evaluation protocol before model comparison."
+      },
+      "source_profile": "d3d77eef5831",
+      "next_direction": "Fix metadata-based split; audit a complete all-case run before freezing. No independent replay without local fleet data."
+    },
+    "key": "retrospective:fleet:9e8bdee979a3",
+    "run_id": "9e8bdee979a3",
+    "iteration": null,
+    "origin": "retrospective_import"
   }
 ]
