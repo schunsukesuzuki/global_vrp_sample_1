@@ -26,7 +26,7 @@ Rollout served **137 additional visits** relative to unrestricted OR; all 11 cas
 
 The subsequent verified shared-budget portfolio (v0.7.3) served 8,395 visits and improved the objective on all 11 cases versus unrestricted OR at the same total replay cap. This motivates problem-aware allocation rather than relying on a single solver.
 
-These are recorded development results, not blind-test or production performance guarantees. Equal replay caps do not imply equal actual work or wall time. The Bayesian selector is implemented in v0.7.4; no completed performance result for it is claimed here. [Evidence and limitations](docs/validation.md).
+These are recorded development results, not blind-test or production performance guarantees. Equal replay caps do not imply equal actual work or wall time. **v0.7.4 training completed:** 46/46 NA training cases verified, 207.67 million route evaluations, and a Bayesian fit in 0.017 s after the budget sweep. Five-fold grouped selector diagnostics tied uniform allocation on all 46 cases; empirical coverage of nominal 90% marginal prediction intervals was 74.3%. These are training diagnostics, not evidence of adaptive superiority. Separate validation performance remains unreported. [Evidence and limitations](docs/validation.md).
 
 ## Architecture
 
