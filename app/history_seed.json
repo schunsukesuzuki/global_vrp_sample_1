@@ -1773,5 +1773,193 @@
     "run_id": "258786fbcdf8",
     "iteration": null,
     "origin": "retrospective_import"
+  },
+  {
+    "version": "0.6.1",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_evidence_sha256": "c84f2771bcb07a11de94aab99ce4ab97a9c3e508ace1ce729d57ff19923bba72",
+      "scope": "regression",
+      "budget_mode": "wall",
+      "budget_limit_per_arm": 5.0,
+      "seeds": [
+        42
+      ],
+      "comparison_counts": {
+        "REGRESSED": 1
+      },
+      "reference_served": 313,
+      "local_search_served": 305,
+      "total_visits": 601,
+      "gate_pass": true,
+      "interpretation": "Correctness passed; large-scale performance regression observed in development scope. v0.7 isolates candidate-ranking effect under a shared cached-capacity kernel. No broad classical-OR limit claim."
+    },
+    "key": "neural-source:51c1f1256d28",
+    "run_id": "51c1f1256d28",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.6.1",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_evidence_sha256": "a8052ee6fb7a4a90c342575b1ee1bf163fc9b5c8121be0dad009e27bee35de90",
+      "scope": "controlled",
+      "budget_mode": "evaluations",
+      "budget_limit_per_arm": 10000.0,
+      "seeds": [
+        42
+      ],
+      "comparison_counts": {
+        "IMPROVED": 1,
+        "TIED": 4
+      },
+      "reference_served": 7,
+      "local_search_served": 7,
+      "total_visits": 10,
+      "gate_pass": true,
+      "interpretation": "Correctness passed; large-scale performance regression observed in development scope. v0.7 isolates candidate-ranking effect under a shared cached-capacity kernel. No broad classical-OR limit claim."
+    },
+    "key": "neural-source:75d8c94f302d",
+    "run_id": "75d8c94f302d",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.6.1",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_evidence_sha256": "4c625baf1692b7314cd72b9bbb6d8d70f3f7ffdd9508e1a294bdeeb49814cde0",
+      "scope": "na_validation",
+      "budget_mode": "wall",
+      "budget_limit_per_arm": 5.0,
+      "seeds": [
+        42
+      ],
+      "comparison_counts": {
+        "IMPROVED": 4,
+        "REGRESSED": 7
+      },
+      "reference_served": 4746,
+      "local_search_served": 4660,
+      "total_visits": 9669,
+      "gate_pass": true,
+      "interpretation": "Correctness passed; large-scale performance regression observed in development scope. v0.7 isolates candidate-ranking effect under a shared cached-capacity kernel. No broad classical-OR limit claim."
+    },
+    "key": "neural-source:aacd4f623d07",
+    "run_id": "aacd4f623d07",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.6.1",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_evidence_sha256": "80f35dfb14ce17ae7f11469f1e00ade9a91096e4179a9641def6c3a699e38457",
+      "scope": "na_development",
+      "budget_mode": "wall",
+      "budget_limit_per_arm": 5.0,
+      "seeds": [
+        42
+      ],
+      "comparison_counts": {
+        "IMPROVED": 28,
+        "REGRESSED": 29
+      },
+      "reference_served": 26407,
+      "local_search_served": 25815,
+      "total_visits": 43269,
+      "gate_pass": true,
+      "interpretation": "Correctness passed; large-scale performance regression observed in development scope. v0.7 isolates candidate-ranking effect under a shared cached-capacity kernel. No broad classical-OR limit claim."
+    },
+    "key": "neural-source:c46c0c4e9321",
+    "run_id": "c46c0c4e9321",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.6.1",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_evidence_sha256": "2067bc4bb5a95446f91bae00aa7ac7e2026a04118f8285aa42f5d0bb09550617",
+      "scope": "regression",
+      "budget_mode": "evaluations",
+      "budget_limit_per_arm": 1000000.0,
+      "seeds": [
+        42
+      ],
+      "comparison_counts": {
+        "REGRESSED": 1
+      },
+      "reference_served": 336,
+      "local_search_served": 321,
+      "total_visits": 601,
+      "gate_pass": true,
+      "interpretation": "Correctness passed; large-scale performance regression observed in development scope. v0.7 isolates candidate-ranking effect under a shared cached-capacity kernel. No broad classical-OR limit claim."
+    },
+    "key": "neural-source:dce9a268a055",
+    "run_id": "dce9a268a055",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.7.1.2",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_evidence_sha256": "19d0b6fe23c00f67e68474eccfeb6bb5b675ab086e17f117635edaad44fb04eb",
+      "scope": "na_validation",
+      "model_run_id": "8665bfd2212d",
+      "seed": 42,
+      "steps": 2000,
+      "evaluation_cap_per_arm": 1000000.0,
+      "topk": 4,
+      "summary": {
+        "gate_pass": true,
+        "status_counts": {
+          "VERIFIED": 11
+        },
+        "arms": {
+          "heuristic_topk": {
+            "cases": 11,
+            "served": 8269,
+            "unserved": 1400,
+            "seconds": 149.5275351263117,
+            "ranking_seconds": 0.31523961713537574,
+            "evaluations": 5588619
+          },
+          "neural_topk": {
+            "cases": 11,
+            "served": 8371,
+            "unserved": 1298,
+            "seconds": 277.98320816783234,
+            "ranking_seconds": 129.5251399728004,
+            "evaluations": 5617387
+          },
+          "unrestricted": {
+            "cases": 11,
+            "served": 8270,
+            "unserved": 1399,
+            "seconds": 147.08328904304653,
+            "ranking_seconds": 0.0,
+            "evaluations": 5617744
+          }
+        },
+        "neural_vs": {
+          "heuristic_topk": {
+            "IMPROVED": 11
+          },
+          "unrestricted": {
+            "IMPROVED": 11
+          }
+        },
+        "note": "Correctness gate only. Count cap not equal actual work; legacy arm only wall mode. No superiority claim or EU evaluation.",
+        "compile_warmup_seconds": 0.018185167107731104
+      },
+      "interpretation": "Observed 11/11 lexicographic improvements of dynamic graph imitation against both shared classical controls, single seed and previously examined validation. v0.7.2 changes teacher labels, not architecture or OR search. No EU evaluation."
+    },
+    "key": "rollout-source:33ccb17a19cd",
+    "run_id": "33ccb17a19cd",
+    "iteration": null,
+    "origin": "retrospective_import"
   }
 ]

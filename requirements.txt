@@ -5,3 +5,5 @@ pyvrp==0.14.0
 pillow>=11,<13
 e2b-code-interpreter>=2,<3
 pytest>=8,<10
+
+numpy>=1.26,<3

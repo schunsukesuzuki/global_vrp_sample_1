@@ -49,7 +49,7 @@ def export_journal(format:Literal['jsonl','md']='md',run_id:str|None=None):
 @app.post('/journal/reviews',status_code=201)
 def add_review(review:Review):
     target=next((e for e in journal.events(ROOT) if e['seq']==review.event_seq),None)
-    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted','fleet_baseline_finished','fleet_baseline_failed','fleet_baseline_interrupted','selection_decision','selection_failed','selection_interrupted','selection_frozen','objective_finished','objective_failed','objective_interrupted','local_finished','local_failed','local_interrupted'):
+    if not target or target['kind'] not in ('iteration_decision','run_finished','run_failed','run_interrupted','retrospective_assessment','version_registered','preflight_decision','profile_finished','profile_failed','profile_interrupted','fleet_baseline_finished','fleet_baseline_failed','fleet_baseline_interrupted','selection_decision','selection_failed','selection_interrupted','selection_frozen','objective_finished','objective_failed','objective_interrupted','local_finished','local_failed','local_interrupted','neural_finished','neural_failed'):
         raise HTTPException(404,'Reviewable journal event not found')
     if not review.reviewer.strip() or not review.rationale.strip(): raise HTTPException(422,'Reviewer and rationale are required')
     journal.append(ROOT,'human_review',review.model_dump()|{'target_version':target['version'],'scientific_gate_unchanged':True},run_id=target['run_id'],iteration=target['iteration'],version=target['version'],origin='human')
@@ -358,3 +358,50 @@ def download_local(rid:str):
             if f.is_file() and not f.name.endswith('.tmp'):z.write(f,f.relative_to(p))
         rows=journal.events(ROOT,rid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
     buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="local_{rid}.zip"'})
+
+from app import neural_api as na
+class NeuralRequest(BaseModel):
+    scope:Literal['controlled','train','smoke','na_validation','rollout_controlled','rollout_train','rollout_smoke','rollout_validation']='controlled'
+    mode:Literal['wall','evaluations']='evaluations'
+    limit:float=Field(default=1000000,gt=0,le=5000000)
+    seed:int=Field(default=42,ge=0,le=100000)
+    topk:int=Field(default=4,ge=1,le=64)
+    steps:int=Field(default=2000,ge=1,le=5000)
+    model_run_id:str|None=Field(default=None,pattern=r'^[0-9a-f]{12}$')
+    accept_noncommercial:bool=False
+@app.get('/fleet/neural/readiness')
+def neural_readiness():return na.readiness(ROOT)
+@app.get('/fleet/neural/runs')
+def neural_runs():return na.runs(ROOT)
+@app.post('/fleet/neural/runs',status_code=202)
+def start_neural(req:NeuralRequest):
+    global active
+    if (req.mode=='wall' and not .5<=req.limit<=180) or (req.mode=='evaluations' and (req.limit!=int(req.limit) or req.limit<100)):raise HTTPException(422,'Invalid budget')
+    with lock:
+        if active and active.is_alive():raise HTTPException(409,'One experiment at a time')
+        if req.scope not in ('controlled','rollout_controlled'):
+            if not req.accept_noncommercial:raise HTTPException(422,'Review and accept dataset license first')
+            if not oe.readiness(ROOT)['ready']:raise HTTPException(422,'Frozen NA dataset required')
+        if req.scope in ('smoke','na_validation','rollout_train','rollout_smoke','rollout_validation') and not req.model_run_id:raise HTTPException(422,'Select completed NA training run')
+        h=na.worker_health()
+        if not h['ready']:raise HTTPException(422,str(h))
+        rid=uuid.uuid4().hex[:12];p=na.folder(ROOT,rid);p.mkdir(parents=True)
+        dp.atomic(p/'status.json',{'run_id':rid,'phase':'queued','done':False,'processed':0,'total':0,'results':[],'config':req.model_dump()})
+        payload=req.model_dump(exclude={'accept_noncommercial'});active=threading.Thread(target=na.dispatch,args=(ROOT,rid,payload),daemon=True);active.start();return {'run_id':rid}
+def neural_folder(rid):
+    try:p=na.folder(ROOT,rid)
+    except ValueError:raise HTTPException(404)
+    if not (p/'status.json').is_file():raise HTTPException(404)
+    return p
+@app.get('/fleet/neural/runs/{rid}')
+def get_neural(rid:str):return dp.read(neural_folder(rid)/'status.json')
+@app.get('/fleet/neural/runs/{rid}/download')
+def download_neural(rid:str):
+    p=neural_folder(rid)
+    if not dp.read(p/'status.json').get('done'):raise HTTPException(409,'neural run active')
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+        for f in p.rglob('*'):
+            if f.is_file() and not f.name.endswith('.tmp'):z.write(f,f.relative_to(p))
+        rows=journal.events(ROOT,rid);z.writestr('development_journal.jsonl',journal.jsonl(rows));z.writestr('development_journal.md',journal.markdown(rows))
+    buf.seek(0);return StreamingResponse(buf,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="neural_{rid}.zip"'})

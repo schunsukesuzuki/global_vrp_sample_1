@@ -5,3 +5,5 @@ data
 frontend
 .git
 **/__pycache__
+
+mlx-graph-resolved.txt

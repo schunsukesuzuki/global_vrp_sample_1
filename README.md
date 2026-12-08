@@ -1,6 +1,26 @@
-# Global Logistics Scientific Harness v0.6.1 — Objective-aware Local Search
+# Global Logistics Scientific Harness v0.7.2 — Counterfactual Rollout Learning
 
 Mac Studio 64GB / Apple Silicon. Docker Compose + JAX/Flax EARLI-inspired + PyVRP + closed-loop journal; optional MLX/E2B. No synthetic fallback, no automatic constraint relaxation. The legacy solver and NN are unchanged. Fleet-v2 has a separate constructive OR baseline and verifier.
+
+## v0.7.2 — bounded counterfactual rollout preferences
+
+See [UPGRADE_v0.7.2.md](UPGRADE_v0.7.2.md) and [docs/rollout_v072.md](docs/rollout_v072.md). Existing MLX GPU/JAX CPU graph architecture, objective, data and OR search remain unchanged. New Rollout scopes in 00f compare a freshly trained rollout-label model with the saved v0.7.1.2 imitation model and shared OR controls. No full-horizon value guarantee or policy-gradient RL.
+
+## v0.7.1.2 — verified GELU gradient fix
+
+See [UPGRADE_v0.7.1.2.md](UPGRADE_v0.7.1.2.md). Native MLX GELU replaces custom expression; full parity with the temporary substitution passed in user-provided Mac log. Re-run permanent release smoke. No dependency changes; retrain MLX checkpoints.
+
+## v0.7.1.1 — historical MLX GPU / JAX CPU
+
+See [UPGRADE_v0.7.1.1.md](UPGRADE_v0.7.1.1.md). Separate MLX environment, JAX CPU shared-weight reference and parity test, no JAX MPS. Same graph architecture, teacher protocol, OR and frozen dataset. MLX numerical verification requires the Mac.
+
+## v0.7.1 — historical Metal-first dynamic graph ranking
+
+See [UPGRADE_v0.7.1.md](UPGRADE_v0.7.1.md) and [docs/graph_metal_v071.md](docs/graph_metal_v071.md). MPS was the default in this historical release; superseded after runtime errors. Run numerical preflight before training. Historical v0.7 instructions below are retained for provenance only.
+
+## v0.7 — historical learned vehicle candidate ranking
+
+See [UPGRADE_v0.7.md](UPGRADE_v0.7.md) and [docs/neural_search.md](docs/neural_search.md). Section 00f uses the existing native JAX CPU worker and frozen Fleet-v2 dataset. Fit a sparse-summary Flax dual encoder using verified v0.4.3 NA Train assignments, then compare unrestricted, heuristic Top-K and neural Top-K under a shared cached-capacity insertion kernel; add the v0.6 classical arm for wall-clock comparisons. No RL, learned local search, dense graph attention, or EU case evaluation in this iteration. Native Flax/Optax/Orbax runtime and real-data performance require Mac verification.
 
 ## v0.6.1 — core OR search improvement
 
