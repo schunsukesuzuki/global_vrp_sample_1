@@ -4,6 +4,12 @@
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
+## Application preview
+
+![Experiment configuration and completed selector training](docs/screenshots/01-experiment-configuration.jpg)
+
+*Experiment configuration: native MLX GPU worker, frozen NA dataset, fixed replay budget and seed; selector training completed on all 46 cases.*
+
 ## What the application does
 
 - **Decision support:** configure experiments in a React UI, compare candidate plans and inspect verification, metrics and development history.
@@ -27,6 +33,10 @@ Rollout served **137 additional visits** relative to unrestricted OR; all 11 cas
 The subsequent verified shared-budget portfolio (v0.7.3) served 8,395 visits and improved the objective on all 11 cases versus unrestricted OR at the same total replay cap. This motivates problem-aware allocation rather than relying on a single solver.
 
 These are recorded development results, not blind-test or production performance guarantees. Equal replay caps do not imply equal actual work or wall time. **v0.7.4 training completed:** 46/46 NA training cases verified, 207.67 million route evaluations, and a Bayesian fit in 0.017 s after the budget sweep. Five-fold grouped selector diagnostics tied uniform allocation on all 46 cases; empirical coverage of nominal 90% marginal prediction intervals was 74.3%. These are training diagnostics, not evidence of adaptive superiority. Separate validation performance remains unreported. [Evidence and limitations](docs/validation.md).
+
+![Bayesian selector training diagnostics and correctness gate](docs/screenshots/02-bayesian-training-diagnostics.jpg)
+
+*Training diagnostics: correctness gate PASS; the grouped results and predictive interval coverage are reported alongside the computational budget.*
 
 ## Architecture
 
@@ -57,6 +67,10 @@ flowchart LR
 ```
 
 The [closed-loop journal](docs/closed_loop_journal.md) records configuration, hypotheses, metrics, code provenance, failures and review decisions. Correctness gates are separate from performance claims. The outer development loop is human-governed, not autonomous self-modification.
+
+![Closed-loop development journal with event timeline](docs/screenshots/03-closed-loop-journal.jpg)
+
+*Development journal: versioned experiment evidence, filters, export controls and human review of research direction.*
 
 ## Core methods
 
