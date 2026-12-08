@@ -24,9 +24,24 @@ v0.7.3 portfolio on the same cases:
 
 Both portfolios verified all 11 cases. Shared improved all 11 against unrestricted at the same cap. Full chooses the best standalone solution by construction and has four times the cap; it is not a fair equal-budget superiority comparison.
 
-## v0.7.4 evaluation plan
+## v0.7.4 Bayesian selector: completed training and next evaluation
 
-The Bayesian selector is implemented. It fits on 46 NA Train cases, compares seven policies at the same total replay cap on 11 NA validation cases, and records the allocation before search. No completed v0.7.4 performance result is asserted in this repository. See [selector protocol](selector_v074.md).
+Recorded local UI diagnostics (run `ef48fb5a3f92`, MLX GPU, seed 42, Top-K=4, replay cap B=1,000,000):
+
+| Training diagnostic | Observed |
+|---|---:|
+| Verified cases | 46/46 |
+| Budget-sweep observations per arm | 184 |
+| Actual route evaluations | 207,670,276 |
+| Aggregate algorithm runtime | 4,961.70 s |
+| Bayesian fit time | 0.0166 s |
+| Grouped selector cross-validation | 5 folds |
+| Adaptive vs uniform in grouped diagnostics | 46 ties |
+| Empirical coverage of nominal 90% marginal intervals | 74.33% |
+
+The correctness/training gate passed. The fit time excludes the expensive sweep. Ties do not establish adaptive superiority, and the intervals exhibit undercoverage. The neural models have seen all NA training cases; grouped diagnostics validate only the selector, not independent neural generalization. These values are transcribed from the supplied UI screenshots, not a fresh reproduction or a complete evidence archive.
+
+Next: compare seven policies at equal total replay cap on 11 NA development-validation cases, recording allocation before search. No completed validation performance result for v0.7.4 is asserted here. See [selector protocol](selector_v074.md).
 
 ## Correctness and limitations
 
