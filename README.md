@@ -1,6 +1,14 @@
-# Global Logistics Scientific Harness v0.7.2 — Counterfactual Rollout Learning
+# Global Logistics Scientific Harness v0.7.4 — Bayesian Algorithm Selection
 
 Mac Studio 64GB / Apple Silicon. Docker Compose + JAX/Flax EARLI-inspired + PyVRP + closed-loop journal; optional MLX/E2B. No synthetic fallback, no automatic constraint relaxation. The legacy solver and NN are unchanged. Fleet-v2 has a separate constructive OR baseline and verifier.
+
+## v0.7.4 — Bayesian problem-aware algorithm selection
+
+See [UPGRADE_v0.7.4.md](UPGRADE_v0.7.4.md) and [docs/selector_v074.md](docs/selector_v074.md). Fit a CPU conjugate Bayesian model on 46 NA Train cases with four budget levels per arm. Compare adaptive allocation, equal four-arm allocation, equal NN-only allocation and four standalone arms at the same total cap. No NN retraining or EU evaluation.
+
+## v0.7.3 — verified algorithm portfolio
+
+See [UPGRADE_v0.7.3.md](UPGRADE_v0.7.3.md) and [docs/portfolio_v073.md](docs/portfolio_v073.md). Reuse both trained models, run four standalone and four shared-cap arms, independently verify and recommend a route plan. No retraining, new algorithm or EU evaluation.
 
 ## v0.7.2 — bounded counterfactual rollout preferences
 

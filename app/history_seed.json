@@ -1961,5 +1961,345 @@
     "run_id": "33ccb17a19cd",
     "iteration": null,
     "origin": "retrospective_import"
+  },
+  {
+    "version": "0.7.2",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_evidence_sha256": "ddd283d0723d1acde4fdc657dcfdca50205bd97119e64f1b40ac616ce16d821c",
+      "config": {
+        "version": "0.7.2",
+        "protocol": "fleet-counterfactual-rollout-v1",
+        "feature_version": "fleet-graph-dynamic-v2",
+        "scope": "rollout_validation",
+        "budget_mode": "evaluations",
+        "limit": 1000000.0,
+        "seed": 42,
+        "topk": 4,
+        "steps": 2000,
+        "model_run_id": "c5281da12633",
+        "holdout_accessed": false,
+        "teacher": "bounded counterfactual rollout lexicographic preferences; no imitation labels",
+        "search": "cached-capacity constructive search, fixed max 8 starts; dynamic graph top-K with fallback; shared route elimination for flagged cases",
+        "platform": "macOS-14.5-arm64-arm-64bit",
+        "backend": "mlx-gpu",
+        "devices": [
+          "Device(gpu, 0)"
+        ],
+        "mlx_version": "0.32.5",
+        "checkpoint_format": "mlx-npz-v1",
+        "rollout_horizon": 16,
+        "rollout_states": 12,
+        "rollout_candidates": 4,
+        "rollout_case_cap": 300000,
+        "manifest_sha256": "e3e38a7a0dadec8170bf734f9277b8a228ddaad526eca9a67ac97c99d6eea6b0",
+        "planned_ids": [
+          "pb-0009",
+          "pb-0027",
+          "pb-0075",
+          "pb-0083",
+          "pb-0084",
+          "pb-0098",
+          "pb-0110",
+          "pb-0208",
+          "pb-0223",
+          "pb-0225",
+          "pb-0237"
+        ]
+      },
+      "summary": {
+        "gate_pass": true,
+        "status_counts": {
+          "VERIFIED": 11
+        },
+        "arms": {
+          "heuristic_topk": {
+            "cases": 11,
+            "served": 8269,
+            "unserved": 1400,
+            "all_served_cases": 5,
+            "total_travel_seconds": 2300169,
+            "seconds": 148.995324292453,
+            "ranking_seconds": 0.30847550579346716,
+            "evaluations": 5588619
+          },
+          "imitation_topk": {
+            "cases": 11,
+            "served": 8371,
+            "unserved": 1298,
+            "all_served_cases": 7,
+            "total_travel_seconds": 2033479,
+            "seconds": 270.5046850841027,
+            "ranking_seconds": 125.18017129623331,
+            "evaluations": 5617387
+          },
+          "neural_topk": {
+            "cases": 11,
+            "served": 8407,
+            "unserved": 1262,
+            "all_served_cases": 6,
+            "total_travel_seconds": 1962739,
+            "seconds": 261.0918658764567,
+            "ranking_seconds": 123.10077537805773,
+            "evaluations": 5356239
+          },
+          "unrestricted": {
+            "cases": 11,
+            "served": 8270,
+            "unserved": 1399,
+            "all_served_cases": 5,
+            "total_travel_seconds": 2322377,
+            "seconds": 143.4811985832639,
+            "ranking_seconds": 0.0,
+            "evaluations": 5617744
+          }
+        },
+        "neural_vs": {
+          "heuristic_topk": {
+            "IMPROVED": 7,
+            "REGRESSED": 2,
+            "TIED": 2
+          },
+          "imitation_topk": {
+            "REGRESSED": 7,
+            "IMPROVED": 4
+          },
+          "unrestricted": {
+            "IMPROVED": 8,
+            "REGRESSED": 2,
+            "TIED": 1
+          }
+        },
+        "note": "Correctness gate only. Count cap not equal actual work; legacy arm only wall mode. No superiority claim or EU evaluation.",
+        "compile_warmup_seconds": 0.0026929581072181463,
+        "imitation_warmup_seconds": 0.01173774991184473,
+        "same_higher_priority_travel": {
+          "cases": 8,
+          "imitation_seconds": 1690121,
+          "rollout_seconds": 1622498,
+          "note": "Equal higher-priority objective values, not necessarily identical visit sets."
+        },
+        "comparison_design": "Same model architecture, initialization seed, training steps, OR search, evaluation cap and per-case seed. Teacher source, trajectory distribution and number of distinct pairs differ."
+      },
+      "retrospective_portfolio": {
+        "served": 8424,
+        "selected_arms": {
+          "imitation_topk": 7,
+          "neural_topk": 4
+        },
+        "evaluations": 22179989,
+        "note": "Ex-post selection of recorded objective vectors; four standalone arms, not a shared-budget experiment or an ex-ante predictor. Raw matrices not in evidence."
+      }
+    },
+    "key": "portfolio-source:cea3ffe8b171",
+    "run_id": "cea3ffe8b171",
+    "iteration": null,
+    "origin": "retrospective_import"
+  },
+  {
+    "version": "0.7.3",
+    "kind": "retrospective_assessment",
+    "payload": {
+      "source_archive": "neural_7e3d2b171ca4.zip",
+      "archive_sha256": "2e94eaef8ba2d12ef757bdbdd0f5f353ad1c2ed77e54f897d21aec8318995fc5",
+      "config": {
+        "version": "0.7.3",
+        "protocol": "verified-portfolio-v1",
+        "feature_version": "fleet-graph-dynamic-v2",
+        "scope": "portfolio_validation",
+        "budget_mode": "evaluations",
+        "limit": 1000000.0,
+        "seed": 42,
+        "topk": 4,
+        "steps": 2000,
+        "model_run_id": "c5281da12633",
+        "holdout_accessed": false,
+        "teacher": "no training; reuse hash-verified rollout model and its imitation parent",
+        "search": "cached-capacity constructive search, fixed max 8 starts; dynamic graph top-K with fallback; shared route elimination for flagged cases",
+        "platform": "macOS-14.5-arm64-arm-64bit",
+        "backend": "mlx-gpu",
+        "devices": [
+          "Device(gpu, 0)"
+        ],
+        "mlx_version": "0.32.5",
+        "checkpoint_format": "mlx-npz-v1",
+        "rollout_horizon": 16,
+        "rollout_states": 12,
+        "rollout_candidates": 4,
+        "rollout_case_cap": 300000,
+        "portfolio_design": "four standalone arms plus four independently restarted shared-cap arms; full portfolio reuses standalone solutions",
+        "portfolio_shared_caps": {
+          "unrestricted": 250000,
+          "heuristic_topk": 250000,
+          "imitation_topk": 250000,
+          "neural_topk": 250000
+        },
+        "portfolio_full_cap": 4000000,
+        "manifest_sha256": "e3e38a7a0dadec8170bf734f9277b8a228ddaad526eca9a67ac97c99d6eea6b0",
+        "planned_ids": [
+          "pb-0009",
+          "pb-0027",
+          "pb-0075",
+          "pb-0083",
+          "pb-0084",
+          "pb-0098",
+          "pb-0110",
+          "pb-0208",
+          "pb-0223",
+          "pb-0225",
+          "pb-0237"
+        ]
+      },
+      "summary": {
+        "gate_pass": true,
+        "status_counts": {
+          "VERIFIED": 11
+        },
+        "arms": {
+          "heuristic_topk": {
+            "cases": 11,
+            "served": 8269,
+            "unserved": 1400,
+            "all_served_cases": 5,
+            "total_travel_seconds": 2300169,
+            "seconds": 144.4545404172968,
+            "ranking_seconds": 0.26833114749751985,
+            "evaluations": 5588619
+          },
+          "imitation_topk": {
+            "cases": 11,
+            "served": 8371,
+            "unserved": 1298,
+            "all_served_cases": 7,
+            "total_travel_seconds": 2033479,
+            "seconds": 267.3777128334623,
+            "ranking_seconds": 124.51728712953627,
+            "evaluations": 5617387
+          },
+          "neural_topk": {
+            "cases": 11,
+            "served": 8407,
+            "unserved": 1262,
+            "all_served_cases": 6,
+            "total_travel_seconds": 1962739,
+            "seconds": 250.27008496131748,
+            "ranking_seconds": 118.70802178652957,
+            "evaluations": 5356239
+          },
+          "unrestricted": {
+            "cases": 11,
+            "served": 8270,
+            "unserved": 1399,
+            "all_served_cases": 5,
+            "total_travel_seconds": 2322377,
+            "seconds": 142.21012295689434,
+            "ranking_seconds": 0.0,
+            "evaluations": 5617744
+          }
+        },
+        "neural_vs": {
+          "heuristic_topk": {
+            "IMPROVED": 7,
+            "REGRESSED": 2,
+            "TIED": 2
+          },
+          "imitation_topk": {
+            "REGRESSED": 7,
+            "IMPROVED": 4
+          },
+          "unrestricted": {
+            "IMPROVED": 8,
+            "REGRESSED": 2,
+            "TIED": 1
+          }
+        },
+        "note": "Correctness gate only. Count cap not equal actual work; legacy arm only wall mode. No superiority claim or EU evaluation.",
+        "compile_warmup_seconds": 0.002382666105404496,
+        "imitation_warmup_seconds": 0.012396958190947771,
+        "same_higher_priority_travel": {
+          "cases": 8,
+          "imitation_seconds": 1690121,
+          "rollout_seconds": 1622498,
+          "note": "Equal higher-priority objective values, not necessarily identical visit sets."
+        },
+        "comparison_design": "Same model architecture, initialization seed, training steps, OR search, evaluation cap and per-case seed. Teacher source, trajectory distribution and number of distinct pairs differ.",
+        "portfolio": {
+          "gate_pass": true,
+          "verified_cases": 11,
+          "note": "Shared: total replay cap equals one standalone arm cap, not equal actual work or time. Full: four standalone caps; reuses their solutions. No ex-ante selection or EU evaluation.",
+          "portfolio_shared": {
+            "cases": 11,
+            "served": 8395,
+            "unserved": 1274,
+            "all_served_cases": 7,
+            "total_travel_seconds": 1953079,
+            "evaluations": 6938166,
+            "total_cap": 11000000,
+            "algorithm_seconds": 243.26107528735884,
+            "selection_seconds": 0.12803920963779092,
+            "selected_arms": {
+              "imitation_topk": 7,
+              "neural_topk": 4
+            },
+            "tied_cases": 0,
+            "vs_standalone": {
+              "unrestricted": {
+                "IMPROVED": 11
+              },
+              "heuristic_topk": {
+                "IMPROVED": 11
+              },
+              "imitation_topk": {
+                "TIED": 6,
+                "IMPROVED": 4,
+                "REGRESSED": 1
+              },
+              "neural_topk": {
+                "IMPROVED": 7,
+                "REGRESSED": 3,
+                "TIED": 1
+              }
+            }
+          },
+          "portfolio_full": {
+            "cases": 11,
+            "served": 8424,
+            "unserved": 1245,
+            "all_served_cases": 7,
+            "total_travel_seconds": 1880895,
+            "evaluations": 22179989,
+            "total_cap": 44000000,
+            "algorithm_seconds": 804.3124611689709,
+            "selection_seconds": 0.16727999853901565,
+            "selected_arms": {
+              "imitation_topk": 7,
+              "neural_topk": 4
+            },
+            "tied_cases": 0,
+            "vs_standalone": {
+              "unrestricted": {
+                "IMPROVED": 11
+              },
+              "heuristic_topk": {
+                "IMPROVED": 11
+              },
+              "imitation_topk": {
+                "TIED": 7,
+                "IMPROVED": 4
+              },
+              "neural_topk": {
+                "IMPROVED": 7,
+                "TIED": 4
+              }
+            }
+          }
+        }
+      },
+      "note": "User-supplied NA Validation portfolio evidence. Shared and Full have different total caps; same cap does not imply same actual work. This summary is NOT selector training data."
+    },
+    "key": "selector-source:7e3d2b171ca4",
+    "run_id": "7e3d2b171ca4",
+    "iteration": null,
+    "origin": "retrospective_import"
   }
 ]

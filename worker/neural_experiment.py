@@ -6,8 +6,8 @@ import numpy as np
 from app import dataset_profile as dp, fleet_selection as fs, fleet_experiment as fe, fleet_or, objective_solver, objective_eval as ev, objective_controls as controls, objective_experiment as oe, journal, neural_search as ns, neural_features as nf
 
 PROTOCOL='fleet-neural-graph-dynamic-v2'
-SCOPES=('controlled','train','smoke','na_validation','rollout_controlled','rollout_train','rollout_smoke','rollout_validation')
-VERSION='0.7.2'
+SCOPES=('controlled','train','smoke','na_validation','rollout_controlled','rollout_train','rollout_smoke','rollout_validation','portfolio_smoke','portfolio_validation')
+VERSION='0.7.4'
 def folder(root,rid):
     if not re.fullmatch('[a-f0-9]{12}',rid):raise ValueError('invalid neural run id')
     return Path(root)/'neural_runs'/rid
@@ -29,9 +29,9 @@ def teacher(root,m,row,p):
 
 def rows_for(m,scope):
     if scope in ('train','rollout_train'):return [r for r in m['rows'] if r['split']=='na_train' and r['disposition']=='INCLUDED']
-    if scope not in ('smoke','na_validation','rollout_smoke','rollout_validation'):raise ValueError('invalid scope')
+    if scope not in ('smoke','na_validation','rollout_smoke','rollout_validation','portfolio_smoke','portfolio_validation'):raise ValueError('invalid scope')
     rows=oe.rows_for(m,'na_validation')
-    if scope in ('smoke','rollout_smoke'):return sorted(rows,key=lambda r:(r['stops'],r['case_id']))[:2]
+    if scope in ('smoke','rollout_smoke','portfolio_smoke'):return sorted(rows,key=lambda r:(r['stops'],r['case_id']))[:2]
     return rows
 
 def hash_tree(path):
@@ -42,7 +42,7 @@ def model_load(root,rid,m,rollout=False):
     from app import rollout_teacher as rt
     d=folder(root,rid);s=dp.read(d/'status.json');md=dp.read(d/'model_manifest.json')
     if s.get('phase')!='complete' or s['config']['scope']!=('rollout_train' if rollout else 'train') or md['manifest_sha256']!=m['manifest_sha256_self'] or md['feature_version']!=nf.FEATURE_VERSION or md['protocol']!=(rt.PROTOCOL if rollout else PROTOCOL):raise ValueError('incompatible trained model')
-    if gb.selected()=='mlx' and (s['config'].get('version') not in ('0.7.1.2',VERSION) or md.get('activation')!='mlx.nn.gelu_approx'):raise ValueError('MLX checkpoint predates verified GELU gradient; retrain in v0.7.1.2')
+    if gb.selected()=='mlx' and (s['config'].get('version') not in ('0.7.1.2','0.7.2','0.7.3',VERSION) or md.get('activation')!='mlx.nn.gelu_approx'):raise ValueError('MLX checkpoint predates verified GELU gradient; retrain in v0.7.1.2')
     if md['train_ids']!=[r['case_id'] for r in rows_for(m,'train')]:raise ValueError('training cohort mismatch')
     if hash_tree(d/'checkpoint')!=md['checkpoint_hashes']:raise ValueError('checkpoint hash mismatch')
     if rollout:
@@ -80,9 +80,11 @@ def summarize(results):
     return {'gate_pass':bool(results) and len(valid)==len(results),'status_counts':dict(Counter(r['status'] for r in results)),'arms':s,'neural_vs':{k:dict(Counter(r['comparisons'][k] for r in valid if k in r['comparisons'])) for k in names if k!='neural_topk'},'note':'Correctness gate only. Count cap not equal actual work; legacy arm only wall mode. No superiority claim or EU evaluation.'}
 
 def run(root,rid,scope,mode,limit,seed,topk,steps,model_run_id=None):
-    from app import rollout_teacher as rt
-    is_rollout=scope.startswith('rollout_');is_control=scope in ('controlled','rollout_controlled');is_train=scope in ('train','rollout_train')
-    protocol=rt.PROTOCOL if is_rollout else PROTOCOL
+    from app import rollout_teacher as rt, portfolio as pf
+    is_portfolio=scope.startswith('portfolio_')
+    if is_portfolio and mode!='evaluations':raise ValueError('portfolio requires evaluation count mode')
+    is_rollout=is_portfolio or scope.startswith('rollout_');is_control=scope in ('controlled','rollout_controlled');is_train=scope in ('train','rollout_train')
+    protocol=pf.PROTOCOL if is_portfolio else rt.PROTOCOL if is_rollout else PROTOCOL
     root=Path(root).resolve();d=folder(root,rid);d.mkdir(parents=True,exist_ok=True);results=[];total=0
     cfg={'version':VERSION,'protocol':protocol,'feature_version':nf.FEATURE_VERSION,'scope':scope,'budget_mode':mode,'limit':limit,'seed':seed,'topk':topk,'steps':steps,'model_run_id':model_run_id,'holdout_accessed':False,'teacher':'verified v0.4.3 historical assignment; interleaved route prefix pairwise imitation; no counterfactual labels','search':'cached-capacity constructive search, fixed max 8 starts; dynamic graph top-K with fallback; shared route elimination for flagged cases','platform':platform.platform()}
     def status(phase,done,**kw):dp.atomic(d/'status.json',{'run_id':rid,'config':cfg,'phase':phase,'done':done,'processed':len(results),'total':total,'results':results,**kw})
@@ -92,11 +94,12 @@ def run(root,rid,scope,mode,limit,seed,topk,steps,model_run_id=None):
         cfg.update(gb.info());nr=gb.ranker()
         if scope not in SCOPES:raise ValueError('invalid scope')
         if is_rollout:cfg.update(teacher='bounded counterfactual rollout lexicographic preferences; no imitation labels',rollout_horizon=rt.HORIZON,rollout_states=rt.STATES,rollout_candidates=rt.CANDIDATES,rollout_case_cap=rt.CASE_CAP)
+        if is_portfolio:cfg.update(teacher='no training; reuse hash-verified rollout model and its imitation parent',portfolio_design='four standalone arms plus four independently restarted shared-cap arms; full portfolio reuses standalone solutions',portfolio_shared_caps=pf.allocation(limit),portfolio_full_cap=4*int(limit))
         if is_control:m=None;ps=controls.fixtures();rows=[{'case_id':p['case_id'],'stops':len(p['visits']),'split':'synthetic'} for p in ps]
         else:
             m=oe.frozen_checked(root);rows=rows_for(m,scope);cfg['manifest_sha256']=m['manifest_sha256_self'];dp.atomic(d/'frozen_dataset.json',m)
         total=len(rows);cfg['planned_ids']=[r['case_id'] for r in rows];dp.atomic(d/'config.json',cfg)
-        for module in (nf,ns,nr,gb,gw,ev,fe,fs,fleet_or,objective_solver,controls,rt): (d/('frozen_'+Path(module.__file__).name)).write_bytes(Path(module.__file__).read_bytes())
+        for module in (nf,ns,nr,gb,gw,ev,fe,fs,fleet_or,objective_solver,controls,rt,pf): (d/('frozen_'+Path(module.__file__).name)).write_bytes(Path(module.__file__).read_bytes())
         if cfg['backend']=='mlx-gpu':
             for source in (Path(__file__).with_name('neural_ranker.py'),Path(__file__).resolve().parents[1]/'scripts/graph_jax_reference.py'):
                 (d/('frozen_'+source.name)).write_bytes(source.read_bytes())
@@ -154,6 +157,10 @@ def run(root,rid,scope,mode,limit,seed,topk,steps,model_run_id=None):
                 if m:p,h=load(root,m,row);r['artifact_sha256']=h
                 else:p=ps[i];dp.atomic(case/'synthetic_input.json',p)
                 r.update(compare_case(p,case,mode,limit,seed,topk,predict,i,row.get('fleet_feasibility_status'),imitation))
+                if is_portfolio:
+                    r['portfolio_full']=pf.recommend(p,case,r['arms'],{a:int(limit) for a in pf.ARMS},case/'portfolio_full')
+                    r['shared_arms'],r['portfolio_shared']=pf.shared_search(p,case/'portfolio_shared',limit,seed,topk,predict,imitation,i,verify_trace,row.get('fleet_feasibility_status'))
+                    if r['portfolio_shared']['status']!='VERIFIED' or r['portfolio_full']['status']!='VERIFIED':r['status']='SAFETY_TIMEOUT'
                 if not m:r['oracle']=controls.exact(p);r['oracle_matches']={k:v['objective_vector']==r['oracle']['vector'] for k,v in r['arms'].items()}
             except Exception as e:r.update(status='CASE_ERROR',error=str(e));(case/'traceback.txt').write_text(traceback.format_exc())
             results.append(r);dp.atomic(case/'result.json',r);dp.append(d/'case_results.jsonl',r);log('neural_case',r);status('evaluating',False)
@@ -164,6 +171,8 @@ def run(root,rid,scope,mode,limit,seed,topk,steps,model_run_id=None):
             matched=[r for r in results if r['status']=='VERIFIED' and r['arms']['imitation_topk']['unserved_count']==r['arms']['neural_topk']['unserved_count'] and (len(r['arms']['neural_topk']['objective_vector'])==2 or r['arms']['imitation_topk']['used_vehicle_count']==r['arms']['neural_topk']['used_vehicle_count'])]
             summary['same_higher_priority_travel']={'cases':len(matched),'imitation_seconds':sum(r['arms']['imitation_topk']['total_travel_seconds'] for r in matched),'rollout_seconds':sum(r['arms']['neural_topk']['total_travel_seconds'] for r in matched),'note':'Equal higher-priority objective values, not necessarily identical visit sets.'}
             summary['comparison_design']='Same model architecture, initialization seed, training steps, OR search, evaluation cap and per-case seed. Teacher source, trajectory distribution and number of distinct pairs differ.'
+        if is_portfolio:
+            summary['portfolio']=pf.summarize(results);summary['gate_pass']=summary['gate_pass'] and summary['portfolio']['gate_pass']
         if is_control:summary['oracle_matches']={a:sum(bool(r.get('oracle_matches',{}).get(a)) for r in results) for a in ns.ARMS};summary['oracle_gate_pass']=all(summary['oracle_matches'][a]==len(rows) for a in ns.ARMS)
         if scope=='rollout_controlled':summary['coverage_trap_oracle_pass']=True
         dp.atomic(d/'summary.json',summary);log('neural_finished',summary|{'human_review':'pending'});status('complete' if summary['gate_pass'] and summary.get('oracle_gate_pass',True) else 'blocked',True,summary=summary)

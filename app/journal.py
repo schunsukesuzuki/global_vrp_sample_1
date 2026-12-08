@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from contextlib import contextmanager
 
-VERSION = '0.7.2'
+VERSION = '0.7.4'
 SCHEMA = 1
 LEGACY_HARNESS_HASHES = {'1f0634e389a331eebc60b56edfceda627046a1800e6f90d5dbeca0c098ad07c3': '0.1', 'ce319b482e5033da6fe052065de924cc4f32aba443b967e1b954f48385f3db00': '0.2'}
 SOURCE = Path(__file__).resolve().parents[1]
@@ -76,7 +76,7 @@ def initialize(root):
     if seed.exists():
         for e in json.loads(seed.read_text()): append(root,**e)
     build=source_manifest()
-    append(root,'version_registered',{'purpose':'Compare counterfactual bounded-rollout preferences against historical assignment imitation.','parent_version':'0.7.1.2','changes':['Constructive trajectory with forced vehicle alternatives and common continuation','Strict lexicographic endpoint labels with independent verification','Four-arm matched evaluation including frozen imitation model'],'not_changed':['Objective B, Fleet-v2 schema, frozen assignment, old solvers, PyVRP, EU holdout'],'source':build},key='release:'+VERSION+':'+build['build_sha256'])
+    append(root,'version_registered',{'purpose':'Predict problem-dependent algorithm performance and allocate a fixed total replay budget before search.','parent_version':'0.7.3','changes':['NA Train-only four-level budget sweep','Conjugate Bayesian performance model and grouped selector diagnostics','Posterior allocation with conservative uniform fallback','Same-cap comparison with uniform, NN-only and four standalone arms'],'not_changed':['Objective B, model weights, shared OR kernel, frozen split, EU holdout'],'source':build},key='release:'+VERSION+':'+build['build_sha256'])
 
 def import_local_legacy(root):
     known={r['run_id'] for r in events(root) if r['run_id'] and r['kind']!='retrospective_assessment'}

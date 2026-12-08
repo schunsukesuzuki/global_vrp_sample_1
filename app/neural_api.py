@@ -12,8 +12,8 @@ def url():return os.getenv('NATIVE_URL','http://host.docker.internal:8100').rstr
 def headers():return {'X-Worker-Token':os.getenv('WORKER_TOKEN','')}
 def worker_health():
     try:
-        r=httpx.get(url()+'/fleet-neural/health',headers=headers(),timeout=3.);r.raise_for_status();v=r.json();return {'ready':v.get('version')=='0.7.2' and v.get('backend') in ('mlx-gpu','cpu') and not v.get('busy'),**v}
-    except Exception as e:return {'ready':False,'error':f'Native v0.7.2 worker unavailable: {e}'}
+        r=httpx.get(url()+'/fleet-neural/health',headers=headers(),timeout=3.);r.raise_for_status();v=r.json();return {'ready':v.get('version')=='0.7.4' and v.get('backend') in ('mlx-gpu','cpu') and not v.get('busy'),**v}
+    except Exception as e:return {'ready':False,'error':f'Native v0.7.4 worker unavailable: {e}'}
 def readiness(root):return {'dataset':oe.readiness(root),'worker':worker_health()}
 def runs(root):return [dp.read(p) for p in sorted((Path(root)/'neural_runs').glob('*/status.json'),key=lambda p:p.stat().st_mtime,reverse=True)]
 def dispatch(root,rid,payload):

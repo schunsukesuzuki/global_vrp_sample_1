@@ -99,6 +99,11 @@ def test_rollout_train_and_eval_with_parent(tmp_path,monkeypatch):
     eid='aabbcc112234';ne.run(tmp_path,eid,'rollout_validation','evaluations',10000,42,4,30,rid)
     s=dp.read(ne.folder(tmp_path,eid)/'status.json');assert s['phase']=='complete',s
     assert s['summary']['neural_vs']['imitation_topk']=={'TIED':1}
+    pid='aabbcc112235';ne.run(tmp_path,pid,'portfolio_validation','evaluations',10000,42,4,30,rid)
+    pstatus=dp.read(ne.folder(tmp_path,pid)/'status.json');assert pstatus['phase']=='complete',pstatus
+    assert pstatus['summary']['portfolio']['portfolio_shared']['total_cap']==10000
+    assert pstatus['summary']['portfolio']['portfolio_full']['total_cap']==40000
+    assert pstatus['results'][0]['portfolio_shared']['status']=='VERIFIED'
     # Tampered teacher audit must invalidate the rollout model.
     (rd/'rollout_labels/train-case.json').write_text('{}')
     with pytest.raises(ValueError,match='rollout evidence hash'):ne.model_load(tmp_path,rid,m,rollout=True)

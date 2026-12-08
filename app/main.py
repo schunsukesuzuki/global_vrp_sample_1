@@ -361,13 +361,14 @@ def download_local(rid:str):
 
 from app import neural_api as na
 class NeuralRequest(BaseModel):
-    scope:Literal['controlled','train','smoke','na_validation','rollout_controlled','rollout_train','rollout_smoke','rollout_validation']='controlled'
+    scope:Literal['controlled','train','smoke','na_validation','rollout_controlled','rollout_train','rollout_smoke','rollout_validation','portfolio_smoke','portfolio_validation','selector_train','selector_smoke','selector_validation']='controlled'
     mode:Literal['wall','evaluations']='evaluations'
     limit:float=Field(default=1000000,gt=0,le=5000000)
     seed:int=Field(default=42,ge=0,le=100000)
     topk:int=Field(default=4,ge=1,le=64)
     steps:int=Field(default=2000,ge=1,le=5000)
     model_run_id:str|None=Field(default=None,pattern=r'^[0-9a-f]{12}$')
+    selector_run_id:str|None=Field(default=None,pattern=r'^[0-9a-f]{12}$')
     accept_noncommercial:bool=False
 @app.get('/fleet/neural/readiness')
 def neural_readiness():return na.readiness(ROOT)
@@ -382,7 +383,10 @@ def start_neural(req:NeuralRequest):
         if req.scope not in ('controlled','rollout_controlled'):
             if not req.accept_noncommercial:raise HTTPException(422,'Review and accept dataset license first')
             if not oe.readiness(ROOT)['ready']:raise HTTPException(422,'Frozen NA dataset required')
-        if req.scope in ('smoke','na_validation','rollout_train','rollout_smoke','rollout_validation') and not req.model_run_id:raise HTTPException(422,'Select completed NA training run')
+        if req.scope.startswith(('portfolio_','selector_')) and req.mode!='evaluations':raise HTTPException(422,'Portfolio requires Evaluation count mode')
+        if req.scope.startswith('selector_') and int(req.limit)%4:raise HTTPException(422,'Selector cap must be divisible by four')
+        if req.scope in ('selector_smoke','selector_validation') and not req.selector_run_id:raise HTTPException(422,'Select completed Selector Train run')
+        if req.scope in ('smoke','na_validation','rollout_train','rollout_smoke','rollout_validation','portfolio_smoke','portfolio_validation','selector_train','selector_smoke','selector_validation') and not req.model_run_id:raise HTTPException(422,'Select completed NA training run')
         h=na.worker_health()
         if not h['ready']:raise HTTPException(422,str(h))
         rid=uuid.uuid4().hex[:12];p=na.folder(ROOT,rid);p.mkdir(parents=True)

@@ -48,18 +48,19 @@ def predict(req:Predict,x_worker_token:str=Header(default='')):
 from typing import Literal
 class NeuralRequest(BaseModel):
     run_id:str=Field(pattern=r'^[0-9a-f]{12}$')
-    scope:Literal['controlled','train','smoke','na_validation','rollout_controlled','rollout_train','rollout_smoke','rollout_validation']
+    scope:Literal['controlled','train','smoke','na_validation','rollout_controlled','rollout_train','rollout_smoke','rollout_validation','portfolio_smoke','portfolio_validation','selector_train','selector_smoke','selector_validation']
     mode:Literal['wall','evaluations']='evaluations'
     limit:float=Field(gt=0,le=5000000)
     seed:int=Field(ge=0,le=100000)
     topk:int=Field(ge=1,le=64)
     steps:int=Field(ge=1,le=5000)
     model_run_id:str|None=Field(default=None,pattern=r'^[0-9a-f]{12}$')
+    selector_run_id:str|None=Field(default=None,pattern=r'^[0-9a-f]{12}$')
 
 @app.get('/fleet-neural/health')
 def neural_health(x_worker_token:str=Header(default='')):
     auth(x_worker_token)
-    return {'version':'0.7.2',**runtime,'busy':lock.locked()}
+    return {'version':'0.7.4',**runtime,'busy':lock.locked()}
 
 @app.post('/fleet-neural/run')
 def neural_run(req:NeuralRequest,x_worker_token:str=Header(default='')):
@@ -67,12 +68,18 @@ def neural_run(req:NeuralRequest,x_worker_token:str=Header(default='')):
     from worker import neural_experiment as ne
     from app import dataset_profile as dp
     if (req.mode=='wall' and not .5<=req.limit<=180) or (req.mode=='evaluations' and (req.limit!=int(req.limit) or req.limit<100)):raise HTTPException(422,'invalid budget')
-    if req.scope in ('smoke','na_validation','rollout_train','rollout_smoke','rollout_validation') and not req.model_run_id:raise HTTPException(422,'trained model required')
+    if req.scope.startswith(('portfolio_','selector_')) and req.mode!='evaluations':raise HTTPException(422,'Portfolio requires Evaluation count mode')
+    if req.scope.startswith('selector_') and int(req.limit)%4:raise HTTPException(422,'Selector cap must be divisible by four')
+    if req.scope in ('selector_smoke','selector_validation') and not req.selector_run_id:raise HTTPException(422,'Select completed Selector Train run')
+    if req.scope in ('smoke','na_validation','rollout_train','rollout_smoke','rollout_validation','portfolio_smoke','portfolio_validation','selector_train','selector_smoke','selector_validation') and not req.model_run_id:raise HTTPException(422,'trained model required')
     d=ne.folder(root,req.run_id);p=d/'status.json'
     if not p.is_file() or dp.read(p).get('phase')!='queued':raise HTTPException(422,'Queued run missing in shared artifacts; check CHECKPOINT_DIR and Docker bind mount')
     if not lock.acquire(blocking=False):raise HTTPException(409,'Native worker busy')
     try:
         if dp.read(p).get('phase')!='queued':raise HTTPException(409,'run already started')
-        ne.run(root,req.run_id,req.scope,req.mode,req.limit,req.seed,req.topk,req.steps,req.model_run_id)
+        if req.scope.startswith('selector_'):
+            from worker import selector_experiment as se
+            se.run(root,req.run_id,req.scope,req.mode,req.limit,req.seed,req.topk,req.steps,req.model_run_id,req.selector_run_id)
+        else:ne.run(root,req.run_id,req.scope,req.mode,req.limit,req.seed,req.topk,req.steps,req.model_run_id)
         return {'run_id':req.run_id,'phase':dp.read(p)['phase']}
     finally:lock.release()
