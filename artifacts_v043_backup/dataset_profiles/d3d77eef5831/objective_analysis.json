@@ -1,0 +1,33 @@
+{
+  "id": "B-lex-v1-draft",
+  "status": "PROPOSED_NOT_IMPLEMENTED",
+  "decision_variables": "Each visit assigned to exactly one feasible route or marked unserved; each vehicle at most one route.",
+  "hard_constraints": [
+    "no duplicate visits",
+    "vehicle capacity per dimension",
+    "time windows and service duration",
+    "shift endpoints and horizon",
+    "fleet availability"
+  ],
+  "ranking_if_minimize_vehicles_true": [
+    "unserved_count",
+    "used_vehicle_count",
+    "total_travel_seconds"
+  ],
+  "ranking_if_minimize_vehicles_false": [
+    "unserved_count",
+    "total_travel_seconds"
+  ],
+  "comparison": "lexicographic minimization, not arbitrary weighted sums; no tradeoff of one unserved stop for travel improvement",
+  "not_equivalent_to": "Routific proprietary scoring or observed operational outcomes; equal visit priorities are an assumption",
+  "current_solver": "unchanged all visits mandatory / travel only. Gate 0 still blocks incompatible input.",
+  "acceptance_tests": [
+    "independent verifier partitions served/unserved exactly",
+    "hard constraints hold on served routes",
+    "one fewer unserved wins regardless of travel",
+    "fleet preference only when source flag true",
+    "same objective for OR, NN reward, acceptance and reference",
+    "all-served infeasibility is not infeasibility of optional-visit problem"
+  ],
+  "approval": "Human review required before changing objective or frozen evaluation protocol."
+}

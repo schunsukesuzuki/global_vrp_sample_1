@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/app/harness.py", line 78, in run
+    try: dataset=load_real_splits(data_root)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/problem.py", line 34, in load_real_splits
+    if not path.is_file(): raise FileNotFoundError('Real dataset missing. Run python3 -m scripts.import_routific --accept-noncommercial after reviewing license. No synthetic fallback.')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Real dataset missing. Run python3 -m scripts.import_routific --accept-noncommercial after reviewing license. No synthetic fallback.

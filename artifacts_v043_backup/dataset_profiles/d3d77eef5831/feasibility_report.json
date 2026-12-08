@@ -1,0 +1,4892 @@
+[
+  {
+    "case_id": "pb-0001",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "62.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0002",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "69.0",
+        "total_defined_capacity": "219.0",
+        "vehicles_with_dimension": 4,
+        "all_vehicles_defined": true,
+        "utilization": 0.3150684931506849
+      }
+    }
+  },
+  {
+    "case_id": "pb-0003",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "86.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0004",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "349.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0005",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "41.0",
+        "total_defined_capacity": "72.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 0.5694444444444444
+      }
+    }
+  },
+  {
+    "case_id": "pb-0006",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "41.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0007",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "55801.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0008",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "42.0",
+        "total_defined_capacity": "90.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.4666666666666667
+      }
+    }
+  },
+  {
+    "case_id": "pb-0009",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "49.0",
+        "total_defined_capacity": "180.0",
+        "vehicles_with_dimension": 10,
+        "all_vehicles_defined": true,
+        "utilization": 0.2722222222222222
+      }
+    }
+  },
+  {
+    "case_id": "pb-0010",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "67.0",
+        "total_defined_capacity": "201.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "case_id": "pb-0011",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "46.0",
+        "total_defined_capacity": "47.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.9787234042553191
+      }
+    }
+  },
+  {
+    "case_id": "pb-0012",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "211.0",
+        "total_defined_capacity": "218.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 0.9678899082568807
+      }
+    }
+  },
+  {
+    "case_id": "pb-0013",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "31.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0014",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "128.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0015",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "64.0",
+        "total_defined_capacity": "104.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.6153846153846154
+      }
+    }
+  },
+  {
+    "case_id": "pb-0016",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "328.0",
+        "total_defined_capacity": "703.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 0.4665718349928876
+      }
+    }
+  },
+  {
+    "case_id": "pb-0017",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "51.0",
+        "total_defined_capacity": "57.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.8947368421052632
+      }
+    }
+  },
+  {
+    "case_id": "pb-0018",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "75.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0019",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "85.0",
+        "total_defined_capacity": "115.0",
+        "vehicles_with_dimension": 4,
+        "all_vehicles_defined": true,
+        "utilization": 0.7391304347826086
+      }
+    }
+  },
+  {
+    "case_id": "pb-0020",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "83.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0021",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0022",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0023",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "188.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0024",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "529.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0025",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "83.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0026",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "256.0",
+        "total_defined_capacity": "315.0",
+        "vehicles_with_dimension": 4,
+        "all_vehicles_defined": true,
+        "utilization": 0.8126984126984127
+      }
+    }
+  },
+  {
+    "case_id": "pb-0027",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "96.0",
+        "total_defined_capacity": "362.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.26519337016574585
+      }
+    }
+  },
+  {
+    "case_id": "pb-0028",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "5336.0",
+        "total_defined_capacity": "10736.0",
+        "vehicles_with_dimension": 10,
+        "all_vehicles_defined": true,
+        "utilization": 0.4970193740685544
+      }
+    }
+  },
+  {
+    "case_id": "pb-0029",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "77.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0030",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0031",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "32.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0032",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "32.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0033",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "108.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0034",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "99.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0035",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "101.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0036",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "745.0",
+        "total_defined_capacity": "1890.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 0.3941798941798942
+      }
+    }
+  },
+  {
+    "case_id": "pb-0037",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "911.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0038",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "105.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0039",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "68.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0040",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "scalar",
+        "demand": "58.0",
+        "capacity": "35.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "58.0",
+        "total_defined_capacity": "35.0",
+        "vehicles_with_dimension": 2,
+        "all_vehicles_defined": true,
+        "utilization": 1.6571428571428573
+      }
+    }
+  },
+  {
+    "case_id": "pb-0041",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "scalar",
+        "demand": "177.0",
+        "capacity": "35.0"
+      },
+      {
+        "kind": "aggregate_service_time",
+        "service_seconds": 42480,
+        "shift_seconds": 19800
+      }
+    ],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "177.0",
+        "total_defined_capacity": "35.0",
+        "vehicles_with_dimension": 2,
+        "all_vehicles_defined": true,
+        "utilization": 5.057142857142857
+      }
+    }
+  },
+  {
+    "case_id": "pb-0042",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "80.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0043",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "122.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0044",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "170.0",
+        "total_defined_capacity": "290.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.5862068965517241
+      }
+    }
+  },
+  {
+    "case_id": "pb-0045",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "42.0",
+        "total_defined_capacity": "174.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.2413793103448276
+      }
+    }
+  },
+  {
+    "case_id": "pb-0046",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "131.0",
+        "total_defined_capacity": "131.0",
+        "vehicles_with_dimension": 8,
+        "all_vehicles_defined": true,
+        "utilization": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "pb-0047",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "136.0",
+        "total_defined_capacity": "175.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 0.7771428571428571
+      }
+    }
+  },
+  {
+    "case_id": "pb-0048",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "39.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0049",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "39473.0",
+        "total_defined_capacity": "157892.0",
+        "vehicles_with_dimension": 4,
+        "all_vehicles_defined": true,
+        "utilization": 0.25
+      }
+    }
+  },
+  {
+    "case_id": "pb-0050",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "43.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0051",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "37.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0052",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0053",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "68.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0054",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "'int' object is not iterable",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "42.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0055",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "105.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0056",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_service_time",
+        "service_seconds": 194400,
+        "shift_seconds": 172800
+      }
+    ],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "324.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0057",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "38.0",
+        "total_defined_capacity": "74.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.5135135135135135
+      }
+    }
+  },
+  {
+    "case_id": "pb-0058",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "66.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0059",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "100.0",
+        "total_defined_capacity": "127.0",
+        "vehicles_with_dimension": 4,
+        "all_vehicles_defined": true,
+        "utilization": 0.7874015748031497
+      }
+    }
+  },
+  {
+    "case_id": "pb-0060",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "383.0",
+        "total_defined_capacity": "660.0",
+        "vehicles_with_dimension": 20,
+        "all_vehicles_defined": true,
+        "utilization": 0.5803030303030303
+      }
+    }
+  },
+  {
+    "case_id": "pb-0061",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "229.0",
+        "total_defined_capacity": "660.0",
+        "vehicles_with_dimension": 20,
+        "all_vehicles_defined": true,
+        "utilization": 0.346969696969697
+      }
+    }
+  },
+  {
+    "case_id": "pb-0062",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "192.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0063",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "57.0",
+        "total_defined_capacity": "171.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "case_id": "pb-0064",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "32.0",
+        "total_defined_capacity": "45.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.7111111111111111
+      }
+    }
+  },
+  {
+    "case_id": "pb-0065",
+    "region": "EU",
+    "feasibility_status": "PROVEN_INFEASIBLE",
+    "proofs": [
+      {
+        "code": "TOTAL_CAPACITY",
+        "required": 770,
+        "available": 380
+      },
+      {
+        "code": "FLEET_TIME_LOWER_BOUND",
+        "required": 26327,
+        "available": 23400
+      }
+    ],
+    "bounds": {
+      "demand": 770,
+      "fleet_capacity": 380,
+      "capacity_min_vehicles": 3,
+      "service_seconds": 13860,
+      "fleet_shift_seconds": 23400,
+      "incoming_arc_lower_bound": 10211,
+      "outgoing_arc_lower_bound": 10260,
+      "assignment_travel_lower_bound": 12467,
+      "travel_lower_bound": 12467,
+      "total_work_lower_bound": 26327
+    },
+    "reason": null,
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "scalar",
+        "demand": "77.0",
+        "capacity": "38.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "77.0",
+        "total_defined_capacity": "38.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 2.026315789473684
+      }
+    }
+  },
+  {
+    "case_id": "pb-0066",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "647.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0067",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "8056.0",
+        "total_defined_capacity": "114672.0",
+        "vehicles_with_dimension": 46,
+        "all_vehicles_defined": true,
+        "utilization": 0.07025254639319102
+      }
+    }
+  },
+  {
+    "case_id": "pb-0068",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1038.0",
+        "total_defined_capacity": "14532.0",
+        "vehicles_with_dimension": 14,
+        "all_vehicles_defined": true,
+        "utilization": 0.07142857142857142
+      }
+    }
+  },
+  {
+    "case_id": "pb-0069",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "7701.0",
+        "total_defined_capacity": "68314.0",
+        "vehicles_with_dimension": 33,
+        "all_vehicles_defined": true,
+        "utilization": 0.11272945516292414
+      }
+    }
+  },
+  {
+    "case_id": "pb-0070",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0071",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0072",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "738.0",
+        "total_defined_capacity": "1805.0",
+        "vehicles_with_dimension": 31,
+        "all_vehicles_defined": true,
+        "utilization": 0.40886426592797787
+      }
+    }
+  },
+  {
+    "case_id": "pb-0073",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "892.0",
+        "total_defined_capacity": "1425.0",
+        "vehicles_with_dimension": 33,
+        "all_vehicles_defined": true,
+        "utilization": 0.6259649122807017
+      }
+    }
+  },
+  {
+    "case_id": "pb-0074",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "491.0",
+        "total_defined_capacity": "491.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "pb-0075",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_service_time",
+        "service_seconds": 140700,
+        "shift_seconds": 129600
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "469.0",
+        "total_defined_capacity": "2814.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 0.16666666666666666
+      }
+    }
+  },
+  {
+    "case_id": "pb-0076",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0077",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0078",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2775.0",
+        "total_defined_capacity": "38400.0",
+        "vehicles_with_dimension": 20,
+        "all_vehicles_defined": true,
+        "utilization": 0.072265625
+      }
+    }
+  },
+  {
+    "case_id": "pb-0079",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "22565.0",
+        "total_defined_capacity": "1134935.0",
+        "vehicles_with_dimension": 169,
+        "all_vehicles_defined": true,
+        "utilization": 0.019882195896681307
+      }
+    }
+  },
+  {
+    "case_id": "pb-0080",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0081",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0082",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1993.0",
+        "total_defined_capacity": "408565.0",
+        "vehicles_with_dimension": 205,
+        "all_vehicles_defined": true,
+        "utilization": 0.004878048780487805
+      }
+    }
+  },
+  {
+    "case_id": "pb-0083",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1685.0",
+        "total_defined_capacity": "2700.0",
+        "vehicles_with_dimension": 9,
+        "all_vehicles_defined": true,
+        "utilization": 0.6240740740740741
+      }
+    }
+  },
+  {
+    "case_id": "pb-0084",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2303.0",
+        "total_defined_capacity": "4800.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 0.47979166666666667
+      }
+    }
+  },
+  {
+    "case_id": "pb-0085",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "1295.0",
+        "capacity": "806.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1295.0",
+        "total_defined_capacity": "806.0",
+        "vehicles_with_dimension": 10,
+        "all_vehicles_defined": true,
+        "utilization": 1.6066997518610422
+      }
+    }
+  },
+  {
+    "case_id": "pb-0086",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2948.0",
+        "total_defined_capacity": "3258.0",
+        "vehicles_with_dimension": 199,
+        "all_vehicles_defined": true,
+        "utilization": 0.9048496009821977
+      }
+    }
+  },
+  {
+    "case_id": "pb-0087",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2829.0",
+        "total_defined_capacity": "3770.0",
+        "vehicles_with_dimension": 271,
+        "all_vehicles_defined": true,
+        "utilization": 0.7503978779840849
+      }
+    }
+  },
+  {
+    "case_id": "pb-0088",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2935.0",
+        "total_defined_capacity": "3438.0",
+        "vehicles_with_dimension": 214,
+        "all_vehicles_defined": true,
+        "utilization": 0.8536940081442699
+      }
+    }
+  },
+  {
+    "case_id": "pb-0089",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2255.0",
+        "total_defined_capacity": "3960.0",
+        "vehicles_with_dimension": 12,
+        "all_vehicles_defined": true,
+        "utilization": 0.5694444444444444
+      }
+    }
+  },
+  {
+    "case_id": "pb-0090",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "268.0",
+        "total_defined_capacity": "5092.0",
+        "vehicles_with_dimension": 19,
+        "all_vehicles_defined": true,
+        "utilization": 0.05263157894736842
+      }
+    }
+  },
+  {
+    "case_id": "pb-0091",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "1163.0",
+        "capacity": "712.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1163.0",
+        "total_defined_capacity": "712.0",
+        "vehicles_with_dimension": 9,
+        "all_vehicles_defined": true,
+        "utilization": 1.6334269662921348
+      }
+    }
+  },
+  {
+    "case_id": "pb-0092",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1192.0",
+        "total_defined_capacity": "1192.0",
+        "vehicles_with_dimension": 24,
+        "all_vehicles_defined": true,
+        "utilization": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "pb-0093",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "3117.0",
+        "total_defined_capacity": "20700.0",
+        "vehicles_with_dimension": 11,
+        "all_vehicles_defined": true,
+        "utilization": 0.15057971014492755
+      }
+    }
+  },
+  {
+    "case_id": "pb-0094",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "578.0",
+        "total_defined_capacity": "1065.0",
+        "vehicles_with_dimension": 25,
+        "all_vehicles_defined": true,
+        "utilization": 0.5427230046948357
+      }
+    }
+  },
+  {
+    "case_id": "pb-0095",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "639.0",
+        "total_defined_capacity": "6390.0",
+        "vehicles_with_dimension": 10,
+        "all_vehicles_defined": true,
+        "utilization": 0.1
+      }
+    }
+  },
+  {
+    "case_id": "pb-0096",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0097",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "786.0",
+        "total_defined_capacity": "900.0",
+        "vehicles_with_dimension": 9,
+        "all_vehicles_defined": true,
+        "utilization": 0.8733333333333333
+      }
+    }
+  },
+  {
+    "case_id": "pb-0098",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "381.0",
+        "capacity": "342.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "381.0",
+        "total_defined_capacity": "342.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 1.1140350877192982
+      }
+    }
+  },
+  {
+    "case_id": "pb-0099",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "593.0",
+        "total_defined_capacity": "840.0",
+        "vehicles_with_dimension": 8,
+        "all_vehicles_defined": true,
+        "utilization": 0.705952380952381
+      }
+    }
+  },
+  {
+    "case_id": "pb-0100",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0101",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1166.0",
+        "total_defined_capacity": "1485.0",
+        "vehicles_with_dimension": 28,
+        "all_vehicles_defined": true,
+        "utilization": 0.7851851851851852
+      }
+    }
+  },
+  {
+    "case_id": "pb-0102",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2380.0",
+        "total_defined_capacity": "3960.0",
+        "vehicles_with_dimension": 12,
+        "all_vehicles_defined": true,
+        "utilization": 0.601010101010101
+      }
+    }
+  },
+  {
+    "case_id": "pb-0103",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "4131.0",
+        "total_defined_capacity": "41112.0",
+        "vehicles_with_dimension": 20,
+        "all_vehicles_defined": true,
+        "utilization": 0.1004816112084063
+      }
+    }
+  },
+  {
+    "case_id": "pb-0104",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0105",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "3150.0",
+        "total_defined_capacity": "22400.0",
+        "vehicles_with_dimension": 13,
+        "all_vehicles_defined": true,
+        "utilization": 0.140625
+      }
+    }
+  },
+  {
+    "case_id": "pb-0106",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "273.0",
+        "total_defined_capacity": "273.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "pb-0107",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0108",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "261.0",
+        "total_defined_capacity": "277.0",
+        "vehicles_with_dimension": 9,
+        "all_vehicles_defined": true,
+        "utilization": 0.9422382671480144
+      }
+    }
+  },
+  {
+    "case_id": "pb-0109",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "337.0",
+        "total_defined_capacity": "345.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.9768115942028985
+      }
+    }
+  },
+  {
+    "case_id": "pb-0110",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "455.0",
+        "total_defined_capacity": "455.0",
+        "vehicles_with_dimension": 10,
+        "all_vehicles_defined": true,
+        "utilization": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "pb-0111",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "664.0",
+        "total_defined_capacity": "4648.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 0.14285714285714285
+      }
+    }
+  },
+  {
+    "case_id": "pb-0112",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0113",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0114",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1152.0",
+        "total_defined_capacity": "20000.0",
+        "vehicles_with_dimension": 40,
+        "all_vehicles_defined": true,
+        "utilization": 0.0576
+      }
+    }
+  },
+  {
+    "case_id": "pb-0115",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0116",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0117",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:HD_DISPONIVEL_GSS": {
+        "total_demand": "0",
+        "total_defined_capacity": "40.0",
+        "vehicles_with_dimension": 2,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0118",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0119",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0120",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0121",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0122",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "2623.0",
+        "capacity": "2218.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2623.0",
+        "total_defined_capacity": "2218.0",
+        "vehicles_with_dimension": 179,
+        "all_vehicles_defined": true,
+        "utilization": 1.1825969341749323
+      }
+    }
+  },
+  {
+    "case_id": "pb-0123",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "73.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0124",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "173.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0125",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0126",
+    "region": "EU",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 50,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 30000,
+      "fleet_shift_seconds": 1710000,
+      "incoming_arc_lower_bound": 52300,
+      "outgoing_arc_lower_bound": 51849,
+      "travel_lower_bound": 52300,
+      "total_work_lower_bound": 82300
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0127",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2353.0",
+        "total_defined_capacity": "3298.0",
+        "vehicles_with_dimension": 201,
+        "all_vehicles_defined": true,
+        "utilization": 0.7134627046694967
+      }
+    }
+  },
+  {
+    "case_id": "pb-0128",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "2479.0",
+        "capacity": "2422.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2479.0",
+        "total_defined_capacity": "2422.0",
+        "vehicles_with_dimension": 346,
+        "all_vehicles_defined": true,
+        "utilization": 1.023534269199009
+      }
+    }
+  },
+  {
+    "case_id": "pb-0129",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "132.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0130",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "171.0",
+        "total_defined_capacity": "265.0",
+        "vehicles_with_dimension": 4,
+        "all_vehicles_defined": true,
+        "utilization": 0.6452830188679245
+      }
+    }
+  },
+  {
+    "case_id": "pb-0131",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 5,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 13800,
+      "fleet_shift_seconds": 188400,
+      "incoming_arc_lower_bound": 6309,
+      "outgoing_arc_lower_bound": 6439,
+      "travel_lower_bound": 6439,
+      "total_work_lower_bound": 20239
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0132",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0133",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0134",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "629.0",
+        "capacity": "516.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "629.0",
+        "total_defined_capacity": "516.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 1.2189922480620154
+      }
+    }
+  },
+  {
+    "case_id": "pb-0135",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "564.0",
+        "capacity": "516.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "564.0",
+        "total_defined_capacity": "516.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 1.0930232558139534
+      }
+    }
+  },
+  {
+    "case_id": "pb-0136",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "120.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0137",
+    "region": "EU",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 5,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 0,
+      "fleet_shift_seconds": 126000,
+      "incoming_arc_lower_bound": 35978,
+      "outgoing_arc_lower_bound": 36142,
+      "travel_lower_bound": 36142,
+      "total_work_lower_bound": 36142
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0138",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0139",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "644.0",
+        "capacity": "602.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "644.0",
+        "total_defined_capacity": "602.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 1.069767441860465
+      }
+    }
+  },
+  {
+    "case_id": "pb-0140",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "352.0",
+        "total_defined_capacity": "640.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 0.55
+      }
+    }
+  },
+  {
+    "case_id": "pb-0141",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0142",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0143",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "0",
+        "total_defined_capacity": "525.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0144",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0145",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "129.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0146",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0147",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "2633.0",
+        "total_defined_capacity": "10350.0",
+        "vehicles_with_dimension": 9,
+        "all_vehicles_defined": true,
+        "utilization": 0.2543961352657005
+      }
+    }
+  },
+  {
+    "case_id": "pb-0148",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0149",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0150",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "171.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0151",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0152",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "622.0",
+        "capacity": "275.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "622.0",
+        "total_defined_capacity": "275.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 2.2618181818181817
+      }
+    }
+  },
+  {
+    "case_id": "pb-0153",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "221.0",
+        "total_defined_capacity": "276.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.8007246376811594
+      }
+    }
+  },
+  {
+    "case_id": "pb-0154",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0155",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 37,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 15540,
+      "fleet_shift_seconds": 1531800,
+      "incoming_arc_lower_bound": 5851,
+      "outgoing_arc_lower_bound": 5764,
+      "travel_lower_bound": 5851,
+      "total_work_lower_bound": 21391
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "1410.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0156",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "106.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0157",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0158",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0159",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 15540,
+      "fleet_shift_seconds": 43200,
+      "incoming_arc_lower_bound": 11966,
+      "outgoing_arc_lower_bound": 11849,
+      "assignment_travel_lower_bound": 21185,
+      "travel_lower_bound": 21185,
+      "total_work_lower_bound": 36725
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "1131.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0160",
+    "region": "NA",
+    "feasibility_status": "PROVEN_INFEASIBLE",
+    "proofs": [
+      {
+        "code": "FLEET_TIME_LOWER_BOUND",
+        "required": 34818,
+        "available": 27420
+      }
+    ],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 20700,
+      "fleet_shift_seconds": 27420,
+      "incoming_arc_lower_bound": 11720,
+      "outgoing_arc_lower_bound": 11542,
+      "assignment_travel_lower_bound": 14118,
+      "travel_lower_bound": 14118,
+      "total_work_lower_bound": 34818
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0161",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "3055.0",
+        "total_defined_capacity": "3205.0",
+        "vehicles_with_dimension": 261,
+        "all_vehicles_defined": true,
+        "utilization": 0.953198127925117
+      }
+    }
+  },
+  {
+    "case_id": "pb-0162",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0163",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "164.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0164",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "AssertionError",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "1691.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0165",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0166",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0167",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "832.0",
+        "total_defined_capacity": "3400.0",
+        "vehicles_with_dimension": 10,
+        "all_vehicles_defined": true,
+        "utilization": 0.2447058823529412
+      }
+    }
+  },
+  {
+    "case_id": "pb-0168",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 5,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 15300,
+      "fleet_shift_seconds": 234000,
+      "incoming_arc_lower_bound": 9681,
+      "outgoing_arc_lower_bound": 9667,
+      "travel_lower_bound": 9681,
+      "total_work_lower_bound": 24981
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0169",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0170",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0171",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "1356.0",
+        "total_defined_capacity": "1363.0",
+        "vehicles_with_dimension": 11,
+        "all_vehicles_defined": true,
+        "utilization": 0.9948642699926632
+      }
+    }
+  },
+  {
+    "case_id": "pb-0172",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0173",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0174",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0175",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "927.0",
+        "capacity": "691.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "927.0",
+        "total_defined_capacity": "691.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 1.341534008683068
+      }
+    }
+  },
+  {
+    "case_id": "pb-0176",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 5,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 11700,
+      "fleet_shift_seconds": 202500,
+      "incoming_arc_lower_bound": 4380,
+      "outgoing_arc_lower_bound": 4397,
+      "travel_lower_bound": 4397,
+      "total_work_lower_bound": 16097
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0177",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "253.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0178",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0179",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "661.0",
+        "total_defined_capacity": "667.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 0.9910044977511244
+      }
+    }
+  },
+  {
+    "case_id": "pb-0180",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0181",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "668.0",
+        "capacity": "602.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "668.0",
+        "total_defined_capacity": "602.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 1.1096345514950166
+      }
+    }
+  },
+  {
+    "case_id": "pb-0182",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "436.0",
+        "capacity": "430.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "436.0",
+        "total_defined_capacity": "430.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 1.013953488372093
+      }
+    }
+  },
+  {
+    "case_id": "pb-0183",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:default",
+        "demand": "521.0",
+        "capacity": "516.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "521.0",
+        "total_defined_capacity": "516.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 1.0096899224806202
+      }
+    }
+  },
+  {
+    "case_id": "pb-0184",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0185",
+    "region": "EU",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 180,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 162000,
+      "fleet_shift_seconds": 6480000,
+      "incoming_arc_lower_bound": 124777,
+      "outgoing_arc_lower_bound": 124646,
+      "travel_lower_bound": 124777,
+      "total_work_lower_bound": 286777
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0186",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 37,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 15540,
+      "fleet_shift_seconds": 1531800,
+      "incoming_arc_lower_bound": 3254,
+      "outgoing_arc_lower_bound": 3249,
+      "travel_lower_bound": 3254,
+      "total_work_lower_bound": 18794
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "1791.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0187",
+    "region": "NA",
+    "feasibility_status": "PROVEN_INFEASIBLE",
+    "proofs": [
+      {
+        "code": "FLEET_TIME_LOWER_BOUND",
+        "required": 34006,
+        "available": 28800
+      }
+    ],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 9000,
+      "fleet_shift_seconds": 28800,
+      "incoming_arc_lower_bound": 16445,
+      "outgoing_arc_lower_bound": 16659,
+      "assignment_travel_lower_bound": 25006,
+      "travel_lower_bound": 25006,
+      "total_work_lower_bound": 34006
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0188",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "601.0",
+        "total_defined_capacity": "1224.0",
+        "vehicles_with_dimension": 16,
+        "all_vehicles_defined": true,
+        "utilization": 0.4910130718954248
+      }
+    }
+  },
+  {
+    "case_id": "pb-0189",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0190",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "180.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0191",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0192",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "450.0",
+        "total_defined_capacity": "516.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 0.872093023255814
+      }
+    }
+  },
+  {
+    "case_id": "pb-0193",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "heterogeneous fleet",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "1101.0",
+        "total_defined_capacity": "5000.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.2202
+      }
+    }
+  },
+  {
+    "case_id": "pb-0194",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "452.0",
+        "total_defined_capacity": "602.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 0.7508305647840532
+      }
+    }
+  },
+  {
+    "case_id": "pb-0195",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:default": {
+        "total_demand": "377.0",
+        "total_defined_capacity": "430.0",
+        "vehicles_with_dimension": 5,
+        "all_vehicles_defined": true,
+        "utilization": 0.8767441860465116
+      }
+    }
+  },
+  {
+    "case_id": "pb-0196",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0197",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "809.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0198",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0199",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0200",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0201",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1706.0",
+        "total_defined_capacity": "16548.0",
+        "vehicles_with_dimension": 11,
+        "all_vehicles_defined": true,
+        "utilization": 0.10309402948996857
+      }
+    }
+  },
+  {
+    "case_id": "pb-0202",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0203",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "3783.0",
+        "total_defined_capacity": "51982.0",
+        "vehicles_with_dimension": 24,
+        "all_vehicles_defined": true,
+        "utilization": 0.07277519141241198
+      }
+    }
+  },
+  {
+    "case_id": "pb-0204",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0205",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "5262.0",
+        "total_defined_capacity": "15786.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": true,
+        "utilization": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "case_id": "pb-0206",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "738.0",
+        "total_defined_capacity": "1805.0",
+        "vehicles_with_dimension": 31,
+        "all_vehicles_defined": true,
+        "utilization": 0.40886426592797787
+      }
+    }
+  },
+  {
+    "case_id": "pb-0207",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0208",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "644.0",
+        "total_defined_capacity": "1485.0",
+        "vehicles_with_dimension": 26,
+        "all_vehicles_defined": true,
+        "utilization": 0.43367003367003365
+      }
+    }
+  },
+  {
+    "case_id": "pb-0209",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "563.0",
+        "total_defined_capacity": "570.0",
+        "vehicles_with_dimension": 15,
+        "all_vehicles_defined": true,
+        "utilization": 0.987719298245614
+      }
+    }
+  },
+  {
+    "case_id": "pb-0210",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "892.0",
+        "total_defined_capacity": "1425.0",
+        "vehicles_with_dimension": 33,
+        "all_vehicles_defined": true,
+        "utilization": 0.6259649122807017
+      }
+    }
+  },
+  {
+    "case_id": "pb-0211",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "7701.0",
+        "total_defined_capacity": "68314.0",
+        "vehicles_with_dimension": 33,
+        "all_vehicles_defined": true,
+        "utilization": 0.11272945516292414
+      }
+    }
+  },
+  {
+    "case_id": "pb-0212",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "8343.0",
+        "total_defined_capacity": "78028.0",
+        "vehicles_with_dimension": 34,
+        "all_vehicles_defined": true,
+        "utilization": 0.10692315579022915
+      }
+    }
+  },
+  {
+    "case_id": "pb-0213",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "959.0",
+        "total_defined_capacity": "1695.0",
+        "vehicles_with_dimension": 30,
+        "all_vehicles_defined": true,
+        "utilization": 0.5657817109144543
+      }
+    }
+  },
+  {
+    "case_id": "pb-0214",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "1263.0",
+        "capacity": "902.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1263.0",
+        "total_defined_capacity": "902.0",
+        "vehicles_with_dimension": 13,
+        "all_vehicles_defined": true,
+        "utilization": 1.400221729490022
+      }
+    }
+  },
+  {
+    "case_id": "pb-0215",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1299.0",
+        "total_defined_capacity": "22083.0",
+        "vehicles_with_dimension": 17,
+        "all_vehicles_defined": true,
+        "utilization": 0.058823529411764705
+      }
+    }
+  },
+  {
+    "case_id": "pb-0216",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "1001.0",
+        "capacity": "731.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1001.0",
+        "total_defined_capacity": "731.0",
+        "vehicles_with_dimension": 15,
+        "all_vehicles_defined": true,
+        "utilization": 1.3693570451436388
+      }
+    }
+  },
+  {
+    "case_id": "pb-0217",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "7256.0",
+        "total_defined_capacity": "71204.0",
+        "vehicles_with_dimension": 45,
+        "all_vehicles_defined": true,
+        "utilization": 0.10190438739396664
+      }
+    }
+  },
+  {
+    "case_id": "pb-0218",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0219",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0220",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "953.0",
+        "total_defined_capacity": "1245.0",
+        "vehicles_with_dimension": 29,
+        "all_vehicles_defined": true,
+        "utilization": 0.7654618473895582
+      }
+    }
+  },
+  {
+    "case_id": "pb-0221",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1017.0",
+        "total_defined_capacity": "1665.0",
+        "vehicles_with_dimension": 29,
+        "all_vehicles_defined": true,
+        "utilization": 0.6108108108108108
+      }
+    }
+  },
+  {
+    "case_id": "pb-0222",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "1131.0",
+        "capacity": "700.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1131.0",
+        "total_defined_capacity": "700.0",
+        "vehicles_with_dimension": 15,
+        "all_vehicles_defined": true,
+        "utilization": 1.6157142857142857
+      }
+    }
+  },
+  {
+    "case_id": "pb-0223",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1106.0",
+        "total_defined_capacity": "13272.0",
+        "vehicles_with_dimension": 12,
+        "all_vehicles_defined": true,
+        "utilization": 0.08333333333333333
+      }
+    }
+  },
+  {
+    "case_id": "pb-0224",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "658.0",
+        "total_defined_capacity": "23688.0",
+        "vehicles_with_dimension": 36,
+        "all_vehicles_defined": true,
+        "utilization": 0.027777777777777776
+      }
+    }
+  },
+  {
+    "case_id": "pb-0225",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "582.0",
+        "capacity": "382.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "582.0",
+        "total_defined_capacity": "382.0",
+        "vehicles_with_dimension": 9,
+        "all_vehicles_defined": true,
+        "utilization": 1.5235602094240839
+      }
+    }
+  },
+  {
+    "case_id": "pb-0226",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "1437.0",
+        "total_defined_capacity": "1437.0",
+        "vehicles_with_dimension": 13,
+        "all_vehicles_defined": true,
+        "utilization": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "pb-0227",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "16049.0",
+        "total_defined_capacity": "247485.0",
+        "vehicles_with_dimension": 112,
+        "all_vehicles_defined": true,
+        "utilization": 0.06484837464896863
+      }
+    }
+  },
+  {
+    "case_id": "pb-0228",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "769.0",
+        "total_defined_capacity": "2100.0",
+        "vehicles_with_dimension": 14,
+        "all_vehicles_defined": true,
+        "utilization": 0.3661904761904762
+      }
+    }
+  },
+  {
+    "case_id": "pb-0229",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:HD_DISPONIVEL_GSS": {
+        "total_demand": "0",
+        "total_defined_capacity": "14.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0230",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "971.0",
+        "total_defined_capacity": "1625.0",
+        "vehicles_with_dimension": 29,
+        "all_vehicles_defined": true,
+        "utilization": 0.5975384615384616
+      }
+    }
+  },
+  {
+    "case_id": "pb-0231",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2255.0",
+        "total_defined_capacity": "3960.0",
+        "vehicles_with_dimension": 12,
+        "all_vehicles_defined": true,
+        "utilization": 0.5694444444444444
+      }
+    }
+  },
+  {
+    "case_id": "pb-0232",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "16422.0",
+        "total_defined_capacity": "1052076.0",
+        "vehicles_with_dimension": 166,
+        "all_vehicles_defined": true,
+        "utilization": 0.015609138503302042
+      }
+    }
+  },
+  {
+    "case_id": "pb-0233",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "5269.0",
+        "total_defined_capacity": "133205.0",
+        "vehicles_with_dimension": 19,
+        "all_vehicles_defined": true,
+        "utilization": 0.039555572238279345
+      }
+    }
+  },
+  {
+    "case_id": "pb-0234",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:HD_DISPONIVEL_GSS": {
+        "total_demand": "0",
+        "total_defined_capacity": "14.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0235",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "21717.0",
+        "total_defined_capacity": "784981.0",
+        "vehicles_with_dimension": 100,
+        "all_vehicles_defined": true,
+        "utilization": 0.027665637767028756
+      }
+    }
+  },
+  {
+    "case_id": "pb-0236",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:HD_DISPONIVEL_GSS": {
+        "total_demand": "0",
+        "total_defined_capacity": "2515.0",
+        "vehicles_with_dimension": 94,
+        "all_vehicles_defined": true,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0237",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "2255.0",
+        "capacity": "1980.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2255.0",
+        "total_defined_capacity": "1980.0",
+        "vehicles_with_dimension": 6,
+        "all_vehicles_defined": true,
+        "utilization": 1.1388888888888888
+      }
+    }
+  },
+  {
+    "case_id": "pb-0238",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0239",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "4033.0",
+        "total_defined_capacity": "16132.0",
+        "vehicles_with_dimension": 4,
+        "all_vehicles_defined": true,
+        "utilization": 0.25
+      }
+    }
+  },
+  {
+    "case_id": "pb-0240",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "2007.0",
+        "capacity": "87.0"
+      },
+      {
+        "kind": "aggregate_service_time",
+        "service_seconds": 1806300,
+        "shift_seconds": 252000
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2007.0",
+        "total_defined_capacity": "87.0",
+        "vehicles_with_dimension": 7,
+        "all_vehicles_defined": true,
+        "utilization": 23.06896551724138
+      }
+    }
+  },
+  {
+    "case_id": "pb-0241",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "2228.0",
+        "capacity": "2218.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2228.0",
+        "total_defined_capacity": "2218.0",
+        "vehicles_with_dimension": 179,
+        "all_vehicles_defined": true,
+        "utilization": 1.0045085662759243
+      }
+    }
+  },
+  {
+    "case_id": "pb-0242",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:HD_DISPONIVEL_GSS": {
+        "total_demand": "0",
+        "total_defined_capacity": "14.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0243",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:HD_DISPONIVEL_GSS": {
+        "total_demand": "0",
+        "total_defined_capacity": "14.0",
+        "vehicles_with_dimension": 3,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0244",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2948.0",
+        "total_defined_capacity": "3277.0",
+        "vehicles_with_dimension": 202,
+        "all_vehicles_defined": true,
+        "utilization": 0.8996032956972841
+      }
+    }
+  },
+  {
+    "case_id": "pb-0245",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "PROVEN_INFEASIBLE",
+    "fleet_proofs": [
+      {
+        "kind": "aggregate_capacity",
+        "dimension": "named:load",
+        "demand": "2479.0",
+        "capacity": "2422.0"
+      }
+    ],
+    "capacity_by_dimension": {
+      "named:load": {
+        "total_demand": "2479.0",
+        "total_defined_capacity": "2422.0",
+        "vehicles_with_dimension": 346,
+        "all_vehicles_defined": true,
+        "utilization": 1.023534269199009
+      }
+    }
+  },
+  {
+    "case_id": "pb-0246",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "'int' object is not iterable",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "45.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0247",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 6960,
+      "fleet_shift_seconds": 25200,
+      "incoming_arc_lower_bound": 2203,
+      "outgoing_arc_lower_bound": 2180,
+      "assignment_travel_lower_bound": 2891,
+      "travel_lower_bound": 2891,
+      "total_work_lower_bound": 9851
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "417.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0248",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 12720,
+      "fleet_shift_seconds": 38700,
+      "incoming_arc_lower_bound": 7272,
+      "outgoing_arc_lower_bound": 7393,
+      "assignment_travel_lower_bound": 9735,
+      "travel_lower_bound": 9735,
+      "total_work_lower_bound": 22455
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "53.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0249",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 22200,
+      "fleet_shift_seconds": 54000,
+      "incoming_arc_lower_bound": 5399,
+      "outgoing_arc_lower_bound": 5846,
+      "assignment_travel_lower_bound": 8151,
+      "travel_lower_bound": 8151,
+      "total_work_lower_bound": 30351
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "37.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0250",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 14400,
+      "fleet_shift_seconds": 55740,
+      "incoming_arc_lower_bound": 24964,
+      "outgoing_arc_lower_bound": 25291,
+      "assignment_travel_lower_bound": 31870,
+      "travel_lower_bound": 31870,
+      "total_work_lower_bound": 46270
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0251",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 4320,
+      "fleet_shift_seconds": 59340,
+      "incoming_arc_lower_bound": 7281,
+      "outgoing_arc_lower_bound": 7127,
+      "assignment_travel_lower_bound": 9701,
+      "travel_lower_bound": 9701,
+      "total_work_lower_bound": 14021
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0252",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 12360,
+      "fleet_shift_seconds": 86340,
+      "incoming_arc_lower_bound": 786,
+      "outgoing_arc_lower_bound": 0,
+      "assignment_travel_lower_bound": 15195,
+      "travel_lower_bound": 15195,
+      "total_work_lower_bound": 27555
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0253",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 5640,
+      "fleet_shift_seconds": 59340,
+      "incoming_arc_lower_bound": 4165,
+      "outgoing_arc_lower_bound": 4167,
+      "assignment_travel_lower_bound": 4962,
+      "travel_lower_bound": 4962,
+      "total_work_lower_bound": 10602
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0254",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "'int' object is not iterable",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "scalar": {
+        "total_demand": "131.0",
+        "total_defined_capacity": "0",
+        "vehicles_with_dimension": 0,
+        "all_vehicles_defined": false,
+        "utilization": null
+      }
+    }
+  },
+  {
+    "case_id": "pb-0255",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 11280,
+      "fleet_shift_seconds": 86340,
+      "incoming_arc_lower_bound": 6033,
+      "outgoing_arc_lower_bound": 0,
+      "assignment_travel_lower_bound": 7661,
+      "travel_lower_bound": 7661,
+      "total_work_lower_bound": 18941
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0256",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 14040,
+      "fleet_shift_seconds": 86340,
+      "incoming_arc_lower_bound": 8302,
+      "outgoing_arc_lower_bound": 0,
+      "assignment_travel_lower_bound": 11909,
+      "travel_lower_bound": 11909,
+      "total_work_lower_bound": 25949
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0257",
+    "region": "NA",
+    "feasibility_status": "FEASIBILITY_UNKNOWN",
+    "proofs": [],
+    "bounds": {
+      "demand": 0,
+      "fleet_capacity": 1,
+      "capacity_min_vehicles": 0,
+      "service_seconds": 3720,
+      "fleet_shift_seconds": 86340,
+      "incoming_arc_lower_bound": 1837,
+      "outgoing_arc_lower_bound": 0,
+      "assignment_travel_lower_bound": 2477,
+      "travel_lower_bound": 2477,
+      "total_work_lower_bound": 6197
+    },
+    "reason": null,
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0258",
+    "region": "NA",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "'int' object is not iterable",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  },
+  {
+    "case_id": "pb-0259",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:stops": {
+        "total_demand": "48.0",
+        "total_defined_capacity": "200.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.24
+      },
+      "named:tags": {
+        "total_demand": "86.0",
+        "total_defined_capacity": "1000.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.086
+      }
+    }
+  },
+  {
+    "case_id": "pb-0260",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:stops": {
+        "total_demand": "61.0",
+        "total_defined_capacity": "200.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.305
+      },
+      "named:tags": {
+        "total_demand": "99.0",
+        "total_defined_capacity": "1000.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.099
+      }
+    }
+  },
+  {
+    "case_id": "pb-0261",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:stops": {
+        "total_demand": "64.0",
+        "total_defined_capacity": "200.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.32
+      },
+      "named:tags": {
+        "total_demand": "71.0",
+        "total_defined_capacity": "1000.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.071
+      }
+    }
+  },
+  {
+    "case_id": "pb-0262",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:stops": {
+        "total_demand": "91.0",
+        "total_defined_capacity": "200.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.455
+      },
+      "named:tags": {
+        "total_demand": "113.0",
+        "total_defined_capacity": "1000.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.113
+      }
+    }
+  },
+  {
+    "case_id": "pb-0263",
+    "region": "OTHER_OR_MIXED",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "region/type/size outside v0.4 solver contract (not absent from inventory)",
+    "fleet_feasibility_status": "FEASIBILITY_UNKNOWN",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {
+      "named:stops": {
+        "total_demand": "75.0",
+        "total_defined_capacity": "200.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.375
+      },
+      "named:tags": {
+        "total_demand": "84.0",
+        "total_defined_capacity": "1000.0",
+        "vehicles_with_dimension": 1,
+        "all_vehicles_defined": true,
+        "utilization": 0.084
+      }
+    }
+  },
+  {
+    "case_id": "pb-0264",
+    "region": "EU",
+    "feasibility_status": "NOT_CHECKED",
+    "proofs": [],
+    "bounds": null,
+    "reason": "precedence/multiple windows",
+    "fleet_feasibility_status": "NOT_CHECKED",
+    "fleet_proofs": [],
+    "capacity_by_dimension": {}
+  }
+]

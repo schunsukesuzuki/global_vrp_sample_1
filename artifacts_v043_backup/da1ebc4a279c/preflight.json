@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "dataset_issues": [
+    "Real dataset missing. Run python3 -m scripts.import_routific --accept-noncommercial after reviewing license. No synthetic fallback."
+  ],
+  "cases": [],
+  "note": "Dataset could not be loaded; no optimization started."
+}

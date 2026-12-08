@@ -1,0 +1,40 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "objective": "B-lex-v1-draft",
+  "no_split_written": true,
+  "objective_B_candidate_pool": {
+    "NA": [],
+    "EU": []
+  },
+  "all_served_necessary_checks_pool": {
+    "NA": [],
+    "EU": []
+  },
+  "current_travel_only_no_fleet_flag_pool": {
+    "NA": [],
+    "EU": []
+  },
+  "fresh_B_candidate_pool": {
+    "NA": [],
+    "EU": []
+  },
+  "prior_exposure_ids": [
+    "pb-0065",
+    "pb-0126",
+    "pb-0137",
+    "pb-0155",
+    "pb-0159",
+    "pb-0187",
+    "pb-0251",
+    "pb-0257"
+  ],
+  "matched_candidate_strata": [],
+  "notes": [
+    "B pool includes proven all-served-infeasible cases because B permits unserved; not certification of feasibility or implementation readiness.",
+    "A pool passed necessary checks only; OR witness and objective acknowledgment still needed.",
+    "Prior exposure excludes known cases only; full blind holdout needs separate governance.",
+    "Review matched strata, fix quotas and seed before selection; no model scores used.",
+    "If insufficient cases, report shortage; do not invent demand or relax constraints."
+  ],
+  "next_direction": "Review fleet-v2 preservation and unknown semantics; extend OR and independent verifier in v0.4.3 before selecting a split."
+}
