@@ -1,37 +1,43 @@
-# Architecture / responsibility boundaries
+# Architecture and responsibility boundaries — v0.7.4
+
+The current Fleet-v2 research path is separate from the legacy single-depot PyVRP/EARLI-inspired experiment.
 
 ```mermaid
 flowchart TD
-  A[Fixed requirements + frozen dataset] --> H[Compose FastAPI harness]
-  H --> O[CPU PyVRP ILS]
-  H --> V[Independent verifier and exact tiny oracle]
-  H --> J[macOS JAX / Flax (CPU default; optional jax-metallib)]
-  H --> M[macOS MLX LLM/VLM]
-  M --> H
-  H --> S[E2B: isolated candidate code, public data only]
-  S --> H
-  J --> H
-  O --> H
-  V --> H
-  H --> R[Manifest, snapshots, diffs, metrics, Orbax checkpoint]
-  R --> F[React UI and downloadable ZIP]
-  R --> C[AIOps recommendations / cloud migration]
+    UI[React UI] --> API[FastAPI orchestration]
+    SRC[Licensed benchmark] --> P[Source-preserving profiling and audit]
+    P --> F[Frozen manifest]
+    F --> API
+    API --> S[Bayesian selector - CPU]
+    S --> O[Shared OR kernel - CPU]
+    API --> O
+    O <--> N[Native neural worker - MLX GPU or JAX CPU]
+    O --> V[Independent route replay and objective verification]
+    V --> E[Local evidence and SQLite journal]
+    E --> UI
 ```
 
-## Research contract
-- Static single-depot delivery VRPTW; fixed fleet and one capacity dimension; all visits mandatory. Objective total matrix travel seconds, not distance or profit. Coordinates for geographic features and visualization. No inventory, multi-depot, dynamic traffic, heterogeneous vehicles or pickup/delivery modeled.
-- RL policy: 2 edge-biased self-attention blocks, width 64, state-conditioned decoder; action masking for visit coverage, capacity, time windows, depot return. REINFORCE with moving reward baseline, Adam. Training on a disjoint imported real NA split; learned candidates are sampled and the cheapest feasible initial solution is passed to PyVRP ILS. Original EARLI uses a population GA (cuOpt); this is an inspired adaptation, not a reproduction or performance claim.
-- Baselines OR-only and greedy multi-start + OR. No global optimality claims. Tiny 5-customer fixture enumerates all permutations and partitions for exact label; large cases get longer-budget heuristic reference, not exact labels. Budget includes all per-instance candidate generation, sandbox creation/transfer and solver, with explicit small measurement tolerance; excludes offline training, review and reference computation. JIT compilation is included; repeated seeds and warm/cold measurements are needed for rigorous comparison. User can vary seed. Budget overrun cannot be accepted. Solver setup and process overhead may overrun wall-clock limit; measured after return, not an OS hard deadline.
-- NA validation selects strict lower mean travel only if all hard constraints and budget pass; EU evaluation after selection, never feeds proposal model within that run. Re-running while inspecting EU can leak test information; freeze final study externally. All UI experiments require real customer-derived inputs with separate NA training and validation and Europe holdout; synthetic cases only in smoke/unit tests. EU EARLI is evaluated independently after selection. See docs/real_data.md. Agent can replace the *initializer* with a pure Python heuristic in E2B; cannot change frozen evaluator/OR core, native model, or requirements automatically. This is an intentional scope restriction. Changes to NN architecture or requirements need human review and a new study.
-- All generated code executes only remotely in E2B; no local exec, no secrets sent, outbound internet disabled. E2B can still return arbitrary untrusted output. Strict shape and independent constraint checks; no external claims of correctness based on model text. Agent prompt uses public validation summaries and previous candidate source, no EU metrics. An accepted agent initializer is executed on public EU cases in E2B only after selection. Local LLM/VLM explanation is advisory, deterministic R1–R8 gates decide adoption.
-- Spatial layer: learned edge-aware geographic policy plus explicit spatial descriptors and schematic route plot for VLM; no separate pretrained satellite/geospatial foundation model. No road polylines. For a future GeoFM, supply licensed imagery/road-network embeddings with versioned inputs, test ablation, then integrate into node features.
-- GPU management: JAX and MLX native processes share 64GB unified memory. Harness dispatches training, prediction, LLM proposal, review, VLM sequentially; no simultaneous requests from one run. This does not automatically unload resident model weights or impose a device memory quota. Use one experiment at a time, limit contexts, monitor Activity Monitor, restart workers or use smaller models if pressure rises. For full memory scheduler implement process supervision and measured memory-based admission control.
-- Research artifacts are local; no production hardening or immutable cloud storage. App is localhost-only demo; native worker and MLX servers bind all interfaces for Docker connectivity, use firewall/private network; token for JAX worker, no public access. Agent model output is data, never rendered as HTML or executed locally.
+| Component | Responsibility |
+|---|---|
+| React | Readiness, experiment controls, per-case comparisons, decisions and journal |
+| FastAPI | Run orchestration, provenance, source/constraint gates, artifact export |
+| Fleet-v2 | Preserve heterogeneous vehicles, individual endpoints and shifts, named capacity dimensions, source matrix and constraint metadata |
+| OR search | Capacity-checked constructive insertion, candidate ranking/fallback and route elimination where enabled |
+| Neural worker | Local ego-graph attention, imitation and bounded rollout ranking; MLX GPU or JAX CPU |
+| Bayesian selector | CPU conjugate regression, pre-search allocation, uncertainty safeguards |
+| Verifier | Independent replay, hard constraints, served/unserved partition and lexicographic score |
+| Journal | Application-level append-only evidence, human reviews and next hypotheses |
 
-## Primary references
-- EARLI: https://github.com/NVlabs/EARLI
-- PyVRP 0.14: https://pyvrp.org/stable/api/pyvrp.html
-- Metal: https://pypi.org/project/jax-metallib/ and https://github.com/erfanzar/jax-metallib
-- MLX serving: https://github.com/cubist38/mlx-openai-server
-- E2B: https://e2b.dev/resources/run-ai-generated-code-safely
-- Public benchmark: https://github.com/routific/route-quality-benchmark (code Apache-2.0, public dataset CC BY-NC 4.0; OSRM / © OpenStreetMap contributors). Real dataset not redistributed; check licensing for intended demonstration and commercial usage.
+Preserving a source field does not mean the solver supports it. Unsupported extensions, precedence or multiple windows are excluded from the current candidate pool rather than silently relaxed. See [Fleet-v2 schema](fleet_schema.md), [selection protocol](fleet_selection.md) and [Objective B](objective_b.md).
+
+## Execution boundaries
+
+- Current Fleet-v2 experiments use a shared constructive OR kernel, not PyVRP. Neural guidance prioritizes candidates; OR checks feasibility. Current imitation/rollout ranking is not policy-gradient RL.
+- JAX CPU and native MLX GPU are separate environments. JAX MPS is disabled for v0.7.4. Backend parity requires local numerical checks; same replay budget does not mean same runtime.
+- Frozen datasets, models and protocol hashes are checked; the selector fits on NA Train and decides allocation before validation search. The verifier rejects invalid candidates. The development validation set is reused, not blind.
+- The optional legacy agent path uses LLM/VLM advice and E2B for isolated initializer code under explicit data-permission flags. It cannot automatically modify the frozen evaluator or Fleet-v2 solver. See the [legacy architecture](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/v0.7.4/docs/architecture.md).
+- UI/API bind localhost. Native worker/MLX servers bind all interfaces for Docker connectivity; restrict access with a firewall/private network. Artifacts remain local; the journal is not tamper-proof. [AWS](aws.md) and [GCP](gcp.md) are undeployed designs.
+
+## References
+
+[EARLI](https://github.com/NVlabs/EARLI) (legacy inspired adaptation, not a reproduction), [PyVRP](https://pyvrp.org/), [MLX](https://github.com/ml-explore/mlx), [JAX](https://github.com/jax-ml/jax), [E2B](https://e2b.dev/), [Routific benchmark](https://github.com/routific/route-quality-benchmark).
