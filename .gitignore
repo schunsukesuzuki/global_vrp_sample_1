@@ -11,3 +11,35 @@ data/real/
 metal-resolved.txt
 
 mlx-graph-resolved.txt
+
+# Local files
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+dist/
+
+# Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Research data and backups
+artifacts_*/
+data/**
+!data/**/
+!data/**/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.zip
+*.log
+development_history.md
+development_history.jsonl
