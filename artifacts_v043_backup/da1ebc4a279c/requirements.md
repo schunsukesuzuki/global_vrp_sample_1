@@ -1,1 +1,0 @@
-R1: every customer exactly once; R2: capacity; R3: customer time windows and depot return; R4: fleet limit; R5: minimize total travel seconds; R6: same end-to-end optimization budget; R7: frozen verifier, NA validation only for selection, EU held out until selection; R8: no claims of exact optimality for heuristic reference.
