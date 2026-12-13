@@ -26,6 +26,7 @@ def inputs(root,training_dir,profile):
     root=Path(root);profile=Path(profile)
     old,cap,source=cal.load_training(training_dir);cal.validate_rows(old,cap)
     path=root/'fleet_selections/frozen_dataset_v2.json';m=de.read(path)
+    de.require(de.sha(path)=='7e9ca93a2e4c146a448e558d1d1890e6fdbac4f7242af7c6ef6152279e896b8f','v2 file hash mismatch')
     h=m['manifest_sha256_self']
     de.require(h==PIN_V2==de.digest({k:v for k,v in m.items() if k!='manifest_sha256_self'}),'unexpected v2 manifest')
     de.require(m['status']=='FROZEN_EXPLORATORY' and m['dataset_version']==2,'v2 not frozen')
@@ -84,7 +85,8 @@ def load_new(directory,training_dir,manifest,source,rows,profile):
         de.require(all(r[k]==row[k] for k in ('artifact_sha256','stops','vehicles')) and r==de.read(d/'cases'/cid/'result.json'),'new case evidence mismatch')
         p=eb.load_case(profile,row)
         ds,cs=fleet_or.supported(p)
-        de.require(sel.features(p,ds,cs)==r['features'],'new feature mismatch')
+        x=sel.features(p,ds,cs)
+        de.require(all(math.isclose(x[k],r['features'][k],rel_tol=1e-12,abs_tol=1e-12) for k in sel.FEATURES),'new feature mismatch')
         for u in sel.LEVELS:
             for arm in pf.ARMS:
                 case=d/'cases'/cid/f'budget_{u}';sol=de.read(case/(arm+'_solution.json'))
@@ -103,7 +105,7 @@ def attach_features(rows,metadata,profile):
         # Compare floating-point scalar features with tight tolerance across environments.
         a=sel.features(p,ds,cs)
         de.require(all(math.isclose(a[k],r['features'][k],rel_tol=1e-12,abs_tol=1e-12) for k in sel.FEATURES),'scalar feature drift: '+r['case_id'])
-        out.append(r|{'features':r['features']|graph.features(p),'group_id':metadata[r['case_id']]['group_id']})
+        out.append(r|{'features':r['features']|graph.features(p),'group_id':metadata[r['case_id']]['group_id'],'origin':metadata[r['case_id']]['origin']})
     return out
 
 
@@ -189,6 +191,7 @@ def main():
     p.add_argument('--root',type=Path,default=Path('artifacts'));p.add_argument('--training-dir',type=Path,required=True)
     p.add_argument('--profile',type=Path,required=True);p.add_argument('--new-sweep',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     a=p.parse_args();new_output(a.output,a.root,a.training_dir,a.profile)
+    de.require(not a.output.resolve().is_relative_to(a.new_sweep.resolve()),'report must be outside sweep evidence')
     old,cap,source,m,rows=inputs(a.root,a.training_dir,a.profile)
     new=load_new(a.new_sweep,a.training_dir,m,source,rows,a.profile)
     meta={r['case_id']:r for r in rows}

@@ -37,3 +37,4 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 [Roadmap](../ROADMAP.md) · [Research hypotheses](../RESEARCH_HYPOTHESES.md)
 
 | [v0.7.9.1](v0.7.9.1.md) | Expanded benchmark verified; Dataset v2 frozen; group-aware split plans |
+| [v0.8.0](v0.8.0.md) | Graph feature ablation and expanded sweep; execution pending |

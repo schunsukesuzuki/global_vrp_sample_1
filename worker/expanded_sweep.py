@@ -9,7 +9,7 @@ from app import expanded_benchmark as eb
 from worker import neural_experiment as ne, selector_experiment as se, graph_backend as gb
 
 
-def run(root, training_dir, profile, output):
+def run(root, training_dir, profile, output, check_only=False):
     root=Path(root).resolve(); training_dir=Path(training_dir); profile=Path(profile);output=Path(output)
     old,cap,source,manifest,rows=exp.inputs(root,training_dir,profile)
     cfg=exp.de.read(training_dir/'config.json')
@@ -25,6 +25,11 @@ def run(root, training_dir, profile, output):
     new=[r for r in rows if r['origin']=='region_extension']
     exp.de.require(len(new)==28,'unexpected new training cohort')
     exp.new_output(output,root,training_dir,profile)
+    if check_only:
+        for row in new:
+            fleet_or.supported(eb.load_case(profile,row))
+        print('Preflight PASS:',len(new),'new train cases;',backend,'cap',cap,'seed',cfg['seed'],'topk',cfg['topk'],flush=True)
+        return True
     output.mkdir(parents=True,exist_ok=False)
     provenance=exp.measurement_source(training_dir,manifest,source)
     provenance['native_source_hashes']=se.source_hashes()
@@ -62,8 +67,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path('artifacts'))
     p.add_argument('--training-dir',type=Path,required=True);p.add_argument('--profile',type=Path,required=True)
-    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    if not run(a.root,a.training_dir,a.profile,a.output):raise SystemExit(2)
+    p.add_argument('--output',type=Path,required=True);p.add_argument('--check-only',action='store_true');a=p.parse_args()
+    if not run(a.root,a.training_dir,a.profile,a.output,a.check_only):raise SystemExit(2)
 
 
 if __name__=='__main__':main()

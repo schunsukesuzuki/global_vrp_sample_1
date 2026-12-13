@@ -1,6 +1,6 @@
 # Global Logistics Scientific Harness
 
-**AI-assisted research engineering for vehicle routing optimization · v0.7.9.1 (v0.7.4 core + research diagnostics)**
+**AI-assisted research engineering for vehicle routing optimization · v0.8.0 (v0.7.4 core + research diagnostics)**
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -109,6 +109,10 @@ The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed
 ## v0.7.9.1 — expanded benchmark
 
 [Group-aware expansion protocol](docs/expanded_benchmark_v0791.md): conservative similarity grouping, deterministic split plans, 38 new OR compatibility runs with independent verification, and explicit separate Dataset v2 freeze. Mac Studio: 14 tests passed, 38/38 new cases independently verified, Dataset v2 frozen (122 cases / 118 groups; train 74 / 71 groups). Four closely related pairs share identical constraints with small travel-matrix differences. Group-aware split plans verified; model CV and new training sweeps pending. [Final evidence](logs/v0.7.9.1.md).
+
+## v0.8.0 — graph feature ablation
+
+[Matched feature experiment](docs/graph_features_v080.md): 10 scalar vs 19 scalar/graph descriptors, frozen group folds and separate 28-case sweep. Implementation and tests added; execution pending. No neural retraining or performance claim.
 
 ## Getting started
 

@@ -23,6 +23,7 @@ best_draw=base.best_draw
 
 def fit(rows,cap,feature_names=FEATURES):
     allocations(cap)
+    if tuple(feature_names) not in (FEATURES, FEATURES+GRAPH_FEATURES):raise ValueError('invalid feature set')
     if len(rows)<5 or len({r['case_id'] for r in rows})!=len(rows) or any(r['split']!='na_train' or r['status']!='VERIFIED' for r in rows):raise ValueError('need >=5 unique verified NA Train cases only')
     xx=np.array([[r['features'][f] for f in feature_names] for r in rows]);mean=xx.mean(0);sd=np.maximum(xx.std(0),.10);z=(xx-mean)/sd
     X=np.stack([design(t,u) for t in z for u in LEVELS]);d=X.shape[1]

@@ -40,6 +40,10 @@ Increasing distinct and structurally diverse problem cases may improve the basis
 
 Group-aware split plans and independent route verification precede any new learning. Test whether all 38 candidates pass the fixed compatibility gate; any failure blocks freeze. Group links are conservative and do not establish independence. [Protocol](docs/expanded_benchmark_v0791.md). All 38 candidates passed, v2 frozen with 74 training cases in 71 groups. All four flagged pairs share identical compared non-matrix fields; retain grouped travel-matrix variants for future sensitivity tests. No development cases with fleet-minimization flag. Model-level group CV and expanded-cohort training remain pending.
 
+## v0.8.0 graph feature hypothesis
+
+On frozen v2 group folds, graph descriptors reduce group-balanced normalized unserved median absolute error relative to scalar features, with identical fit cases and model assumptions. Also test decision utility against fixed NN-only; negative results retained. A/B/C descriptive only. [Protocol](docs/graph_features_v080.md). Not yet evaluated.
+
 ## Shared comparison contract
 
 Compare verified lexicographic Objective B vectors per paired case/seed. Record wins/ties/losses, first differing component, actual route replays, elapsed wall time, training cost and uncertainty. Do not collapse the priority vector to an arbitrary weighted score. A gate pass establishes validity under supported source semantics, not optimality or superiority. External generalization requires separately acquired independent cases, not a relabeled development holdout.
