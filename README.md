@@ -113,3 +113,7 @@ The [Routific public benchmark](https://github.com/routific/route-quality-benchm
 This is a research prototype, not a deployed logistics product. The heuristics do not guarantee global optimality. Reused validation is not blind; the latest selector protocol does not evaluate Europe. Native workers must be protected by a firewall/private network. Cloud architecture notes are proposals only.
 
 [Technical documentation](docs/) · [Archived v0.7.4 upgrade notes](https://github.com/schunsukesuzuki/global_vrp_sample_1/tree/v0.7.4)
+
+## Versioned research notes
+
+[Technical log by release](logs/README.md) · [Research roadmap](ROADMAP.md) · [Research hypotheses and falsification register](RESEARCH_HYPOTHESES.md). Retrospective explanatory notes; existing experiment evidence and protocols remain unchanged.

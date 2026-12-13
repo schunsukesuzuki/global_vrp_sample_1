@@ -1,0 +1,47 @@
+# Research roadmap and architecture
+
+Retrospective synthesis as of 2026-12-13; future stages are proposed, not accepted commitments or implemented features. See [versioned logs](logs/README.md) for source-linked technical details.
+
+## Architecture (current v0.7.4)
+
+```mermaid
+flowchart TD
+    D[Licensed source] --> A[Source-preserving audit]
+    A --> F[Frozen manifest]
+    F --> P[Problem features]
+    P --> B[Bayesian pre-search allocation]
+    B --> O[Shared OR candidate construction]
+    O <--> N[Static or dynamic neural ranking]
+    O --> V[Independent constraint replay]
+    V --> S[Lexicographic portfolio selection]
+    S --> J[Evidence and human review journal]
+    J --> U[React UI]
+```
+
+FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verification. Native MLX GPU or JAX CPU handles the graph ranker; legacy PyVRP/EARLI-inspired path is separate. No automatic code mutation or relaxation of source constraints. [Architecture source](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/architecture.md).
+
+## Milestones
+
+| Stage | Scope | Evidence or next gate |
+|---|---|---|
+| v0.1–v0.3 | Legacy integration, real data, journal | Negative results and retrospective auditability |
+| v0.4–v0.5 | Mathematical validity, source schema, independent OR, cohort freeze | 84 candidates; 46/11/27 frozen split |
+| v0.6–v0.6.1 | Lexicographic objective and local search | Coverage priority, verified anytime traces |
+| v0.7–v0.7.1.2 | Static/dynamic ranker, backend parity, GELU | Numerical correctness before claims |
+| v0.7.2–v0.7.3 | Rollout preferences and portfolio | Verified development comparisons; not blind |
+| v0.7.4 | Bayesian budget allocation | Training gate passed; grouped diagnostic ties and undercoverage; validation pending |
+| Proposed next | Frozen seven-policy comparison | Equal cap, pre-search decisions, verified results, overhead |
+| Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
+| Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
+
+## Common development rules
+
+1. Define decision problem, feasible set and objective before selecting tools or models.
+2. Register hypothesis, falsifier, comparison arms, seed, data split, compute budget and acceptance criteria before a new experiment.
+3. Change one research factor where practical; disclose confounds, data exposure and retrospective origin.
+4. Keep data provenance, independent verification, code/model hashes and run evidence; never fabricate missing measurements or silently drop failures.
+5. Keep correctness, relative performance, runtime and generalization separate; do not equate replay count with FLOPs or elapsed time.
+6. Do not tune on the frozen validation evaluation or treat previously exposed EU cases as blind. Preserve data license restrictions and local-only artifacts.
+7. Require human review for a release decision; document negative results and unresolved questions.
+
+[Research hypotheses](RESEARCH_HYPOTHESES.md) · [Versioned logs](logs/README.md)
