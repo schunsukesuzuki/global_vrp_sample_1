@@ -38,3 +38,5 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 
 | [v0.7.9.1](v0.7.9.1.md) | Expanded benchmark verified; Dataset v2 frozen; group-aware split plans |
 | [v0.8.0](v0.8.0.md) | Completed graph feature ablation; negative result, expanded sweep and scaling/heterogeneity hypotheses |
+
+| [v0.8.1](v0.8.1.md) | Fold-local graph representation; execution pending |
