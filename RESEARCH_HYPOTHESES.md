@@ -79,3 +79,7 @@ Stage C implementation fixes the v083 architecture and optimization, records fit
 Regime conditioning and graph residual learning improve held-group unserved MAE. Primary S-R, separate old and new cohorts; fit improvement alone insufficient. Q-P, R-Q, S-Q diagnostic. Fixed all-new fits, full/held-75%, single seed. [Protocol](docs/regime_residual_v085.md). No results yet.
 
 Stage A complete: S-R fit improves, held unserved MAE worsens in both cohorts/modes; new four-target MSE improves; Q-P old improves. Preserve negative primary result. Next hypothesis: more independent measured cases at fixed P/Q/R/S may narrow the generalization gap. No loss tuning or evaluation reassignment during scaling comparison. [Audit](logs/v0.8.5.md).
+
+### v0.8.5 A.1 preregistration
+
+Before external expansion, test objective alignment (T-S, U-T) and FiLM (V-S, W-U) under fixed400; evaluate checkpoint selection separately using only fit-internal groups. Fixed weights 4:1:1:1, Huber delta 1, identity-initialized FiLM. No external evaluation tuning. [Protocol](docs/loss_film_v085.md).

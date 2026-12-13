@@ -49,3 +49,5 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 
 
 | [v0.8.5](v0.8.5.md) | Regime-conditioned response and learned graph residual fit; Stage A completed: fit improvement, held MAE negative, spectral audit; independent data expansion next |
+
+Stage A.1: loss/FiLM and fit-internal selection implemented; execution pending.

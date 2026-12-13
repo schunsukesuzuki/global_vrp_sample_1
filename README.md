@@ -165,3 +165,5 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 ## v0.8.5 — Regime-conditioned residual response fit
 
 [Protocol](docs/regime_residual_v085.md) · [Log](logs/v0.8.5.md). Stage A completed (32 tests). Learned S lowers fit MAE 8.373% to 7.503% vs R, but old/new held MAE worsens. New four-target MSE improves; old latent PR remains below random. Next: additional independent real-derived training cases; uncertainty and allocation evaluation deferred.
+
+Stage A.1 [loss/FiLM ablation](docs/loss_film_v085.md) implemented; local validation pending. External expansion deferred until audit.
