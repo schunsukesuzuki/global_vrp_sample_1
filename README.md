@@ -1,6 +1,6 @@
 # Global Logistics Scientific Harness
 
-**AI-assisted research engineering for vehicle routing optimization · v0.8.3 (v0.7.4 core + research diagnostics)**
+**AI-assisted research engineering for vehicle routing optimization · v0.8.4 (v0.7.4 core + research diagnostics)**
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -157,3 +157,7 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 ## v0.8.3 — Query-conditioned graph neural operator
 
 [Protocol](docs/neural_operator_v083.md): budget-conditioned node kernel, scalar/random/learned controls, held-75%-budget interpolation; fixed 74-case cohort. Completed: 39 tests passed; learned operator primary hypothesis not supported. Scalar random operator reduces aggregate unserved to 6,328 vs fixed NN-only 6,561 (case-level advantage not robust), and achieves 10.384% held-budget group MAE. [Detailed audit](logs/v0.8.3.md). Dataset expansion/retraining follows this stage.
+
+## v0.8.4 — Dataset expansion and retraining
+
+[Stage A protocol](docs/dataset_v3_v084.md): audit remaining 142 contract-extension candidates, preserve v2, screen structural groups, preassign nested training sizes and new evaluation groups; verify OR/input compatibility before reviewed v3 freeze. Tests and local audit pending. Native sweeps and matched operator retraining follow the reviewed inventory.

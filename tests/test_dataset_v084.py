@@ -1,0 +1,73 @@
+import copy
+import pytest
+from app import dataset_v3 as v
+from app import expanded_benchmark as eb
+
+def row(i,old=False):
+    cid=f'pb-{i:04}'
+    return {'case_id':cid,'region':'NA','raw_type':'cvrp' if old else 'vrp','stops':2,'vehicles':2 if old else 1,
+            'minimize_vehicles':False,'raw_sha256':cid,'canonical_sha256':cid,'artifact_sha256':cid,
+            'fleet_feasibility_status':'FEASIBILITY_UNKNOWN','fleet_schema_status':'PRESERVED',
+            'or_adapter_supported':True,'fleet_features':{},'category':'OLD_INCLUDED' if old else 'CONTRACT_EXTENSION_REVIEW'}
+
+def fixture():
+    rows=[row(i,i<=15) for i in range(1,36)]
+    old=[{k:r[k] for k in v.FIELDS}|{'split':'train' if i<13 else 'development' if i<14 else 'eu_exploratory','group_id':r['case_id']}
+         for i,r in enumerate(rows[:15],1)]
+    ids=[r['case_id'] for r in old if r['split']=='train']
+    folds=eb.cv_plan(ids,{c:c for c in ids},'synthetic')
+    return {'rows':rows,'coarse_similarity_review_groups':[],'exact_duplicate_groups':{}},{'plan':{'rows':old,'group_links':[],'cv_v2_train':folds}}
+
+def test_nested_and_reserved():
+    r,m=fixture();p=v.make_plan(r,m,[])
+    assert len(p['candidate_ids'])==20
+    assert len(p['new_evaluation_ids'])==4
+    for f in p['folds']:
+        s=f['nested_fit_ids']
+        assert set(s['v2_only'])<set(s['half_new_groups'])<set(s['all_new_groups'])
+        assert not set(s['all_new_groups'])&set(p['new_evaluation_ids'])
+        assert s['v2_only']==sorted(f['fit_ids'])
+        assert not set(s['all_new_groups'])&(set(f['test_ids'])|set(f['calibration_dependence_ids']))
+
+def test_determinism():
+    r,m=fixture();p=v.make_plan(r,m,[])
+    r['rows'].reverse()
+    assert v.make_plan(r,m,[])==p
+
+def test_preserve_source_semantics():
+    r=row(20)
+    assert not v.rejection(r)
+    r['fleet_features']={'precedence':True,'multiple_windows':True}
+    assert set(v.rejection(r))=={'PRECEDENCE','MULTIPLE_WINDOWS_DEFERRED'}
+    r['or_adapter_supported']=False
+    assert 'OR_ADAPTER_REJECTED' in v.rejection(r)
+
+def test_new_link_to_old_holdout_excluded():
+    r,m=fixture()
+    p=v.make_plan(r,m,[['pb-0013','pb-0016']])
+    assert 'LINKED_TO_FROZEN_DEVELOPMENT_OR_EU' in p['excluded']['pb-0016']
+
+def test_linked_to_old_fit_only():
+    r,m=fixture()
+    p=v.make_plan(r,m,[['pb-0001','pb-0016']])
+    for f in p['folds']:
+        included='pb-0016' in f['nested_fit_ids']['all_new_groups']
+        assert included==('pb-0001' in f['fit_ids'])
+
+def test_old_group_merge_blocks():
+    r,m=fixture()
+    with pytest.raises(ValueError,match='merges frozen v2 groups'):
+        v.make_plan(r,m,[['pb-0001','pb-0002']])
+
+def test_old_role_merge_blocks():
+    r,m=fixture()
+    with pytest.raises(ValueError,match='crosses frozen v2 roles'):
+        v.make_plan(r,m,[['pb-0001','pb-0013']])
+
+def test_structure_signature():
+    p={'locations':[{'lat':0,'lng':0}],'visits':[{'id':'a','location':0,'duration':0}],
+       'fleet':[{'id':'a','capacity':2}],'source_objective':{'minimize_vehicles':False},'source_extras':{},'travel_seconds':[[0]]}
+    q=copy.deepcopy(p);q['visits'][0]['id']='b';q['travel_seconds']=[[1]]
+    assert v.structure_signature(p)==v.structure_signature(q)
+    q['fleet'][0]['capacity']=3
+    assert v.structure_signature(p)!=v.structure_signature(q)

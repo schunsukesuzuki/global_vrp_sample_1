@@ -63,3 +63,7 @@ More optimizer updates and wider latent representations may improve adaptation, 
 ## v0.8.3 query-conditioned operator hypothesis
 
 A learned budget-dependent graph kernel reduces group-balanced normalized MAE relative to a matched scalar linear control. Random scalar and graph kernels distinguish field representation from supervised training. Test 75% held-budget interpolation on held groups; no claim of continuous-budget generalization beyond measured queries. Keep dataset frozen; expand and retrain only after v083. [Protocol](docs/neural_operator_v083.md). Completed: N-K primary hypothesis not supported; L/M outperform K in MAE, L wins aggregate unserved vs NN-only but advantage depends on pb-0079. L best held-budget MAE. [Audit](logs/v0.8.3.md). Next: v084 independent data expansion and matched training-size comparisons; no guaranteed scaling benefit.
+
+## v0.8.4 dataset scaling hypothesis
+
+Additional independent and structurally diverse fit groups may improve held-group learned-operator MAE and decision utility relative to fixed random controls. Preserve v2 folds, preassign nested fit sizes and separate new-cohort evaluation before outcome access. Size and regime diversity are confounded; report both. Measure target spectra, retain failures, no assumed scaling benefit. [Protocol](docs/dataset_v3_v084.md). Stage A implementation pending execution.
