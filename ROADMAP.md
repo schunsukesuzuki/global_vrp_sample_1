@@ -62,3 +62,5 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 
 [Research hypotheses](RESEARCH_HYPOTHESES.md) · [Versioned logs](logs/README.md)
 
+
+v0.8.5 Stage A: measured response fit and matched regime/graph residual controls implemented; Stage B uncertainty and calibration follows audit.

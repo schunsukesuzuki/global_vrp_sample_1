@@ -47,3 +47,5 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 
 | [v0.8.4](v0.8.4.md) | Dataset v3 frozen; Stage B 136 cases / 2,176 observations verified; target spectrum and sweep archive audited; Stage C/D complete: 25 tests, 30 fits, new/old tradeoff and persistent latent collapse; archive audit |
 
+
+| [v0.8.5](v0.8.5.md) | Regime-conditioned response and learned graph residual fit; implementation pending local execution |

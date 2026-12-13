@@ -73,3 +73,7 @@ Stage C implementation fixes the v083 architecture and optimization, records fit
 ### v0.8.4 completed falsification results
 
 25 tests passed; 30 fits, 120 heads. New evaluation improves all K/L/M/N at 151 vs 42 mean groups in both modes and all folds; old OOF worsens at full expansion. N remains worse than M on aggregate MAE; old held full latent PR 1.31689 to 1.02155 despite rising target PR. Scaling alone does not resolve collapse under this design. L aggregate gain depends on two cases, learned N no robust allocation gain. Size and regime composition confounded. Next prospective hypotheses: shared versus regime-conditioned residual response, fit-only residual spectra, uncertainty propagation and reserved-group calibration; lock matched comparisons before running. [Final audit](logs/v0.8.4.md).
+
+## v0.8.5 preregistered point-fit hypothesis
+
+Regime conditioning and graph residual learning improve held-group unserved MAE. Primary S-R, separate old and new cohorts; fit improvement alone insufficient. Q-P, R-Q, S-Q diagnostic. Fixed all-new fits, full/held-75%, single seed. [Protocol](docs/regime_residual_v085.md). No results yet.
