@@ -1,0 +1,21 @@
+{
+  "version": "0.7.7",
+  "core_runtime_version": "0.7.4",
+  "parent_commit": "ff2497cf8a2eb7927ac39ce3dc74b1bcc9021445",
+  "method": "regularized plug-in Gaussian factor rank copula",
+  "files": {
+    "app/selector_dependence.py": "34cfaa93e1107c3868bd0b8a1319042ede6674014913a65af5ce10425704e6b7",
+    "tests/test_selector_v077.py": "d67c30330005de5202ca75a55ef1683684e0b49a32ddc373092793ea49c49568"
+  },
+  "tests": {
+    "synthetic": "6 passed in 1.69s; unrelated solver imports stubbed",
+    "offline_measurements": "46 cases, 736 observations; verified measurement and selector source hashes",
+    "full_cli": "pending",
+    "full_suite": "not run"
+  },
+  "source": {
+    "run_id": "ef48fb5a3f92",
+    "training_measurements_sha256": "1c19f6a6f48b1fbc47838fd47e79a50ec8dd4716e70819e5545be8a9d753739b",
+    "selector_sha256": "4dbed67bf8ca6d19e1fc0250e21dda49ec521f8b4a0ec4e28d44554fd8804d61"
+  }
+}
