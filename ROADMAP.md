@@ -66,3 +66,5 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 v0.8.5 Stage A complete: fit improvement but primary held MAE hypothesis not supported. Stage A.1 subsequently completed; uncertainty/calibration follows matched scaling audit.
 
 Revised v085 order: A.1 loss/FiLM and fit-internal checkpoint selection complete; A.2 independent external data expansion and matched random/graph-free weighted-Huber controls, then B uncertainty, C calibration, D decision replay.
+
+A.2a external inventory implemented; A.2b adapter/semantic review and freeze, A.2c measured sweep, A.2d matched controls/scaling pending. [Protocol](docs/external_dataset_v085.md).

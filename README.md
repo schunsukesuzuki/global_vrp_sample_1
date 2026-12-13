@@ -2,7 +2,7 @@
 
 **AI-assisted research engineering for vehicle routing optimization · v0.8.5 (v0.7.4 core + research diagnostics)**
 
-**Current research milestone:** v0.8.5 Stage A.1 completed — weighted Huber residual operator and fit-internal checkpoint selection. [Latest results and limitations](logs/v0.8.5.md) · [Experimental protocol](docs/loss_film_v085.md).
+**Current research milestone:** v0.8.5 Stage A.1 completed; Stage A.2a external inventory audit implemented — weighted Huber residual operator and fit-internal checkpoint selection. [Latest results and limitations](logs/v0.8.5.md) · [Experimental protocol](docs/loss_film_v085.md).
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -169,3 +169,5 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 [Protocol](docs/regime_residual_v085.md) · [Log](logs/v0.8.5.md). Stage A completed (32 tests). Learned S lowers fit MAE 8.373% to 7.503% vs R, but old/new held MAE worsens. New four-target MSE improves; old latent PR remains below random. Next: additional independent real-derived training cases; uncertainty and allocation evaluation deferred.
 
 Stage A.1 [loss/FiLM ablation](docs/loss_film_v085.md) completed (41 tests). Selected weighted-Huber learned U lowers full held MAE vs original random R from 12.850% to 12.123% old and 10.795% to 10.229% new; improves held-75% in both cohorts. FiLM gains inconsistent; objective/readout/kernel effects not fully isolated against R. Exposed exploratory cohorts, single seed. Stage A.2 external expansion and matched weighted-Huber controls next.
+
+Stage A.2 [external data expansion](docs/external_dataset_v085.md): pinned ORTEC inventory audit implemented; 250 public cases, reserved partitions excluded; conversion, local validation, freeze and training pending.

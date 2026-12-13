@@ -51,3 +51,5 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 | [v0.8.5](v0.8.5.md) | Regime-conditioned response and learned graph residual fit; Stage A completed: fit improvement, held MAE negative, spectral audit; independent data expansion next |
 
 Stage A.1 complete: 41 tests; selected weighted-Huber U improves old/new MAE vs original random R in both modes; mixed FiLM and fixed400 effects; audited. A.2 external expansion pending.
+
+Stage A.2a: ORTEC pinned inventory implementation; local audit, adapter, freeze and sweep pending.

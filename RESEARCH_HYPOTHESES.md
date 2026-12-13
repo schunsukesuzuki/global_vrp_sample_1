@@ -87,3 +87,7 @@ Before external expansion, test objective alignment (T-S, U-T) and FiLM (V-S, W-
 ### v0.8.5 A.1 results
 
 Fixed400 objective/FiLM contrasts are mixed. Fit-internal selected U improves aggregate old and new held unserved MAE versus original R under full and held-75%; new four-target MSE worsens in full. 39/50 selected durations below 400. This supports the candidate complete estimator, not an isolated learned-kernel effect (R uses unweighted ridge). Prospective matched random-Huber and graph-free Huber controls, larger independent real-derived cohorts, locked evaluation and multiple seeds. [Audit](logs/v0.8.5.md).
+
+### v0.8.5 A.2 — external expansion
+
+External measured cases may improve held-group fit of U; separate loss/readout benefits from learned graph features with matched random and graph-free weighted-Huber controls before external outcome access. Source and size confounded, preserve old roles and reserve new evaluation. [Protocol](docs/external_dataset_v085.md). A.2a inventory only; no outcomes.
