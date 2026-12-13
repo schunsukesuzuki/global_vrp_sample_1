@@ -108,7 +108,7 @@ The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed
 
 ## v0.7.9.1 — expanded benchmark
 
-[Group-aware expansion protocol](docs/expanded_benchmark_v0791.md): conservative similarity grouping, deterministic split plans, 38 new OR compatibility runs with independent verification, and explicit separate Dataset v2 freeze. Implementation ready for tests; no new verified routes or frozen v2 yet.
+[Group-aware expansion protocol](docs/expanded_benchmark_v0791.md): conservative similarity grouping, deterministic split plans, 38 new OR compatibility runs with independent verification, and explicit separate Dataset v2 freeze. Mac Studio: 14 tests passed, 38/38 new cases independently verified, Dataset v2 frozen (122 cases / 118 groups; train 74 / 71 groups). Four closely related pairs share identical constraints with small travel-matrix differences. Group-aware split plans verified; model CV and new training sweeps pending. [Final evidence](logs/v0.7.9.1.md).
 
 ## Getting started
 

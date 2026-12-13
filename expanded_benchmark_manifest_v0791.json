@@ -1,0 +1,48 @@
+{
+  "version": "0.7.9.1",
+  "implementation_commit": "c8cf3f3587977f02cd50a3173f73e5b283398bc8",
+  "source": {
+    "profile_id": "d3d77eef5831",
+    "v079_report_sha256": "54b18e923f0a1bae4068d51000e791956d77cb4ed065f270c586ce86759fbf91",
+    "v1_file_sha256": "1fe9b880c31ff7ba68eb1c98bb3cb8ce12637d04253a97719af8b090fb49d269",
+    "v1_self_sha256": "e3e38a7a0dadec8170bf734f9277b8a228ddaad526eca9a67ac97c99d6eea6b0",
+    "implementation_sha256": "374356e00426b504ed52e5f863bd113029703ab9949c623ba50a161bfd0343bc",
+    "proposal_sha256": "d10f5dd7d338869e6bc4463ebbce55e30562cb39085d73c22f7c73997f294faa",
+    "plan_sha256": "1853d778d9925a5d39f06c65cef1b08d8cabcd78fd6ef1ceb31ae78f426a3021",
+    "pair_review_sha256": "b0d6425a9b497d49dbc659802a6bad40799adfe82d26bc18836657dfea95adaf",
+    "v2_file_sha256": "7e9ca93a2e4c146a448e558d1d1890e6fdbac4f7242af7c6ef6152279e896b8f",
+    "v2_self_sha256": "996602641680413b78a8ad6aa91ee13755f8155394f3af6edf85fa233bc03784"
+  },
+  "tests": {
+    "mac_studio": "14 passed in 0.06s",
+    "full_suite": "not reported"
+  },
+  "status": "FROZEN_EXPLORATORY",
+  "cases": 122,
+  "groups": 118,
+  "splits": {
+    "train": 74,
+    "development": 21,
+    "eu_exploratory": 27
+  },
+  "split_groups": {
+    "train": 71,
+    "development": 21,
+    "eu_exploratory": 26
+  },
+  "new_verification": {
+    "verified": 38,
+    "all_served": 14,
+    "partial": 24,
+    "empty": 0,
+    "unserved": 5616,
+    "served": 18349,
+    "solver_seconds": 84.81706966395723,
+    "soft_overruns": 12
+  },
+  "limitations": [
+    "Development has no fleet-minimization flag cases.",
+    "Split plans only; model-level CV and expanded training pending.",
+    "Original input matrices and route evidence not redistributed."
+  ]
+}
