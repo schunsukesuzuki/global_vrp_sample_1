@@ -32,6 +32,10 @@ Intermediate arm outcomes and exhaustion states may reduce allocation uncertaint
 
 Preliminary v0.7.8 results: no sequential variant beats fixed NN-only in the charged-restart experiment. Ideal continuation is unverified, and conditioned variants have weight degeneracy. Primary hypothesis not supported on the exposed cohort; no runtime change. [Protocol](docs/selector_v078.md) · [Evidence](logs/v0.7.8.md).
 
+## v0.7.9 dataset expansion hypothesis
+
+Increasing distinct and structurally diverse problem cases may improve the basis for predictive modeling. First audit all 264 original cases without changing the frozen 84-case benchmark or using solver outcomes to select additional cases. Report shortages, static adapter compatibility, duplicate flags and feature coverage. Eligibility and modeling gains are untested. A separately versioned cohort and independent verifier are required before training. [Protocol](docs/dataset_expansion_v079.md).
+
 ## Shared comparison contract
 
 Compare verified lexicographic Objective B vectors per paired case/seed. Record wins/ties/losses, first differing component, actual route replays, elapsed wall time, training cost and uncertainty. Do not collapse the priority vector to an arbitrary weighted score. A gate pass establishes validity under supported source semantics, not optimality or superiority. External generalization requires separately acquired independent cases, not a relabeled development holdout.

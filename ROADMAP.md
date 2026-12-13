@@ -2,7 +2,7 @@
 
 Retrospective synthesis as of 2026-12-13; future stages are proposed, not accepted commitments or implemented features. See [versioned logs](logs/README.md) for source-linked technical details.
 
-## Architecture (v0.7.4 runtime + v0.7.5 diagnostics + v0.7.6 calibration + v0.7.7 dependence experiment + v0.7.8 sequential simulation)
+## Architecture (v0.7.4 runtime + v0.7.5 diagnostics + v0.7.6 calibration + v0.7.7 dependence experiment + v0.7.8 sequential simulation + v0.7.9 dataset audit)
 
 ```mermaid
 flowchart TD
@@ -20,6 +20,7 @@ flowchart TD
     J --> C[Train-only interval calibration v0.7.6]
     J --> R[Matched-marginal dependence experiment v0.7.7]
     J --> T[Offline sequential allocation v0.7.8]
+    D --> E[Read-only dataset expansion audit v0.7.9]
 ```
 
 FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verification. Native MLX GPU or JAX CPU handles the graph ranker; legacy PyVRP/EARLI-inspired path is separate. No automatic code mutation or relaxation of source constraints. [Architecture source](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/architecture.md).
@@ -38,6 +39,9 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | [v0.7.6](logs/v0.7.6.md) | Train-only case-block predictive interval calibration | Completed: 46 case blocks; 97.69% marginal / 95.65% simultaneous coverage; width 33.75%. No change to allocation decisions |
 | [v0.7.7](logs/v0.7.7.md) | Matched-marginal shared-factor copula | Completed: full CLI reproduced joint-score improvements; 46 uniform selections; 18 observed Oracle35 gaps |
 | [v0.7.8](logs/v0.7.8.md) | Sequential allocation with explicit restart/continuation costs | Implemented; preliminary restart result fails to beat fixed NN-only; full CLI and resume audit pending |
+| [v0.7.9](logs/v0.7.9.md) | Dataset reassessment and expansion audit | Implemented; tests and complete audit pending; keep existing freeze |
+| Proposed v0.7.9.1 | Expanded benchmark | Separate manifest, compatibility and verification gates before freeze |
+| Proposed v0.8.0–v0.8.3 | Graph features, representation learning, neural operator and uncertainty-aware operator | Proposed stages; compare against unchanged baselines and avoid case leakage |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
 
