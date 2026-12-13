@@ -2,7 +2,7 @@
 
 **AI-assisted research engineering for vehicle routing optimization · v0.8.5 (v0.7.4 core + research diagnostics)**
 
-**Current research milestone:** v0.8.5 Stage A.1 completed; Stage A.2a external inventory audit implemented — weighted Huber residual operator and fit-internal checkpoint selection. [Latest results and limitations](logs/v0.8.5.md) · [Experimental protocol](docs/loss_film_v085.md).
+**Current research milestone:** v0.8.5 Stage A.1 completed; Stage A.2a external inventory audit implemented — weighted Huber residual operator and fit-internal checkpoint selection. [Latest results and limitations](logs/v0.8.5.md) · [Experimental protocol](docs/loss_film_v085.md) · [Neural operator: mathematical and implementation guide](docs/neural_operator_v085_explained.md).
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
