@@ -32,7 +32,7 @@ Rollout served **137 additional visits** relative to unrestricted OR; all 11 cas
 
 The subsequent verified shared-budget portfolio (v0.7.3) served 8,395 visits and improved the objective on all 11 cases versus unrestricted OR at the same total replay cap. This motivates problem-aware allocation rather than relying on a single solver.
 
-These are recorded development results, not blind-test or production performance guarantees. Equal replay caps do not imply equal actual work or wall time. **v0.7.4 training completed:** 46/46 NA training cases verified, 207.67 million route evaluations, and a Bayesian fit in 0.017 s after the budget sweep. Five-fold grouped selector diagnostics tied uniform allocation on all 46 cases; empirical coverage of nominal 90% marginal prediction intervals was 74.3%. These are training diagnostics, not evidence of adaptive superiority. Separate validation performance remains unreported. [Evidence and limitations](docs/validation.md).
+These are recorded development results, not blind-test or production performance guarantees. Equal replay caps do not imply equal actual work or wall time. **v0.7.4 training completed:** 46/46 NA training cases verified, 207.67 million route evaluations, and a Bayesian fit in 0.017 s after the budget sweep. Five-fold grouped selector diagnostics tied uniform allocation on all 46 cases; empirical coverage of nominal 90% marginal prediction intervals was 74.3%. These are training diagnostics, not evidence of adaptive superiority. Subsequent v0.7.5 full validation: adaptive tied uniform on all 11 cases; NN-only served 8,424 visits at the same cap; unserved-count marginal coverage 71/110 (64.55%). [Evidence and limitations](docs/validation.md).
 
 ![Bayesian selector training diagnostics and correctness gate](docs/screenshots/02-bayesian-training-diagnostics.jpg)
 
@@ -88,7 +88,7 @@ The selector models observed algorithm performance with conjugate Bayesian regre
 
 ## v0.7.5 — validation and decision diagnostics
 
-The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed Selector Smoke/Validation evidence: budget allocation and fallback, observed predictive coverage, lexicographic regret, replay utilization, per-arm time-to-target and optional frozen-model feature sensitivity. Existing runtime, checkpoints and selector hashes remain unchanged (UI/API retain v0.7.4). Six synthetic tests passed; real-data validation remains pending. See [version log](logs/v0.7.5.md) for execution instructions and limits.
+The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed Selector Smoke/Validation evidence: budget allocation and fallback, observed predictive coverage, lexicographic regret, replay utilization, per-arm time-to-target and optional frozen-model feature sensitivity. Existing runtime, checkpoints and selector hashes remain unchanged (UI/API retain v0.7.4). Six synthetic tests passed on Mac Studio Docker; smoke and full validation evidence verified. See the recorded results in the technical log. See [version log](logs/v0.7.5.md) for execution instructions and limits.
 
 ## Getting started
 

@@ -10,13 +10,13 @@ Retrospective synthesis of historical protocols plus explicitly labeled proposed
 | H4 | Dynamic graph context captures relevant route state | Matched ablation fails; numerical parity fails | Architecture and labels jointly changed; pure ablation pending |
 | H5 | Finite-horizon counterfactual preference improves over one-step imitation | Verified paired comparisons tie/regress | Mixed v0.7.2: 4 wins, 7 losses vs imitation |
 | H6 | Complementary solver arms improve equal-total-budget search | Shared portfolio fails to beat standalone | 11/11 wins vs unrestricted in reused NA validation; not blind |
-| H7 | Instance-conditioned Bayesian allocation improves on uniform before search | Equal-cap seven-policy validation ties/regresses; undercoverage | Training complete; 46 grouped ties, 74.33% nominal-90 coverage; validation unreported; [v0.7.5 diagnostics implemented](logs/v0.7.5.md) |
+| H7 | Instance-conditioned Bayesian allocation improves on uniform before search | Equal-cap seven-policy validation ties/regresses; undercoverage | Training complete; 46 grouped ties, 74.33% nominal-90 coverage; full validation 11 ties; unserved coverage 64.55%; [v0.7.5 diagnostics implemented](logs/v0.7.5.md) |
 | H8 (proposed) | Cross-fitted models and calibrated correlated predictions improve allocation reliability | No gain on independent cases or poor calibration | Not tested; v0.7.6 onward; preregister before implementation |
 | H9 (proposed) | Strong baselines and multi-seed external evaluation establish transfer | Effects disappear under fixed fair budgets, seed variation or independent geography | Not tested; exposed EU is exploratory |
 
 ## v0.7.5 decision diagnostics
 
-The fixed seven-policy evaluation is unchanged. Report per-case lexicographic regret against the best observed policy, observed marginal predictive coverage by metric, utilization, fallback reasons and per-arm time-to-target. Six synthetic tests passed; actual validation is unreported. These diagnostics are descriptive; no threshold/model updates using this validation. [Protocol](docs/selector_v075.md).
+The fixed seven-policy evaluation is unchanged. Report per-case lexicographic regret against the best observed policy, observed marginal predictive coverage by metric, utilization, fallback reasons and per-arm time-to-target. Six synthetic tests passed; full validation 11/11 verified, adaptive tied uniform, observed regret in four cases. These diagnostics are descriptive; no threshold/model updates using this validation. [Protocol](docs/selector_v075.md).
 
 ## Shared comparison contract
 

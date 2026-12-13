@@ -31,7 +31,7 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | v0.7–v0.7.1.2 | Static/dynamic ranker, backend parity, GELU | Numerical correctness before claims |
 | v0.7.2–v0.7.3 | Rollout preferences and portfolio | Verified development comparisons; not blind |
 | v0.7.4 | Bayesian budget allocation | Training gate passed; grouped diagnostic ties and undercoverage; validation pending |
-| [v0.7.5](logs/v0.7.5.md) | Frozen seven-policy comparison and diagnostics | Read-only module implemented; six synthetic tests passed; full NA validation pending |
+| [v0.7.5](logs/v0.7.5.md) | Frozen seven-policy comparison and diagnostics | Completed: 11 verified, adaptive tied uniform; unserved coverage 64.55% |
 | Proposed v0.7.6 | Train-only predictive calibration and cross-fitting | Evaluate coverage and decision outcomes without tuning on reused validation |
 | Proposed v0.7.7–v0.7.8 | Correlated performance model, sequential budget allocation | New protocols; preserve independent verifier |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |

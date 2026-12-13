@@ -52,12 +52,34 @@ Let $z_p=(U,V,T)$ if vehicle minimization is active, otherwise $(U,T)$. Use exac
 
 Cross-check dataset digest, planned cohort, train/eval separation, model SHA256, source manifest and frozen source copies, status/config/summary/result copies, pre-search decision, seven allocations, stored independent verification and recommendation, monotone traces. The module does not re-run the route verifier against raw matrices and cannot guarantee detection of a maliciously modified entire archive. The original evaluation performs independent replay.
 
-Six synthetic evidence tests passed locally (report generation, lexicographic regret/censoring, altered decision, model hash, incomplete run, replay budget). Uploaded source blobs match the tested files. Full repository tests, optional sensitivity and Mac real-data integration were not executed. Full NA validation remains pending.
+Six synthetic evidence tests passed locally (report generation, lexicographic regret/censoring, altered decision, model hash, incomplete run, replay budget). Uploaded source blobs match the tested files. Full repository tests, optional sensitivity and Mac real-data integration were not executed. Full NA validation subsequently completed: see the recorded evidence below.
 
 ~~~bash
 python -m pytest -q tests/test_selector_v075.py
 ~~~
 
-Next: review full validation before changing calibration or thresholds. Plan v0.7.6 train-only calibration and case-grouped/neural cross-fitting; acquire untouched evaluation data for confirmatory claims.
+## Full NA development-validation evidence — 2026-12-13
+
+Run `0ea587a52fb5`, source Selector Train `ef48fb5a3f92`, rollout `c5281da12633`, MLX GPU, seed 42, Top-K 4, cap 1,000,000 replays/policy/case. All 11 cases VERIFIED, 9,669 visits. Re-analysis of the supplied evidence ZIP with the v0.7.5 diagnostics succeeded; no raw-matrix replay or new search.
+
+| Policy | Served | Actual route evaluations | Aggregate algorithm seconds |
+|---|---:|---:|---:|
+| Unrestricted | 8,270 | 5,617,744 | 144.52 |
+| Heuristic Top-K | 8,269 | 5,588,619 | 147.56 |
+| Imitation Top-K | 8,371 | 5,617,387 | 268.19 |
+| Rollout Top-K | 8,407 | 5,356,239 | 252.95 |
+| Uniform | 8,395 | 6,938,166 | 243.82 |
+| Adaptive | 8,395 | 6,938,166 | 246.08 |
+| NN-only | 8,424 | 6,214,697 | 292.02 |
+
+Every policy had the same 11,000,000 total cap. Adaptive proposed and selected uniform in all 11 cases; insufficient posterior advantage, not OOD. Adaptive vs uniform: 11 ties; best-of-seven observed regret: seven ties and four regressions. Three travel-time gaps (22,219 / 12,732 / 31,906 seconds), one unserved-count gap (29). NN-only served 154 more than unrestricted and 29 more than adaptive; not a wall-time improvement.
+
+Observed marginal 90% interval coverage: unserved count 71/110 (64.55%), travel 99/110 (90%), runtime 146/154 (94.81%). All validation objective flags were false; no used-vehicle interval observations. Objective coverage combined 170/220 (77.27%). These are policy-selected observations, not independent calibration samples. Unserved count is the first lexicographic priority; this motivates v0.7.6 train-only calibration. Wider intervals alone do not establish improved allocation decisions. No EU evaluation or new generalization claim.
+
+Source summary SHA256: `af984145f37d182dc6eb9abb1cfc1b9483b5d4cf85554571ef3548310dfcb28b`; source selector model SHA256: `88bdcb754255ac732af9112118f25284a4c47f12e17c812eb02c0fe256dc0ceb`. Evidence archive and licensed raw inputs are not redistributed.
+
+Local integration: six v0.7.5 tests passed on Mac Studio Docker (0.04 s); smoke diagnostic completed for run `829b1f2b557d` (2 ties). Full validation archive independently analyzed with the existing diagnostics in the development environment. User-side full diagnostic CLI execution not yet reported.
+
+Next: isolate predictive interval calibration before changing allocation thresholds. Plan v0.7.6 train-only calibration and case-grouped/neural cross-fitting; acquire untouched evaluation data for confirmatory claims.
 
 [Previous selector protocol](selector_v074.md) · [Versioned log](../logs/v0.7.5.md) · [Implementation](../app/selector_diagnostics.py) · [Tests](../tests/test_selector_v075.py)
