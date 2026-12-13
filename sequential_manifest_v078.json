@@ -1,0 +1,21 @@
+{
+  "version": "0.7.8",
+  "core_runtime_version": "0.7.4",
+  "parent_commit": "1cb5a6176e82d4121eaa90653f47ac3755d6b068",
+  "files": {
+    "app/selector_sequential.py": "b560bfa93ca2e29922c75b8718d702345e175cd48f5f1963d5ba803eb754b213",
+    "tests/test_selector_v078.py": "59e86f4eeac45e02ddd38d5436df01b7e19fdb2c90078ece96d9c4eef82b451d"
+  },
+  "tests": {
+    "local": "18 passed in 4.03s; unrelated solver imports stubbed",
+    "offline": "46 cases, 736 observations; measurement hash verified",
+    "full_cli": "pending",
+    "full_suite": "not run"
+  },
+  "source": {
+    "run_id": "ef48fb5a3f92",
+    "training_measurements_sha256": "1c19f6a6f48b1fbc47838fd47e79a50ec8dd4716e70819e5545be8a9d753739b"
+  },
+  "primary": "restart; no sequential variant beats fixed NN-only",
+  "sensitivity": "ideal continuation; prefix equivalence unverified"
+}

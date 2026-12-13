@@ -1,6 +1,6 @@
 # Global Logistics Scientific Harness
 
-**AI-assisted research engineering for vehicle routing optimization · v0.7.7 (v0.7.4 core + research diagnostics)**
+**AI-assisted research engineering for vehicle routing optimization · v0.7.8 (v0.7.4 core + research diagnostics)**
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -97,6 +97,10 @@ The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed
 ## v0.7.7 — correlated predictive scenarios
 
 [Matched-marginal shared-factor copula](docs/selector_v077.md): preserve each arm's full posterior trajectory distribution and change only cross-arm alignment. The completed 46-case Mac Studio experiment improved energy score from 0.07453 to 0.07157 and cross-arm variogram from 0.04238 to 0.03100; raw marginal coverage was unchanged. All 46 selected allocations still tied uniform. The v0.7.6/v0.7.7 Docker regression run passed all 12 tests (2.74 s). The observed Oracle35 gap spans 18 cases (417 additional served visits across five; 332,447 seconds of route travel savings across 13 travel-only gaps). These are hindsight bounds, not achieved adaptive gains. Fixed NN-only achieved 15 wins, 30 ties and one loss against uniform and is a strong baseline for sequential allocation. [Evidence and limits](logs/v0.7.7.md).
+
+## v0.7.8 — offline sequential budget allocation
+
+[Sequential scenario allocation](docs/selector_v078.md) evaluates intermediate observation conditioning under explicit restart costs and a separate ideal-continuation assumption. Preliminary stored-sweep results: no sequential variant beats fixed NN-only under restart costs; ideal continuation reduces aggregate unserved by seven for conditioned variants but is not yet verified as executable. 18 local tests passed; full Mac Studio CLI pending. [Evidence](logs/v0.7.8.md).
 
 ## Getting started
 

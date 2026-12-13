@@ -24,6 +24,7 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 | [v0.7.5](v0.7.5.md) | Bayesian selector validation and decision diagnostics |
 | [v0.7.6](v0.7.6.md) | Case-block predictive interval calibration; 46-case results and residual dependence |
 | [v0.7.7](v0.7.7.md) | Matched-marginal factor copula; reproduced joint-score results, oracle regret and sequential-allocation analysis |
+| [v0.7.8](v0.7.8.md) | Offline sequential allocation, restart accounting and ideal-continuation sensitivity |
 
 ## How to interpret the evidence
 
