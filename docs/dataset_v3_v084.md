@@ -12,7 +12,7 @@ Check scalar and graph input transforms and 5-second independent OR feasibility/
 Native frozen-ranker preflight and four-arm/four-budget sweep on all newly admitted train/evaluation cases. Reuse v2 1,184 observations. No source or backend drift. Same 1M cap, seed 42, top-k 4, independent solution verification. Actual candidate count determines work. Do not run sweeps before review.
 
 ## Stage C (after verified sweeps)
-Retrain fixed v083 K/L/M/N at each nested size. Same 400 steps, prior, normalization rules, seeds, allocation thresholds, full/held-budget protocols. Evaluate common v2 test groups and separate new evaluation groups, without selecting hyperparameters on either. Compare group-balanced MAE, calibration diagnostics, fixed NN-only, aggregate and per-case decision utility; record four-metric and unserved-only target spectra, regime coverage and actual fit-group counts. Do not equate repeated observations with independent groups. Stage A and B are complete; Stage C implementation and execution remain pending. See the completed [archive audit](../logs/v0.8.4.md).
+Retrain fixed v083 K/L/M/N at each nested size. Same 400 steps, prior, normalization rules, seeds, allocation thresholds, full/held-budget protocols. Evaluate common v2 test groups and separate new evaluation groups, without selecting hyperparameters on either. Compare group-balanced MAE, calibration diagnostics, fixed NN-only, aggregate and per-case decision utility; record four-metric and unserved-only target spectra, regime coverage and actual fit-group counts. Do not equate repeated observations with independent groups. Stages A–D completed; see the final exploratory archive audit. See the completed [archive audit](../logs/v0.8.4.md).
 
 ## Run Stage A
 
@@ -66,14 +66,14 @@ export GRAPH_BACKEND=mlx JAX_PLATFORMS=cpu
   --output artifacts/expanded_sweep_v084/run01 --check-only
 ~~~
 
-After successful preflight, rerun without --check-only. 2,176 new observations, aggregate nominal replay cap 1.36 billion (136 x 4 x (250k+500k+750k+1M) = 1.36 billion); actual work can be smaller. No fitting or evaluation-based model selection. Completed: 18 tests passed, native preflight PASS, 136/136 verified, 2,176 new observations. Stage C retraining implementation remains pending. See the [archive audit](../logs/v0.8.4.md) and evidence manifest. Preserve the original sweep config; basename collision in stage implementation hashes is documented; future evidence must use path-qualified keys. New evaluation is exposed through descriptive summaries and is not blind.
+After successful preflight, rerun without --check-only. 2,176 new observations, aggregate nominal replay cap 1.36 billion (136 x 4 x (250k+500k+750k+1M) = 1.36 billion); actual work can be smaller. No fitting or evaluation-based model selection. Completed: 18 tests passed, native preflight PASS, 136/136 verified, 2,176 new observations. Stage C retraining subsequently completed. See the [archive audit](../logs/v0.8.4.md) and evidence manifest. Preserve the original sweep config; basename collision in stage implementation hashes is documented; future evidence must use path-qualified keys. New evaluation is exposed through descriptive summaries and is not blind.
 
 
 ## Stage C — fixed-operator scaling implementation
 
 Implemented in app/operator_scaling_v084.py. The exact reviewed v3, v080 and historical measurement digests are pinned. Before any fit, the CLI replays both expanded sweeps (28 + 136 cases, 2,624 route records), checks the old historical measurement inventory, recomputes scalar and graph inputs, and validates the frozen nested fit groups and new evaluation exclusion. The historical 46-case route search is not rerun. Path-qualified implementation hash keys avoid the Stage B basename collision; original Stage B evidence remains unchanged.
 
-30 encoder fits (5 folds x 3 sizes x 2 budget modes), 120 Bayesian heads, identical v083 architecture and optimization. Fit-only target spectra and raw latent fields recorded at each query; per-query, case-joint and pooled case-query spectra distinguish across-case variation from budget variation. Old outer test cases evaluated once per size/mode/condition; new 27-case evaluation set evaluated separately per fold and summarized by mean fold metrics, never 135 independent cases. New evaluation is exposed; no hyperparameter selection on either evaluation cohort. Full-mode decisions and costs use saved independent restarts, not live adaptive searches. Seven new tests defined; local execution pending.
+30 encoder fits (5 folds x 3 sizes x 2 budget modes), 120 Bayesian heads, identical v083 architecture and optimization. Fit-only target spectra and raw latent fields recorded at each query; per-query, case-joint and pooled case-query spectra distinguish across-case variation from budget variation. Old outer test cases evaluated once per size/mode/condition; new 27-case evaluation set evaluated separately per fold and summarized by mean fold metrics, never 135 independent cases. New evaluation is exposed; no hyperparameter selection on either evaluation cohort. Full-mode decisions and costs use saved independent restarts, not live adaptive searches. Seven new tests added; 25 selected tests passed locally.
 
 ~~~bash
 git switch main
@@ -90,4 +90,4 @@ docker compose run --rm api python -m app.operator_scaling_v084 \
   --check-only
 ~~~
 
-After preflight PASS, repeat without --check-only. Output must not already exist. No new native search, no ranker retraining. Collect the report JSON for Stage D; full CLI, added tests and performance outcomes remain unverified.
+After preflight PASS, repeat without --check-only. Output must not already exist. No new native search, no ranker retraining. Completed: 25 tests passed, 30 encoder fits and 120 heads. Report SHA256 0fc38698b559826dfa499a4e469a0cc308bdd8d03354a65df3cb49dd793edc03. Stage D stored-report audit completed; see [results and limitations](../logs/v0.8.4.md). No independent retraining or raw route replay in the archive audit.
