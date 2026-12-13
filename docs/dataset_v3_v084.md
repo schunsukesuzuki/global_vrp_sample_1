@@ -45,3 +45,8 @@ docker compose run --rm api python -m app.dataset_v3 review-links \
 ~~~
 
 The output linkage_review.json records all conflicting connected components, typed edges (including transitive links through unused cases), v2 roles/groups, affected original fold partitions and index-aligned pair matrix diagnostics. A fresh output directory is required. The original prepare/freeze gates remain strict. Do not bypass a conflict by discarding an edge or silently altering v2. A reviewed v3-only grouping/fold policy is required if the evidence warrants it. The diagnostic does not solve routes or freeze a dataset.
+
+
+## Reviewed v3-only correction — 2026-12-13
+
+11 tests passed in 0.17 s. Uploaded linkage report SHA256 a94499851bbb339e23b6669b8aa44bbc6c6770146c308e9bc667f0e00259d653 independently matched. One component pb-0073/pb-0210, both v2 train, all nonmatrix fields exact. 958x958 matrix, 917,764 entries, exact fraction .9352426113902921, MAE 1.1398442301070864 seconds, normalized L1 .0006258948444871716, max difference 272 seconds. Merge conservatively for v3 only. No proof of common customer identity. Same outer test fold; zero-based folds 2,3,4 split the pair across fit and calibration, not outer test. Keep all original outer test IDs, move the fit-side member to calibration in those folds, preserve all cases and original v2 manifest. Other conflicts or source/matrix drift block. Original v2-only baseline must be retrained on adjusted partitions for matched size comparisons; historical v083 is descriptive only. Plan stores original fit/calibration IDs and moved IDs. Review policy pinned to exact audit digest, component, edges, fold conflicts and matrix metrics. New tests and prepare execution pending.

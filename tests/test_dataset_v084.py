@@ -94,3 +94,32 @@ def test_linkage_review_cross_role():
 def test_linkage_review_no_conflict():
     r,m=fixture()
     assert v.linkage_inventory(r,m,[['pb-0001','pb-0016']])==[]
+
+
+def test_reviewed_same_role_merge_repairs_inner_partition():
+    r,m=fixture()
+    # Use a pair that is in the same outer test fold; force an inner fit/calibration split.
+    pair=m['plan']['cv_v2_train'][0]['test_ids'][:2]
+    assert len(pair)==2
+    for fold in m['plan']['cv_v2_train'][1:]:
+        if not set(pair)&set(fold['test_ids']):
+            a,b=pair
+            fold['fit_ids']=sorted((set(fold['fit_ids'])-{b})|{a})
+            fold['calibration_dependence_ids']=sorted((set(fold['calibration_dependence_ids'])-{a})|{b})
+    p=v.make_plan(r,m,[pair],[{'members':pair}])
+    by={r['case_id']:r for r in p['rows']}
+    assert by[pair[0]]['v3_group_id']==by[pair[1]]['v3_group_id']
+    assert any(f['moved_fit_to_calibration'] for f in p['folds'])
+    for f,old in zip(p['folds'],m['plan']['cv_v2_train']):
+        assert f['test_ids']==old['test_ids']
+        assert set(f['fit_ids'])<=set(old['fit_ids'])
+        assert set(f['nested_fit_ids']['v2_only'])==set(f['fit_ids'])
+        groups=lambda ids:{by[c]['v3_group_id'] for c in ids}
+        assert not groups(f['fit_ids'])&groups(f['calibration_dependence_ids']+f['test_ids'])
+
+def test_reviewed_merge_cross_outer_test_still_blocks():
+    r,m=fixture()
+    a=m['plan']['cv_v2_train'][0]['test_ids'][0]
+    b=m['plan']['cv_v2_train'][1]['test_ids'][0]
+    with pytest.raises(ValueError,match='crosses outer test'):
+        v.make_plan(r,m,[[a,b]],[{'members':[a,b]}])

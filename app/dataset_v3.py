@@ -10,6 +10,9 @@ from app import fleet_or, fleet_schema, objective_eval, algorithm_selector as se
 
 VERSION='0.8.4'
 SEED=42
+REVIEW_SHA='a94499851bbb339e23b6669b8aa44bbc6c6770146c308e9bc667f0e00259d653'
+REVIEW_AUDIT_DIGEST='a395ee34e9bd01424aee2c49e939f574233826442b9180467bd030864d1ba848'
+REVIEW_PAIR=('pb-0073','pb-0210')
 require=de.require
 FIELDS=('case_id','region','raw_type','stops','vehicles','minimize_vehicles','raw_sha256','canonical_sha256','artifact_sha256','fleet_feasibility_status')
 
@@ -76,7 +79,30 @@ def linkage_inventory(report,v2,extra_links):
     return conflicts
 
 
-def make_plan(report,v2,extra_links):
+def reviewed_policy(report,v2,extra_links,profile):
+    """Allow precisely the locally reviewed same-role component, fail closed otherwise."""
+    conflicts=linkage_inventory(report,v2,extra_links)
+    if not conflicts:return []
+    require(de.digest(report)==REVIEW_AUDIT_DIGEST,'source audit differs from reviewed linkage evidence')
+    require(len(conflicts)==1,'unexpected linkage components; run review-links')
+    c=conflicts[0]
+    require(tuple(c['members'])==REVIEW_PAIR and c['old_groups']==list(REVIEW_PAIR) and c['old_roles']==['train'] and not c['cross_role'],
+            'unexpected linkage conflict; run review-links')
+    require(c['edges']==[{'case_ids':list(REVIEW_PAIR),'sources':['index_aligned_structure']}],
+            'linkage edge changed')
+    require([f['fold'] for f in c['cross_fold_partitions']]==[2,3,4] and all(not f['partitions']['test_ids'] for f in c['cross_fold_partitions']),
+            'reviewed fit/calibration linkage changed')
+    by={r['case_id']:r for r in report['rows']}
+    pair=eb.compare_pair(*(eb.load_case(profile,by[cid]) for cid in REVIEW_PAIR))
+    m=pair['matrix']
+    require(all(pair['fields'].values()) and m['shape_a']==m['shape_b']==[958,958] and m['entries']==917764
+            and m['exact_fraction']==0.9352426113902921 and m['mean_abs_difference_seconds']==1.1398442301070864
+            and m['normalized_l1']==0.0006258948444871716 and m['max_abs_difference_seconds']==272,
+            'reviewed matrix evidence changed')
+    return [{'members':list(REVIEW_PAIR),'review_sha256':REVIEW_SHA,'policy':'MERGE_V3_ONLY_MOVE_FIT_TO_CALIBRATION','pair_review':pair}]
+
+
+def make_plan(report,v2,extra_links,approved_merges=()):
     by={r['case_id']:r for r in report['rows']}
     old={r['case_id']:r for r in v2['plan']['rows']}
     require(len(by)==len(report['rows']) and set(old)<=set(by),'inventory mismatch')
@@ -87,11 +113,12 @@ def make_plan(report,v2,extra_links):
     links=sorted({tuple(sorted(x)) for x in links if len(x)>1})
     mapping=eb.group_map(by,links)
     old_groups=eb.buckets(old,mapping)
+    approved={tuple(sorted(x['members'])) for x in approved_merges}
     # Never silently alter an old fold or group partition. New evidence of
     # cross-role or cross-fold linkage must be reviewed before any training.
     for members in old_groups.values():
         require(len({old[c]['split'] for c in members})==1,'new linkage crosses frozen v2 roles: '+','.join(members)+'; run review-links')
-        require(len({old[c]['group_id'] for c in members})==1,'new linkage merges frozen v2 groups; review required: '+','.join(members)+'; run review-links')
+        require(len({old[c]['group_id'] for c in members})==1 or (tuple(sorted(members)) in approved and all(old[c]['split']=='train' for c in members)), 'new linkage merges frozen v2 groups; review required: '+','.join(members)+'; run review-links')
     candidates=[];excluded={}
     for cid,r in sorted(by.items()):
         if cid in old:continue
@@ -120,6 +147,16 @@ def make_plan(report,v2,extra_links):
     new_train=[r for r in rows if r['v3_role']=='new_train']
     for fold in v2['plan']['cv_v2_train']:
         fit=set(fold['fit_ids']);test=set(fold['test_ids']);cal=set(fold['calibration_dependence_ids'])
+        original_fit=set(fit);original_cal=set(cal)
+        moved=set()
+        for members in old_groups.values():
+            if tuple(sorted(members)) not in approved:continue
+            ids=set(members)
+            require(not (ids&test and ids&(fit|cal)),'reviewed merge crosses outer test; new review required')
+            if ids&fit and ids&cal:
+                moved.update(ids&fit);fit-=ids;cal|=ids
+        require(fit and cal and test and not ({mapping[c] for c in fit}&{mapping[c] for c in cal|test})
+                and not ({mapping[c] for c in cal}&{mapping[c] for c in test}),'adjusted v3 group partition invalid')
         blocked={mapping[c] for c in test|cal}
         eligible=[r for r in new_train if r['v3_group_id'] not in blocked]
         # Linked-to-fit additions are allowed but counted separately from new
@@ -133,17 +170,18 @@ def make_plan(report,v2,extra_links):
         for ids in sizes.values():
             require(not ({mapping[c] for c in ids}&blocked),'fold leakage')
         require(set(sizes['v2_only'])<=set(sizes['half_new_groups'])<=set(sizes['all_new_groups']),'not nested')
-        folds.append(fold|{'nested_fit_ids':sizes,'linked_new_train_ids':sorted(linked),
+        folds.append(fold|{'fit_ids':sorted(fit),'calibration_dependence_ids':sorted(cal),'original_v2_fit_ids':fold['fit_ids'],'original_v2_calibration_dependence_ids':fold['calibration_dependence_ids'],'moved_fit_to_calibration':sorted(moved),'nested_fit_ids':sizes,'linked_new_train_ids':sorted(linked),
                            'fresh_group_order':ordered,'blocked_new_train_ids':sorted(r['case_id'] for r in new_train if r['v3_group_id'] in blocked),
                            'fit_group_counts':{k:len({mapping[c] for c in ids}) for k,ids in sizes.items()}})
     return {'rows':rows,'candidate_ids':candidates,'excluded':excluded,'group_links':[list(x) for x in links],
             'groups':eb.buckets(set(old)|set(candidates),mapping),'counts':dict(Counter(r['v3_role'] for r in rows)),
             'new_group_counts':dict(Counter('evaluation' if g in held else 'linked_train' if g in old_groups else 'independent_train' for g in groups)),
-            'folds':folds,'new_evaluation_ids':sorted(r['case_id'] for r in rows if r['v3_role']=='new_evaluation'),
+            'folds':folds,'approved_merges':list(approved_merges),'new_evaluation_ids':sorted(r['case_id'] for r in rows if r['v3_role']=='new_evaluation'),
             'limitations':['Existing source inventory is exposed, not new independent customers.',
                            'Exact index-aligned structure and coarse screening can miss reordered or geomasked duplicates.',
                            'Contract extension includes single-vehicle/no-capacity/type changes; data-size and regime-diversity effects are confounded.',
-                           'New evaluation groups are reserved before solver outcomes; not external blind test.']}
+                           'New evaluation groups are reserved before solver outcomes; not external blind test.',
+                           'Reviewed v3-only merge moves fit members to calibration where needed; v2-only baseline must be refitted on adjusted folds, not copied from v083.']}
 
 def audit_inputs(profile,v1,v2_path):
     m=validate_v2(v2_path)
@@ -180,7 +218,8 @@ def review_links(profile,v1,v2_path,output):
 def inspect(profile,v1,v2_path):
     m,report,links=audit_inputs(profile,v1,v2_path)
     by={r['case_id']:r for r in report['rows']}
-    plan=make_plan(report,m,links)
+    approved=reviewed_policy(report,m,links,profile)
+    plan=make_plan(report,m,links,approved)
     # Compare all screened pairs involving selected or original cases.
     included=set(plan['candidate_ids'])|{r['case_id'] for r in m['plan']['rows']}
     pairs=sorted({tuple(pair) for ids in plan['group_links'] for pair in itertools.combinations(sorted(ids),2)
