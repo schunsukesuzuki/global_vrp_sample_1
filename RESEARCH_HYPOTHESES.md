@@ -77,3 +77,5 @@ Stage C implementation fixes the v083 architecture and optimization, records fit
 ## v0.8.5 preregistered point-fit hypothesis
 
 Regime conditioning and graph residual learning improve held-group unserved MAE. Primary S-R, separate old and new cohorts; fit improvement alone insufficient. Q-P, R-Q, S-Q diagnostic. Fixed all-new fits, full/held-75%, single seed. [Protocol](docs/regime_residual_v085.md). No results yet.
+
+Stage A complete: S-R fit improves, held unserved MAE worsens in both cohorts/modes; new four-target MSE improves; Q-P old improves. Preserve negative primary result. Next hypothesis: more independent measured cases at fixed P/Q/R/S may narrow the generalization gap. No loss tuning or evaluation reassignment during scaling comparison. [Audit](logs/v0.8.5.md).

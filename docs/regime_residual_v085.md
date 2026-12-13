@@ -23,4 +23,4 @@ docker compose run --rm api python -m app.regime_residual_v085 \
   --output artifacts/regime_residual_v085/run01.json --check-only
 ```
 
-Repeat without --check-only after PASS. Output is exclusive. Seven new tests defined; execution pending. No results claimed.
+Repeat without --check-only after PASS. Output is exclusive. Completed: 32 selected tests passed; input gate PASS; report SHA256 6cd5b3b82bd8460eb3293f2d74164614cba5927f1f15bf03fcb0ea732162fb3b. See [Stage A audit](../logs/v0.8.5.md). Primary S-R held-group hypothesis not supported; fit and new four-target MSE improve. Next: independent training sample expansion before changing loss/architecture.
