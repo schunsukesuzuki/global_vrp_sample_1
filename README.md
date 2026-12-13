@@ -152,4 +152,4 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 
 ## v0.8.2 — Graph encoder scaling
 
-[Protocol](docs/graph_scaling_v082.md): 2,000 updates, 32 hidden / 16 latent wide model, matched diversity and random controls; no new routing. Implementation and tests added, execution pending.
+[Protocol](docs/graph_scaling_v082.md): 2,000 updates, 32 hidden / 16 latent wide model, matched diversity and random controls; no new routing. Mac Studio: 32 tests passed, eight conditions reported. More updates and width did not improve group MAE; diversity penalty modestly improved H to I, still below scalar performance. H/I reduce unserved from 8,740 to 8,470 with no observed regressions against uniform, but fixed NN-only remains stronger. [Aggregate results](logs/v0.8.2.md); detailed JSON audit pending.

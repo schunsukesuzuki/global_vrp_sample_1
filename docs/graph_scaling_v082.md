@@ -25,4 +25,4 @@ docker compose run --rm api python -m app.graph_scaling_experiment \
   --output artifacts/graph_scaling_v082/run01.json
 ~~~
 
-CPU only; 30,000 full-batch updates across five folds and three trained conditions. No new routing search. Existing saved new-route evidence replayed before analysis. New output required; no restart support. Tests and real-data execution pending.
+CPU only; 30,000 full-batch updates across five folds and three trained conditions. No new routing search. Existing saved new-route evidence replayed before analysis. New output required; no restart support. Mac Studio reported 32 passed in 2.75 s and successful report generation. The primary I-C hypothesis was not supported (group MAE 15.21102% vs 11.64812%); H/I showed one improvement and zero regressions vs uniform. Detailed JSON audit, checkpoint histories, fit/test auxiliary error and latent spectra remain pending. See [aggregate results](../logs/v0.8.2.md).

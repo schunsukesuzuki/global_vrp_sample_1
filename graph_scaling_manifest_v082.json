@@ -1,0 +1,312 @@
+{
+  "version": "0.8.2",
+  "implementation_commit": "6c50837eefc51fe84e58a293cc4b11dcbafd5431",
+  "status": "AGGREGATE_RESULTS_RECORDED_ARCHIVE_AUDIT_PENDING",
+  "evidence": "User-provided Mac Studio stdout on 2026-12-13",
+  "tests": {
+    "reported": "32 passed in 2.75s",
+    "full_suite": "not reported"
+  },
+  "report": {
+    "local_path": "artifacts/graph_scaling_v082/run01.json",
+    "sha256": null,
+    "archive_verified": false
+  },
+  "historical_conditions": [
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "new_conditions": [
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
+  "metrics": {
+    "C": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.11461555199535038,
+      "group_mean_mae": 0.11648115322010102,
+      "raw_marginal_coverage": 0.7964527027027027,
+      "mean_interval_width": 0.27099607280831584,
+      "raw_simultaneous_group_coverage": 0.6338028169014085,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 0,
+        "TIED": 74,
+        "REGRESSED": 0
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 45,
+        "TIED": 25,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 29,
+        "REGRESSED": 73
+      },
+      "unserved": {
+        "adaptive": 8740,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 1,
+        "out_of_distribution": 0
+      }
+    },
+    "D": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.1218665353905762,
+      "group_mean_mae": 0.12273020019649021,
+      "raw_marginal_coverage": 0.7804054054054054,
+      "mean_interval_width": 0.28343039287797506,
+      "raw_simultaneous_group_coverage": 0.6901408450704225,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 0,
+        "TIED": 74,
+        "REGRESSED": 0
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 45,
+        "TIED": 25,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 29,
+        "REGRESSED": 74
+      },
+      "unserved": {
+        "adaptive": 8740,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 0,
+        "out_of_distribution": 0
+      }
+    },
+    "E": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.1083157695223284,
+      "group_mean_mae": 0.11004022922290636,
+      "raw_marginal_coverage": 0.8091216216216216,
+      "mean_interval_width": 0.2750581236014827,
+      "raw_simultaneous_group_coverage": 0.676056338028169,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 0,
+        "TIED": 74,
+        "REGRESSED": 0
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 45,
+        "TIED": 25,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 29,
+        "REGRESSED": 73
+      },
+      "unserved": {
+        "adaptive": 8740,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 1,
+        "out_of_distribution": 0
+      }
+    },
+    "F": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.1408592885180634,
+      "group_mean_mae": 0.14369314058217997,
+      "raw_marginal_coverage": 0.668918918918919,
+      "mean_interval_width": 0.2352117015675766,
+      "raw_simultaneous_group_coverage": 0.5211267605633803,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 1,
+        "TIED": 72,
+        "REGRESSED": 1
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 45,
+        "TIED": 25,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 29,
+        "REGRESSED": 67
+      },
+      "unserved": {
+        "adaptive": 8470,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 3,
+        "out_of_distribution": 4
+      }
+    },
+    "G": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.1469243715609768,
+      "group_mean_mae": 0.14986240072679446,
+      "raw_marginal_coverage": 0.6528716216216216,
+      "mean_interval_width": 0.23572878877025813,
+      "raw_simultaneous_group_coverage": 0.4507042253521127,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 1,
+        "TIED": 72,
+        "REGRESSED": 1
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 45,
+        "TIED": 25,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 29,
+        "REGRESSED": 67
+      },
+      "unserved": {
+        "adaptive": 8470,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 2,
+        "out_of_distribution": 5
+      }
+    },
+    "H": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.15092428177642633,
+      "group_mean_mae": 0.153998894621311,
+      "raw_marginal_coverage": 0.6402027027027027,
+      "mean_interval_width": 0.23407562813124147,
+      "raw_simultaneous_group_coverage": 0.4507042253521127,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 1,
+        "TIED": 73,
+        "REGRESSED": 0
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 46,
+        "TIED": 24,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 28,
+        "REGRESSED": 67
+      },
+      "unserved": {
+        "adaptive": 8470,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 3,
+        "out_of_distribution": 4
+      }
+    },
+    "I": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.14898483378464933,
+      "group_mean_mae": 0.15211023118995318,
+      "raw_marginal_coverage": 0.6444256756756757,
+      "mean_interval_width": 0.23458031795545253,
+      "raw_simultaneous_group_coverage": 0.4647887323943662,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 1,
+        "TIED": 73,
+        "REGRESSED": 0
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 46,
+        "TIED": 24,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 28,
+        "REGRESSED": 68
+      },
+      "unserved": {
+        "adaptive": 8470,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 2,
+        "out_of_distribution": 4
+      }
+    },
+    "J": {
+      "cases": 74,
+      "groups": 71,
+      "case_mean_mae": 0.12334252437493495,
+      "group_mean_mae": 0.12558241623703975,
+      "raw_marginal_coverage": 0.7837837837837838,
+      "mean_interval_width": 0.2875089070513367,
+      "raw_simultaneous_group_coverage": 0.6619718309859155,
+      "adaptive_vs_uniform": {
+        "IMPROVED": 0,
+        "TIED": 74,
+        "REGRESSED": 0
+      },
+      "adaptive_vs_nn_only": {
+        "IMPROVED": 45,
+        "TIED": 25,
+        "REGRESSED": 2
+      },
+      "adaptive_vs_oracle35": {
+        "IMPROVED": 0,
+        "TIED": 29,
+        "REGRESSED": 73
+      },
+      "unserved": {
+        "adaptive": 8740,
+        "uniform": 8740,
+        "nn_only": 6561,
+        "oracle35": 4911
+      },
+      "reasons": {
+        "insufficient_posterior_advantage": 0,
+        "out_of_distribution": 1
+      }
+    }
+  },
+  "primary": {
+    "I_minus_C": 0.03562907796985215,
+    "hypothesis_supported": false
+  },
+  "pending": [
+    "Report digest and source provenance",
+    "Case and group paired outcomes",
+    "Checkpoint and convergence histories",
+    "Auxiliary fit/test MSE",
+    "Fit/test latent spectrum and effective dimension"
+  ]
+}
