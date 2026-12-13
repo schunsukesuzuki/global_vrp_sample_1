@@ -45,7 +45,7 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | [v0.8.1](logs/v0.8.1.md) | Graph representation learning | Completed: 26 tests; C/D reproduced, E improves, F worsens; effective dimensional collapse |
 | [v0.8.2](logs/v0.8.2.md) | Encoder scaling and diversity controls | Completed: 32 tests; archive audited; primary hypothesis not supported; effective dimensional collapse persists |
 | [v0.8.3](logs/v0.8.3.md) | Query-conditioned neural operator | Completed: 39 tests; full and held-budget audit; L aggregate unserved 6,328 vs NN-only 6,561; N primary hypothesis not supported |
-| [v0.8.4](logs/v0.8.4.md) | Dataset expansion and matched retraining | Stage A/B complete: v3 frozen, 18 tests, 2,176 new verified observations; archive audit and target spectra complete. Stage C fixed K/L/M/N at mean 42/96/151 fit groups pending |
+| [v0.8.4](logs/v0.8.4.md) | Dataset expansion and matched retraining | Stage A/B complete: v3 frozen, 18 tests, 2,176 new verified observations; archive audit and target spectra complete. Stage C fixed K/L/M/N at mean 42/96/151 fit groups implemented; local validation and execution pending |
 | Proposed v0.8.5 | Uncertainty-aware operator | Perturbation sensitivity, uncertainty propagation and calibration after expansion |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |

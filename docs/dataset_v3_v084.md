@@ -67,3 +67,27 @@ export GRAPH_BACKEND=mlx JAX_PLATFORMS=cpu
 ~~~
 
 After successful preflight, rerun without --check-only. 2,176 new observations, aggregate nominal replay cap 1.36 billion (136 x 4 x (250k+500k+750k+1M) = 1.36 billion); actual work can be smaller. No fitting or evaluation-based model selection. Completed: 18 tests passed, native preflight PASS, 136/136 verified, 2,176 new observations. Stage C retraining implementation remains pending. See the [archive audit](../logs/v0.8.4.md) and evidence manifest. Preserve the original sweep config; basename collision in stage implementation hashes is documented; future evidence must use path-qualified keys. New evaluation is exposed through descriptive summaries and is not blind.
+
+
+## Stage C — fixed-operator scaling implementation
+
+Implemented in app/operator_scaling_v084.py. The exact reviewed v3, v080 and historical measurement digests are pinned. Before any fit, the CLI replays both expanded sweeps (28 + 136 cases, 2,624 route records), checks the old historical measurement inventory, recomputes scalar and graph inputs, and validates the frozen nested fit groups and new evaluation exclusion. The historical 46-case route search is not rerun. Path-qualified implementation hash keys avoid the Stage B basename collision; original Stage B evidence remains unchanged.
+
+30 encoder fits (5 folds x 3 sizes x 2 budget modes), 120 Bayesian heads, identical v083 architecture and optimization. Fit-only target spectra and raw latent fields recorded at each query; per-query, case-joint and pooled case-query spectra distinguish across-case variation from budget variation. Old outer test cases evaluated once per size/mode/condition; new 27-case evaluation set evaluated separately per fold and summarized by mean fold metrics, never 135 independent cases. New evaluation is exposed; no hyperparameter selection on either evaluation cohort. Full-mode decisions and costs use saved independent restarts, not live adaptive searches. Seven new tests defined; local execution pending.
+
+~~~bash
+git switch main
+git pull --ff-only origin main
+docker compose build api
+docker compose run --rm api python -m pytest -q tests/test_dataset_v084.py tests/test_v3_sweep_v084.py tests/test_operator_scaling_v084.py
+
+docker compose run --rm api python -m app.operator_scaling_v084 \
+  --training-dir artifacts/neural_runs/ef48fb5a3f92 \
+  --profile artifacts/dataset_profiles/d3d77eef5831 \
+  --v2-sweep artifacts/expanded_sweep_v080/run01 \
+  --v3-sweep artifacts/expanded_sweep_v084/run01 \
+  --output artifacts/operator_scaling_v084/run01.json \
+  --check-only
+~~~
+
+After preflight PASS, repeat without --check-only. Output must not already exist. No new native search, no ranker retraining. Collect the report JSON for Stage D; full CLI, added tests and performance outcomes remain unverified.
