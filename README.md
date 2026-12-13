@@ -100,7 +100,7 @@ The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed
 
 ## v0.7.8 — offline sequential budget allocation
 
-[Sequential scenario allocation](docs/selector_v078.md) evaluates intermediate observation conditioning under explicit restart costs and a separate ideal-continuation assumption. Preliminary stored-sweep results: no sequential variant beats fixed NN-only under restart costs; ideal continuation reduces aggregate unserved by seven for conditioned variants but is not yet verified as executable. 18 local tests passed; full Mac Studio CLI pending. [Evidence](logs/v0.7.8.md).
+[Sequential scenario allocation](docs/selector_v078.md) evaluates intermediate observation conditioning under explicit restart costs and a separate ideal-continuation assumption. Reproduced stored-sweep results: no sequential variant beats fixed NN-only under restart costs; ideal continuation reduces aggregate unserved by seven for conditioned variants but is not yet verified as executable. 18 local tests passed; supplied Mac Studio CLI report audited (276 policy histories, no nominal cap violations). [Evidence](logs/v0.7.8.md).
 
 ## Getting started
 

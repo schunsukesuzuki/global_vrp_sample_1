@@ -30,7 +30,7 @@ Case-out-of-fit unserved-count residual correlations of 0.927–0.996 across mat
 
 Intermediate arm outcomes and exhaustion states may reduce allocation uncertainty under a hard total cap. Retrospective v0.7.7 sweep analysis found 18 observed oracle gaps, 417 additional served visits across five and 332,447 seconds of travel-only improvement across 13. The fixed NN-only split is a strong same-cap comparator (15 wins, 30 ties, one loss). Two-arm initial probes and constrained-oracle bounds are exploratory on exposed data. Test a fixed policy using only revealed observations; account for continuation/restart costs before online claims. Falsifier: no paired objective improvement over fixed NN-only or unfair total work. [Evidence](logs/v0.7.7.md).
 
-Preliminary v0.7.8 results: no sequential variant beats fixed NN-only in the charged-restart experiment. Ideal continuation is unverified, and conditioned variants have weight degeneracy. Primary hypothesis not supported on the exposed cohort; no runtime change. [Protocol](docs/selector_v078.md) · [Evidence](logs/v0.7.8.md).
+Reproduced v0.7.8 results: no sequential variant beats fixed NN-only in the charged-restart experiment. Ideal continuation is unverified, and conditioned variants have weight degeneracy. Primary hypothesis not supported on the exposed cohort; no runtime change. [Protocol](docs/selector_v078.md) · [Evidence](logs/v0.7.8.md).
 
 ## Shared comparison contract
 
