@@ -36,6 +36,10 @@ Reproduced v0.7.8 results: no sequential variant beats fixed NN-only in the char
 
 Increasing distinct and structurally diverse problem cases may improve the basis for predictive modeling. First audit all 264 original cases without changing the frozen 84-case benchmark or using solver outcomes to select additional cases. Report shortages, static adapter compatibility, duplicate flags and feature coverage. Audit completed: 38 static region-only candidates, no new strict NA/EU candidates; four similarity groups require review, including two NA pairs spanning old outer folds. Actual routing eligibility and modeling gains remain untested. A separately versioned cohort and independent verifier are required before training. [Protocol](docs/dataset_expansion_v079.md).
 
+## v0.7.9.1 expanded benchmark
+
+Group-aware split plans and independent route verification precede any new learning. Test whether all 38 candidates pass the fixed compatibility gate; any failure blocks freeze. Group links are conservative and do not establish independence. [Protocol](docs/expanded_benchmark_v0791.md). Model-level group CV and expanded-cohort training remain pending.
+
 ## Shared comparison contract
 
 Compare verified lexicographic Objective B vectors per paired case/seed. Record wins/ties/losses, first differing component, actual route replays, elapsed wall time, training cost and uncertainty. Do not collapse the priority vector to an arbitrary weighted score. A gate pass establishes validity under supported source semantics, not optimality or superiority. External generalization requires separately acquired independent cases, not a relabeled development holdout.

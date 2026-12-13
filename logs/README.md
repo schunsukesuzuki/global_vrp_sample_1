@@ -35,3 +35,5 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 - Verified feasibility, relative objective improvement, predictive calibration and external generalization are separate claims. Negative results are retained. No commercial rights or production readiness is implied.
 
 [Roadmap](../ROADMAP.md) · [Research hypotheses](../RESEARCH_HYPOTHESES.md)
+
+| [v0.7.9.1](v0.7.9.1.md) | Expanded benchmark and group-aware split planning; execution pending |
