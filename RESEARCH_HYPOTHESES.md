@@ -11,7 +11,7 @@ Retrospective synthesis of historical protocols plus explicitly labeled proposed
 | H5 | Finite-horizon counterfactual preference improves over one-step imitation | Verified paired comparisons tie/regress | Mixed v0.7.2: 4 wins, 7 losses vs imitation |
 | H6 | Complementary solver arms improve equal-total-budget search | Shared portfolio fails to beat standalone | 11/11 wins vs unrestricted in reused NA validation; not blind |
 | H7 | Instance-conditioned Bayesian allocation improves on uniform before search | Equal-cap seven-policy validation ties/regresses; undercoverage | Training complete; 46 grouped ties, 74.33% nominal-90 coverage; full validation 11 ties; unserved coverage 64.55%; [v0.7.5 diagnostics implemented](logs/v0.7.5.md) |
-| H8 (proposed) | Cross-fitted models and calibrated correlated predictions improve allocation reliability | No gain on independent cases or poor calibration | Partial evidence: v0.7.6 coverage improved at width cost; allocation reliability remains untested. v0.7.7 offline joint scores improved, but all selections still tied uniform |
+| H8 (proposed) | Cross-fitted models and calibrated correlated predictions improve allocation reliability | No gain on independent cases or poor calibration | Partial evidence: v0.7.6 coverage improved at width cost; v0.7.7 joint scores improved in the full CLI, but all selections still tied uniform; no allocation gain |
 | H9 (proposed) | Strong baselines and multi-seed external evaluation establish transfer | Effects disappear under fixed fair budgets, seed variation or independent geography | Not tested; exposed EU is exploratory |
 
 ## v0.7.5 decision diagnostics
@@ -24,7 +24,11 @@ Test whether case-block split conformal expansion on NA Train improves held-out 
 
 ## v0.7.7 dependence hypothesis
 
-Case-out-of-fit unserved-count residual correlations of 0.927–0.996 across matched case-budget blocks motivate a regularized low-rank shared-factor predictive model. Test against independent joint draws on identical held-out case splits; estimate dependence from fit-side residuals only. Compare energy/variogram scores and marginal metrics before decision testing. Pooled residual dependence does not establish conditional covariance or causality for uniform allocation; The implemented matched-marginal plug-in factor reduced offline energy and cross-arm variogram scores while all 46 selected allocations remained uniform. No decision improvement demonstrated; full archive CLI pending. [Protocol](docs/selector_v077.md) · [Evidence](logs/v0.7.7.md).
+Case-out-of-fit unserved-count residual correlations of 0.927–0.996 across matched case-budget blocks motivate a regularized low-rank shared-factor predictive model. Test against independent joint draws on identical held-out case splits; estimate dependence from fit-side residuals only. Compare energy/variogram scores and marginal metrics before decision testing. Pooled residual dependence does not establish conditional covariance or causality for uniform allocation. The implemented matched-marginal plug-in factor reduced offline energy and cross-arm variogram scores while all 46 selected allocations remained uniform. No decision improvement demonstrated; full archive CLI completed and reproduced. [Protocol](docs/selector_v077.md) · [Evidence](logs/v0.7.7.md).
+
+## v0.7.8 proposed sequential-allocation hypothesis
+
+Intermediate arm outcomes and exhaustion states may reduce allocation uncertainty under a hard total cap. Retrospective v0.7.7 sweep analysis found 18 observed oracle gaps, 417 additional served visits across five and 332,447 seconds of travel-only improvement across 13. The fixed NN-only split is a strong same-cap comparator (15 wins, 30 ties, one loss). Two-arm initial probes and constrained-oracle bounds are exploratory on exposed data. Test a fixed policy using only revealed observations; account for continuation/restart costs before online claims. Falsifier: no paired objective improvement over fixed NN-only or unfair total work. [Evidence](logs/v0.7.7.md).
 
 ## Shared comparison contract
 

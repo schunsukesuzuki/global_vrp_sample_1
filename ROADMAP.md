@@ -35,8 +35,8 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | v0.7.4 | Bayesian budget allocation | Training gate passed; grouped diagnostic ties and undercoverage; validation pending |
 | [v0.7.5](logs/v0.7.5.md) | Frozen seven-policy comparison and diagnostics | Completed: 11 verified, adaptive tied uniform; unserved coverage 64.55% |
 | [v0.7.6](logs/v0.7.6.md) | Train-only case-block predictive interval calibration | Completed: 46 case blocks; 97.69% marginal / 95.65% simultaneous coverage; width 33.75%. No change to allocation decisions |
-| [v0.7.7](logs/v0.7.7.md) | Matched-marginal shared-factor copula | Implemented; offline energy/variogram improved, 46 uniform selections; full CLI pending |
-| Proposed v0.7.8 | Sequential budget allocation | Update common difficulty from intermediate observations; new protocol required; preserve independent verifier |
+| [v0.7.7](logs/v0.7.7.md) | Matched-marginal shared-factor copula | Completed: full CLI reproduced joint-score improvements; 46 uniform selections; 18 observed Oracle35 gaps |
+| Proposed v0.7.8 | Sequential budget allocation | Proposed: condition on revealed outcomes and termination states; compare uniform and fixed NN-only; audit continuation/restart costs; preserve independent verifier |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
 
