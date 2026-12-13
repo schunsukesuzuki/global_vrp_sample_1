@@ -1,0 +1,15 @@
+{
+  "version": "0.7.6",
+  "core_runtime_version": "0.7.4",
+  "parent_commit": "9c08d82392c4dbe1a798bdd27b608ada0a330b92",
+  "method": "case-block split conformal",
+  "files": {
+    "app/selector_calibration.py": "e49a1226738118830c17b4b0f2133d440136fa2e339abd595914919c85399d60",
+    "tests/test_selector_v076.py": "52b49a18a0b9ef94c8a46685c36248e04be3ea0656dc2991906217326700a86d"
+  },
+  "tests": {
+    "synthetic": "6 passed in 3.70s; unrelated solver imports stubbed",
+    "real_train": "pending",
+    "full_suite": "not run"
+  }
+}

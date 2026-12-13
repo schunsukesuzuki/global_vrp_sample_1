@@ -2,7 +2,7 @@
 
 Retrospective synthesis as of 2026-12-13; future stages are proposed, not accepted commitments or implemented features. See [versioned logs](logs/README.md) for source-linked technical details.
 
-## Architecture (v0.7.4 runtime + v0.7.5 diagnostics)
+## Architecture (v0.7.4 runtime + v0.7.5 diagnostics + v0.7.6 calibration)
 
 ```mermaid
 flowchart TD
@@ -17,6 +17,7 @@ flowchart TD
     S --> J[Evidence and human review journal]
     J --> U[React UI]
     J --> Q[Read-only validation diagnostics v0.7.5]
+    J --> C[Train-only interval calibration v0.7.6]
 ```
 
 FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verification. Native MLX GPU or JAX CPU handles the graph ranker; legacy PyVRP/EARLI-inspired path is separate. No automatic code mutation or relaxation of source constraints. [Architecture source](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/architecture.md).
@@ -32,7 +33,7 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | v0.7.2–v0.7.3 | Rollout preferences and portfolio | Verified development comparisons; not blind |
 | v0.7.4 | Bayesian budget allocation | Training gate passed; grouped diagnostic ties and undercoverage; validation pending |
 | [v0.7.5](logs/v0.7.5.md) | Frozen seven-policy comparison and diagnostics | Completed: 11 verified, adaptive tied uniform; unserved coverage 64.55% |
-| Proposed v0.7.6 | Train-only predictive calibration and cross-fitting | Evaluate coverage and decision outcomes without tuning on reused validation |
+| [v0.7.6](logs/v0.7.6.md) | Train-only case-block predictive interval calibration | Implemented; six synthetic tests pass; real calibration pending. No change to allocation decisions |
 | Proposed v0.7.7–v0.7.8 | Correlated performance model, sequential budget allocation | New protocols; preserve independent verifier |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |

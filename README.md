@@ -1,6 +1,6 @@
 # Global Logistics Scientific Harness
 
-**AI-assisted research engineering for vehicle routing optimization · v0.7.5 (v0.7.4 core + validation diagnostics)**
+**AI-assisted research engineering for vehicle routing optimization · v0.7.6 (v0.7.4 core + research diagnostics)**
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -89,6 +89,10 @@ The selector models observed algorithm performance with conjugate Bayesian regre
 ## v0.7.5 — validation and decision diagnostics
 
 The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed Selector Smoke/Validation evidence: budget allocation and fallback, observed predictive coverage, lexicographic regret, replay utilization, per-arm time-to-target and optional frozen-model feature sensitivity. Existing runtime, checkpoints and selector hashes remain unchanged (UI/API retain v0.7.4). Six synthetic tests passed on Mac Studio Docker; smoke and full validation evidence verified. See the recorded results in the technical log. See [version log](logs/v0.7.5.md) for execution instructions and limits.
+
+## v0.7.6 — predictive calibration
+
+[Case-block split conformal calibration](docs/selector_v076.md) uses the existing NA Train sweep and nested case-level cross-fitting to evaluate unserved-count interval coverage and width. CPU-only; no new neural training or search. The original runtime and allocation rule are unchanged. Six synthetic tests passed; real training-sweep evaluation pending.
 
 ## Getting started
 

@@ -18,6 +18,10 @@ Retrospective synthesis of historical protocols plus explicitly labeled proposed
 
 The fixed seven-policy evaluation is unchanged. Report per-case lexicographic regret against the best observed policy, observed marginal predictive coverage by metric, utilization, fallback reasons and per-arm time-to-target. Six synthetic tests passed; full validation 11/11 verified, adaptive tied uniform, observed regret in four cases. These diagnostics are descriptive; no threshold/model updates using this validation. [Protocol](docs/selector_v075.md).
 
+## v0.7.6 calibration hypothesis
+
+Test whether case-block split conformal expansion on NA Train improves held-out unserved-count coverage at usable interval width. Compare raw and calibrated intervals on identical outer-fold predictions. Report simultaneous coverage, marginal coverage, width and tail misses. Do not tune using reused validation. This is selector-only cross-fitting, not neural cross-fitting or a new allocation policy. [Protocol](docs/selector_v076.md). Real calibration pending.
+
 ## Shared comparison contract
 
 Compare verified lexicographic Objective B vectors per paired case/seed. Record wins/ties/losses, first differing component, actual route replays, elapsed wall time, training cost and uncertainty. Do not collapse the priority vector to an arbitrary weighted score. A gate pass establishes validity under supported source semantics, not optimality or superiority. External generalization requires separately acquired independent cases, not a relabeled development holdout.
