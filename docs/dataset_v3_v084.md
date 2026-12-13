@@ -50,3 +50,20 @@ The output linkage_review.json records all conflicting connected components, typ
 ## Reviewed v3-only correction — 2026-12-13
 
 11 tests passed in 0.17 s. Uploaded linkage report SHA256 a94499851bbb339e23b6669b8aa44bbc6c6770146c308e9bc667f0e00259d653 independently matched. One component pb-0073/pb-0210, both v2 train, all nonmatrix fields exact. 958x958 matrix, 917,764 entries, exact fraction .9352426113902921, MAE 1.1398442301070864 seconds, normalized L1 .0006258948444871716, max difference 272 seconds. Merge conservatively for v3 only. No proof of common customer identity. Same outer test fold; zero-based folds 2,3,4 split the pair across fit and calibration, not outer test. Keep all original outer test IDs, move the fit-side member to calibration in those folds, preserve all cases and original v2 manifest. Other conflicts or source/matrix drift block. Original v2-only baseline must be retrained on adjusted partitions for matched size comparisons; historical v083 is descriptive only. Plan stores original fit/calibration IDs and moved IDs. Review policy pinned to exact audit digest, component, edges, fold conflicts and matrix metrics. New tests and prepare execution pending.
+
+## Stage B — native sweep implementation
+
+Stage A: 13 selected tests passed in 0.17 s. Reviewed proposal digest 6c42c5d6054d1b146815a8cb56fcddbfc3503b012bd343cd5ad5ec8b8c495f50. 136/142 candidates verified, 109 new train and 27 new evaluation, 258 total cases. User reports v3 frozen; actual frozen manifest bytes not yet uploaded. Stage B checks the locally frozen self digest and exact reviewed canonical plan/evidence/source digests, so no assumed manifest SHA. All 136 added cases measured, separate roles preserved. Same frozen v074 rankers, backend, source hashes, cap and seed. Each case independently replays all 16 solutions and verifies budget metadata. Stop on first blocked case, never discard or overwrite failures. Resume only at clean case boundaries with unchanged config and complete verified saved cases; interrupted partial case requires a fresh run. Stage C reader validates all new measurements before fitting.
+
+Native Mac shell (not Docker):
+
+~~~bash
+unset JAX_PLATFORMS
+export GRAPH_BACKEND=mlx JAX_PLATFORMS=cpu
+.venv-mlx-graph/bin/python -u -m worker.dataset_v3_sweep \
+  --training-dir artifacts/neural_runs/ef48fb5a3f92 \
+  --profile artifacts/dataset_profiles/d3d77eef5831 \
+  --output artifacts/expanded_sweep_v084/run01 --check-only
+~~~
+
+After successful preflight, rerun without --check-only. 2,176 new observations, aggregate nominal replay cap 1.36 billion (136 x 4 x (250k+500k+750k+1M) = 1.36 billion); actual work can be smaller. No fitting or evaluation-based model selection. Native compatibility and tests pending execution. Stage C retraining implementation remains pending.

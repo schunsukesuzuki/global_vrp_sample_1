@@ -61,3 +61,5 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 7. Require human review for a release decision; document negative results and unresolved questions.
 
 [Research hypotheses](RESEARCH_HYPOTHESES.md) · [Versioned logs](logs/README.md)
+
+- v0.8.4 Stage A: 136 additions verified, local freeze reported. Stage B native sweep implementation complete; preflight and execution pending. Stage C retraining pending.
