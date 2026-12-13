@@ -83,3 +83,7 @@ Stage A complete: S-R fit improves, held unserved MAE worsens in both cohorts/mo
 ### v0.8.5 A.1 preregistration
 
 Before external expansion, test objective alignment (T-S, U-T) and FiLM (V-S, W-U) under fixed400; evaluate checkpoint selection separately using only fit-internal groups. Fixed weights 4:1:1:1, Huber delta 1, identity-initialized FiLM. No external evaluation tuning. [Protocol](docs/loss_film_v085.md).
+
+### v0.8.5 A.1 results
+
+Fixed400 objective/FiLM contrasts are mixed. Fit-internal selected U improves aggregate old and new held unserved MAE versus original R under full and held-75%; new four-target MSE worsens in full. 39/50 selected durations below 400. This supports the candidate complete estimator, not an isolated learned-kernel effect (R uses unweighted ridge). Prospective matched random-Huber and graph-free Huber controls, larger independent real-derived cohorts, locked evaluation and multiple seeds. [Audit](logs/v0.8.5.md).

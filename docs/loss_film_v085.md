@@ -21,4 +21,4 @@ docker compose run --rm api python -m app.loss_film_v085 \
   --output artifacts/loss_film_v085/run01.json --check-only
 ```
 
-Repeat without --check-only after PASS. Exclusive output. Nine new tests (one parameterized into two); local execution pending. Stage A.2 independent external data expansion follows this audit.
+Repeat without --check-only after PASS. Exclusive output. Completed: 41 selected tests passed (0.28 s), input gate PASS. Report SHA256 1896780d935edabd783f3495afc7a47bf9c57679cabc1ec3c13a1cc5f6b30f41. See [Stage A.1 audit](../logs/v0.8.5.md). U selected improves both held cohorts in both modes vs original R; fixed400 contrasts mixed. R/U differ in readout objective as well as kernel learning, so add a matched random weighted-Huber control before attributing benefit to learned representation. Stage A.2 external data expansion pending.

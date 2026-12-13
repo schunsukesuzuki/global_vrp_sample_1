@@ -46,7 +46,7 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | [v0.8.2](logs/v0.8.2.md) | Encoder scaling and diversity controls | Completed: 32 tests; archive audited; primary hypothesis not supported; effective dimensional collapse persists |
 | [v0.8.3](logs/v0.8.3.md) | Query-conditioned neural operator | Completed: 39 tests; full and held-budget audit; L aggregate unserved 6,328 vs NN-only 6,561; N primary hypothesis not supported |
 | [v0.8.4](logs/v0.8.4.md) | Dataset expansion and matched retraining | Completed: 25 tests, 3,360 observations, 30 encoder fits, 120 heads; new-regime MAE improves, old OOF worsens, learned-vs-random negative; old held N PR 1.317 to 1.022 |
-| Proposed v0.8.5 | Uncertainty-aware operator | Prospective regime conditioning / residual targets and uncertainty propagation; preregister matched contrasts and reserved-group calibration |
+| [v0.8.5](logs/v0.8.5.md) | Regime residuals, loss/FiLM, uncertainty-aware operator | A/A.1 complete: 41 tests, selected U beats original R on both held cohorts/modes; no isolated kernel or external validation claim. A.2 external data expansion and matched controls pending; B/C/D uncertainty, calibration and decisions pending |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
 
@@ -63,6 +63,6 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 [Research hypotheses](RESEARCH_HYPOTHESES.md) · [Versioned logs](logs/README.md)
 
 
-v0.8.5 Stage A complete: fit improvement but primary held MAE hypothesis not supported. Next independent training-data expansion (Stage A.1); uncertainty/calibration follows matched scaling audit.
+v0.8.5 Stage A complete: fit improvement but primary held MAE hypothesis not supported. Stage A.1 subsequently completed; uncertainty/calibration follows matched scaling audit.
 
-Revised v085 order: A.1 loss/FiLM and fit-internal checkpoint selection, A.2 independent external data expansion, then B uncertainty, C calibration, D decision replay.
+Revised v085 order: A.1 loss/FiLM and fit-internal checkpoint selection complete; A.2 independent external data expansion and matched random/graph-free weighted-Huber controls, then B uncertainty, C calibration, D decision replay.
