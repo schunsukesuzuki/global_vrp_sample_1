@@ -1,0 +1,32 @@
+# Versioned research engineering log
+
+Retrospective technical explanations, mathematical formulations, experiment protocols, evidence and unresolved questions for the Global Logistics Scientific Harness. Both branches contain the same explanatory notes; the archived v0.7.4 branch retains the original upgrade instructions. This is an explanatory layer, not a modification to experimental code or a new validation run.
+
+| Version | Research focus |
+|---|---|
+| [v0.1](v0.1.md) | Synthetic integration and legacy policy |
+| [v0.2](v0.2.md) | Real-data transfer and feasibility failure |
+| [v0.3](v0.3.md) | Closed-loop scientific journal |
+| [v0.4](v0.4.md) | Gate 0: mathematical problem validity |
+| [v0.4.1](v0.4.1.md) | Dataset profiling and objective proposal |
+| [v0.4.2](v0.4.2.md) | Fleet-v2 source-preserving representation |
+| [v0.4.3](v0.4.3.md) | Heterogeneous OR baseline and independent replay |
+| [v0.5](v0.5.md) | Deterministic cohort selection and freeze |
+| [v0.6](v0.6.md) | Conditional lexicographic Objective B |
+| [v0.6.1](v0.6.1.md) | Coverage-first construction and local search |
+| [v0.7](v0.7.md) | Static learned vehicle ranking |
+| [v0.7.1](v0.7.1.md) | Dynamic ego-graph attention |
+| [v0.7.1.1](v0.7.1.1.md) | Native MLX port and numerical parity |
+| [v0.7.1.2](v0.7.1.2.md) | GELU gradient correction |
+| [v0.7.2](v0.7.2.md) | Bounded counterfactual rollout preferences |
+| [v0.7.3](v0.7.3.md) | Verified algorithm portfolio |
+| [v0.7.4](v0.7.4.md) | Conjugate Bayesian problem-aware allocation |
+
+## How to interpret the evidence
+
+- Historical notes: [archived README](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/34e877f363c3f4ee8fe75282d6dd23ff0aa5e912/README.md), [seeded journal](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/app/history_seed.json).
+- Technical specifications: [docs/](https://github.com/schunsukesuzuki/global_vrp_sample_1/tree/61612e7e645e59f086ae2020c7963ac42948e7e6/docs), [current architecture](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/architecture.md), [recorded validation](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/validation.md).
+- Early versions rely on retrospective imported summaries, not independently recovered snapshots. Local raw data, SQLite and checkpoints were not inspected. Current release source links are pinned to the reviewed commit; they do not imply the code was identical in early releases.
+- Verified feasibility, relative objective improvement, predictive calibration and external generalization are separate claims. Negative results are retained. No commercial rights or production readiness is implied.
+
+[Roadmap](../ROADMAP.md) · [Research hypotheses](../RESEARCH_HYPOTHESES.md)

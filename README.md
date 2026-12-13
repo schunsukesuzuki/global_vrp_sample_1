@@ -118,3 +118,7 @@ Per-run evidence: dataset_manifest.json, training_inputs.json, validation_inputs
 `docker compose run --rm api python -m pytest -q tests`.
 
 This generation environment could not fetch the real source files (network restriction), run Docker, or run PyVRP/JAX/MLX/E2B on your Mac. Converter tests use explicit fabricated schema fixtures; no real-data performance is claimed. Source schema/manifest/license were verified against the official public repository, but actual import success and compatible case counts must be confirmed on your Mac. See docs/validation.md and docs/real_data.md.
+
+## Versioned research notes
+
+[Technical log by release](logs/README.md) · [Research roadmap](ROADMAP.md) · [Research hypotheses and falsification register](RESEARCH_HYPOTHESES.md). Retrospective explanatory notes; existing experiment evidence and protocols remain unchanged.

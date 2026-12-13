@@ -1,0 +1,21 @@
+# Research hypotheses and falsification register
+
+Retrospective synthesis of historical protocols plus explicitly labeled proposed follow-ups. These summaries are not a claim of original preregistration. See [version log](logs/README.md) for source provenance and detailed formulas.
+
+| ID | Hypothesis | Falsification or limitation | Current status |
+|---|---|---|---|
+| H1 | Source fidelity and necessary-condition audits prevent invalid optimization | Raw/canonical mismatch or invalid bounds; passing is not sufficient | Gates and schema documented |
+| H2 | Coverage-first construction plus lexicographic search protects service priority | Independently verified lower coverage or worse vector under paired budgets | Historical regression motivated v0.6.1; no general optimality |
+| H3 | Learned candidate ranking improves same-budget construction | No improvement versus unrestricted and heuristic Top-K; runtime overhead | Exploratory; teacher bias and architecture confounds |
+| H4 | Dynamic graph context captures relevant route state | Matched ablation fails; numerical parity fails | Architecture and labels jointly changed; pure ablation pending |
+| H5 | Finite-horizon counterfactual preference improves over one-step imitation | Verified paired comparisons tie/regress | Mixed v0.7.2: 4 wins, 7 losses vs imitation |
+| H6 | Complementary solver arms improve equal-total-budget search | Shared portfolio fails to beat standalone | 11/11 wins vs unrestricted in reused NA validation; not blind |
+| H7 | Instance-conditioned Bayesian allocation improves on uniform before search | Equal-cap seven-policy validation ties/regresses; undercoverage | Training complete; 46 grouped ties, 74.33% nominal-90 coverage; validation unreported |
+| H8 (proposed) | Cross-fitted models and calibrated correlated predictions improve allocation reliability | No gain on independent cases or poor calibration | Not tested; preregister before implementation |
+| H9 (proposed) | Strong baselines and multi-seed external evaluation establish transfer | Effects disappear under fixed fair budgets, seed variation or independent geography | Not tested; exposed EU is exploratory |
+
+## Shared comparison contract
+
+Compare verified lexicographic Objective B vectors per paired case/seed. Record wins/ties/losses, first differing component, actual route replays, elapsed wall time, training cost and uncertainty. Do not collapse the priority vector to an arbitrary weighted score. A gate pass establishes validity under supported source semantics, not optimality or superiority. External generalization requires separately acquired independent cases, not a relabeled development holdout.
+
+Primary sources: [validity](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/problem_validity.md), [objective](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/objective_b.md), [ranking](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/neural_search.md), [rollout](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/rollout_v072.md), [portfolio](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/portfolio_v073.md), [selector](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/selector_v074.md), [validation](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/validation.md).
