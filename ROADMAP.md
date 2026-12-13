@@ -33,8 +33,8 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | v0.7.2–v0.7.3 | Rollout preferences and portfolio | Verified development comparisons; not blind |
 | v0.7.4 | Bayesian budget allocation | Training gate passed; grouped diagnostic ties and undercoverage; validation pending |
 | [v0.7.5](logs/v0.7.5.md) | Frozen seven-policy comparison and diagnostics | Completed: 11 verified, adaptive tied uniform; unserved coverage 64.55% |
-| [v0.7.6](logs/v0.7.6.md) | Train-only case-block predictive interval calibration | Implemented; six synthetic tests pass; real calibration pending. No change to allocation decisions |
-| Proposed v0.7.7–v0.7.8 | Correlated performance model, sequential budget allocation | New protocols; preserve independent verifier |
+| [v0.7.6](logs/v0.7.6.md) | Train-only case-block predictive interval calibration | Completed: 46 case blocks; 97.69% marginal / 95.65% simultaneous coverage; width 33.75%. No change to allocation decisions |
+| Proposed v0.7.7–v0.7.8 | Correlated performance model, sequential budget allocation | Proposed: regularized shared-factor joint modeling (observed residual correlations 0.927–0.996), then sequential allocation; preserve independent verifier |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
 

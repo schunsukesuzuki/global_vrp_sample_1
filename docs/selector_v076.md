@@ -43,6 +43,10 @@ The command must use Selector Train, not validation run 0ea587a52fb5. Output mus
 
 ## Tests and limitations
 
-Six synthetic tests passed in the development container (3.70 s), using the actual frozen Bayesian selector and portfolio source from the supplied archive, with unrelated solver imports stubbed locally. Tested source blobs match those committed. Full repository tests and real 46-case calibration not yet executed. Archive checks do not constitute fresh route replay or a malicious-tampering-proof signature.
+Six synthetic tests passed in the development container (3.70 s), using the actual frozen Bayesian selector and portfolio source from the supplied archive, with unrelated solver imports stubbed locally. Tested source blobs match those committed. Full repository tests remain unreported. Mac Studio Docker subsequently passed all six tests (2.18 s), and the real 46-case calibration completed. Archive checks do not constitute fresh route replay or a malicious-tampering-proof signature.
+
+## Recorded experiment results
+
+The five-fold experiment improved marginal unserved-count coverage from 520/736 (70.65%) to 719/736 (97.69%) and simultaneous case coverage from 26/46 (56.52%) to 44/46 (95.65%). Mean normalized interval width grew from 19.67% to 33.75% (1.71533x). All 17 remaining misses were above the upper bound. The final 34/12 split produced q=0.18009478672985782. Pooled cross-fitted arm residual correlations were 0.927–0.996, and remained 0.936–0.997 after averaging across budgets by case. See the [versioned experiment log](../logs/v0.7.6.md) for fold metrics, limitations and proposed v0.7.7 protocol.
 
 Review coverage AND width. A trivially wide interval may be unhelpful. The subsequent v0.7.7 can investigate dependence and calibrated joint predictive scenarios; v0.7.6 does not alter v0.7.4 runtime or its decisions.

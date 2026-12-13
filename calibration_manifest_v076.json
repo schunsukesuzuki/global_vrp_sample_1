@@ -9,7 +9,29 @@
   },
   "tests": {
     "synthetic": "6 passed in 3.70s; unrelated solver imports stubbed",
-    "real_train": "pending",
-    "full_suite": "not run"
+    "real_train": "completed: 46 cases, 736 observations",
+    "full_suite": "not run",
+    "mac_studio_docker": "6 passed in 2.18s"
+  },
+  "evidence": {
+    "run_id": "ef48fb5a3f92",
+    "report_sha256": "8003be7f7ecdf0d7f778b8613a842d26fa0f71d135b9d45d9af6211c2fac1a07",
+    "training_measurements_sha256": "1c19f6a6f48b1fbc47838fd47e79a50ec8dd4716e70819e5545be8a9d753739b",
+    "marginal_covered": {
+      "raw": 520,
+      "calibrated": 719,
+      "total": 736
+    },
+    "case_covered": {
+      "raw": 26,
+      "calibrated": 44,
+      "total": 46
+    },
+    "mean_interval_width_fraction": {
+      "raw": 0.1967303370438261,
+      "calibrated": 0.3374574493300979
+    },
+    "final_quantile": 0.18009478672985782,
+    "scope": "internal selector-level cross-fitting; no allocation change"
   }
 }

@@ -22,7 +22,7 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 | [v0.7.3](v0.7.3.md) | Verified algorithm portfolio |
 | [v0.7.4](v0.7.4.md) | Conjugate Bayesian problem-aware allocation |
 | [v0.7.5](v0.7.5.md) | Bayesian selector validation and decision diagnostics |
-| [v0.7.6](v0.7.6.md) | Case-block predictive interval calibration |
+| [v0.7.6](v0.7.6.md) | Case-block predictive interval calibration; 46-case results and residual dependence |
 
 ## How to interpret the evidence
 

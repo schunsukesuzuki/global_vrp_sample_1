@@ -92,7 +92,7 @@ The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed
 
 ## v0.7.6 — predictive calibration
 
-[Case-block split conformal calibration](docs/selector_v076.md) uses the existing NA Train sweep and nested case-level cross-fitting to evaluate unserved-count interval coverage and width. CPU-only; no new neural training or search. The original runtime and allocation rule are unchanged. Six synthetic tests passed; real training-sweep evaluation pending.
+[Case-block split conformal calibration](docs/selector_v076.md) uses the existing NA Train sweep and nested case-level cross-fitting to evaluate unserved-count interval coverage and width. CPU-only; no new neural training or search. The original runtime and allocation rule are unchanged. All six tests passed on Mac Studio Docker (2.18 s). The completed 46-case selector-level cross-fitting experiment improved marginal unserved-count coverage from 70.65% to 97.69% and simultaneous case coverage from 56.52% to 95.65%, at a normalized interval-width cost of 19.67% to 33.75%. Cross-fitted arm residual correlations (0.927–0.996) motivate joint modeling. These are internal selector-level results, not external generalization or adaptive allocation gains. [Experiment evidence](logs/v0.7.6.md).
 
 ## Getting started
 

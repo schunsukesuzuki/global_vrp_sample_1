@@ -11,7 +11,7 @@ Retrospective synthesis of historical protocols plus explicitly labeled proposed
 | H5 | Finite-horizon counterfactual preference improves over one-step imitation | Verified paired comparisons tie/regress | Mixed v0.7.2: 4 wins, 7 losses vs imitation |
 | H6 | Complementary solver arms improve equal-total-budget search | Shared portfolio fails to beat standalone | 11/11 wins vs unrestricted in reused NA validation; not blind |
 | H7 | Instance-conditioned Bayesian allocation improves on uniform before search | Equal-cap seven-policy validation ties/regresses; undercoverage | Training complete; 46 grouped ties, 74.33% nominal-90 coverage; full validation 11 ties; unserved coverage 64.55%; [v0.7.5 diagnostics implemented](logs/v0.7.5.md) |
-| H8 (proposed) | Cross-fitted models and calibrated correlated predictions improve allocation reliability | No gain on independent cases or poor calibration | Not tested; v0.7.6 onward; preregister before implementation |
+| H8 (proposed) | Cross-fitted models and calibrated correlated predictions improve allocation reliability | No gain on independent cases or poor calibration | Partial evidence: v0.7.6 coverage improved at width cost; allocation reliability remains untested. Specify v0.7.7 protocol before implementation |
 | H9 (proposed) | Strong baselines and multi-seed external evaluation establish transfer | Effects disappear under fixed fair budgets, seed variation or independent geography | Not tested; exposed EU is exploratory |
 
 ## v0.7.5 decision diagnostics
@@ -20,7 +20,11 @@ The fixed seven-policy evaluation is unchanged. Report per-case lexicographic re
 
 ## v0.7.6 calibration hypothesis
 
-Test whether case-block split conformal expansion on NA Train improves held-out unserved-count coverage at usable interval width. Compare raw and calibrated intervals on identical outer-fold predictions. Report simultaneous coverage, marginal coverage, width and tail misses. Do not tune using reused validation. This is selector-only cross-fitting, not neural cross-fitting or a new allocation policy. [Protocol](docs/selector_v076.md). Real calibration pending.
+Test whether case-block split conformal expansion on NA Train improves held-out unserved-count coverage at usable interval width. Compare raw and calibrated intervals on identical outer-fold predictions. Report simultaneous coverage, marginal coverage, width and tail misses. Do not tune using reused validation. This is selector-only cross-fitting, not neural cross-fitting or a new allocation policy. [Protocol](docs/selector_v076.md). Real calibration completed: 70.65% to 97.69% marginal coverage, 56.52% to 95.65% simultaneous coverage, normalized width 19.67% to 33.75%. Coverage improvement demonstrated internally; usable sharpness and decision utility unresolved. [Evidence](logs/v0.7.6.md).
+
+## v0.7.7 proposed dependence hypothesis
+
+Case-out-of-fit unserved-count residual correlations of 0.927–0.996 across matched case-budget blocks motivate a regularized low-rank shared-factor predictive model. Test against independent joint draws on identical held-out case splits; estimate dependence from fit-side residuals only. Compare energy/variogram scores and marginal metrics before decision testing. Pooled residual dependence does not establish conditional covariance or causality for uniform allocation; correlated model and decision benefits remain untested.
 
 ## Shared comparison contract
 
