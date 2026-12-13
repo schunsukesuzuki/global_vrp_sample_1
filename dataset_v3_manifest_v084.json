@@ -1,0 +1,303 @@
+{
+  "version": "0.8.4",
+  "status": "STAGE_A_B_ARCHIVE_AUDITED_STAGE_C_PENDING",
+  "stage_b_implementation_commit": "f24e58417749ca4cf00b7197e9b2d86fd25ca480",
+  "hashes": {
+    "config": "7766cb7c19a9032ffaca76d0b167c60635f26147270a4e445449898232f8ffaf",
+    "summary": "d776f4036bf03656aa0ef2074ccd77af6c90c85b6b70ece0f4e2a69aa0d41254",
+    "measurements": "f2bc1fccc4b412805bfa15cc672621274354095e6fb60d3600ffb2a09deb2a41",
+    "frozen_v3": "d53ec1a7d323f9fb81caf0a66e21aa2ee8608699eef2f48e422c144625a97d87",
+    "v3_self": "b2dfe55c3e8ca2e24a3581aaabc8b0ae31b9f175f4f741a65ff60fac847ea21f",
+    "proposal": "6c42c5d6054d1b146815a8cb56fcddbfc3503b012bd343cd5ad5ec8b8c495f50",
+    "historical_measurements": "1c19f6a6f48b1fbc47838fd47e79a50ec8dd4716e70819e5545be8a9d753739b",
+    "v080_measurements": "3ea1c12a6f077e4c0c8e74f0727338e3638990b724bbdc21568d492d1217e534"
+  },
+  "tests": {
+    "reported": "18 passed in 0.18s",
+    "full_suite": "not reported"
+  },
+  "cohort": {
+    "total_cases": 258,
+    "total_screened_groups": 253,
+    "train_cases": 183,
+    "train_screened_groups": 179,
+    "development": 21,
+    "eu_exploratory": 27,
+    "new_evaluation": 27,
+    "new_train": 109,
+    "excluded": 6
+  },
+  "measurements": {
+    "old": 1184,
+    "new": 2176,
+    "total": 3360,
+    "nominal_new_replays": 1360000000,
+    "actual_new_replays": 483320085,
+    "algorithm_seconds": 8092.105000552023,
+    "stop_reasons": {
+      "search_exhausted": 1607,
+      "evaluation_limit": 569,
+      "safety_timeout": 0
+    }
+  },
+  "spectra": {
+    "v2_train": {
+      "cases": 74,
+      "unserved_pc1": 0.9505846228509404,
+      "unserved_pr": 1.1053138046259015,
+      "four_target_pc1": 0.3279114969754855,
+      "four_target_pr": 3.9157805020063674
+    },
+    "new_train": {
+      "cases": 109,
+      "unserved_pc1": 0.8214717558011289,
+      "unserved_pr": 1.4392891045973903,
+      "four_target_pc1": 0.42974841749496784,
+      "four_target_pr": 3.597904150758624
+    },
+    "v3_train": {
+      "cases": 183,
+      "unserved_pc1": 0.8872897281092482,
+      "unserved_pr": 1.2606645039719246,
+      "four_target_pc1": 0.3706814694747995,
+      "four_target_pr": 3.9794529141235184
+    }
+  },
+  "nested_fit": {
+    "columns": [
+      "group_count",
+      "unserved_pr",
+      "four_target_pr"
+    ],
+    "folds": {
+      "v2_only": [
+        [
+          43,
+          1.0631432312540892,
+          3.523106753687958
+        ],
+        [
+          42,
+          1.1186243125636373,
+          3.7934940971819993
+        ],
+        [
+          42,
+          1.0519905476708717,
+          3.4495991837386035
+        ],
+        [
+          42,
+          1.1288040698136483,
+          3.6940649782785013
+        ],
+        [
+          41,
+          1.0887581000764268,
+          3.869320601119473
+        ]
+      ],
+      "half_new_groups": [
+        [
+          97,
+          1.1864383756852694,
+          3.8592411996969034
+        ],
+        [
+          96,
+          1.2377095950365988,
+          3.8896867645072972
+        ],
+        [
+          96,
+          1.1933965484020994,
+          3.5573124394565503
+        ],
+        [
+          96,
+          1.3328246913655124,
+          3.9281110763677196
+        ],
+        [
+          95,
+          1.2617981914332526,
+          3.9491627179527917
+        ]
+      ],
+      "all_new_groups": [
+        [
+          152,
+          1.262258869208178,
+          3.7925608913492423
+        ],
+        [
+          151,
+          1.2920237807854658,
+          3.889256524687369
+        ],
+        [
+          151,
+          1.2738721994182787,
+          3.7953970412021385
+        ],
+        [
+          151,
+          1.349478888580875,
+          3.910288366358694
+        ],
+        [
+          150,
+          1.2893231376176204,
+          3.848847025169511
+        ]
+      ]
+    }
+  },
+  "new_arm_budget_unserved": {
+    "unrestricted": [
+      13271,
+      10633,
+      9866,
+      9331
+    ],
+    "heuristic_topk": [
+      12965,
+      10479,
+      9735,
+      9266
+    ],
+    "imitation_topk": [
+      2825,
+      2215,
+      1882,
+      1538
+    ],
+    "neural_topk": [
+      9529,
+      7198,
+      6492,
+      6123
+    ]
+  },
+  "new_arm_time": {
+    "columns": [
+      "sum_seconds",
+      "median_seconds",
+      "max_seconds"
+    ],
+    "values": {
+      "unrestricted": [
+        1055.055209851591,
+        0.29732139536645263,
+        15.416806791909039
+      ],
+      "heuristic_topk": [
+        1043.1910298636649,
+        0.2892798545071855,
+        15.257449459051713
+      ],
+      "imitation_topk": [
+        3270.8574743284844,
+        1.8530903124483302,
+        36.55021575000137
+      ],
+      "neural_topk": [
+        2723.0012865082826,
+        1.8725287084234878,
+        29.239475667010993
+      ]
+    }
+  },
+  "new_type_full_budget_unserved": {
+    "arm_order": [
+      "unrestricted",
+      "heuristic_topk",
+      "imitation_topk",
+      "neural_topk"
+    ],
+    "values": {
+      "cvrp": [
+        820,
+        762,
+        715,
+        722
+      ],
+      "cvrptw": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "tsp": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "vrp": [
+        465,
+        450,
+        434,
+        447
+      ],
+      "vrptw": [
+        7986,
+        7994,
+        329,
+        4894
+      ]
+    }
+  },
+  "baseline_unserved": {
+    "order": [
+      "uniform",
+      "fixed_nn_only",
+      "oracle35"
+    ],
+    "values": {
+      "v2_train": [
+        8740,
+        6561,
+        4911
+      ],
+      "new_train": [
+        2285,
+        1712,
+        1054
+      ],
+      "v3_train": [
+        11025,
+        8273,
+        5965
+      ],
+      "new_evaluation": [
+        510,
+        482,
+        482
+      ]
+    }
+  },
+  "invariant_cases": {
+    "all_16_objectives_equal": 46,
+    "each_arm_invariant_across_budget": 89
+  },
+  "audit": {
+    "v3_self_and_reviewed_proposal": "PASS",
+    "v2_rows_and_outer_test": "PASS",
+    "new_eval_disjoint": "PASS",
+    "nested_group_disjoint": "PASS",
+    "stored_observations_checked": 3360,
+    "route_replay": "reported local Stage B; raw route files absent from uploaded archive",
+    "stage_implementation_hash_collision": {
+      "recorded_key": "dataset_v3_sweep.py",
+      "recorded_sha256": "0781233a9c0735bf2aaa6b330580410d04c43cd8269fb0793bdda13ac9e7e318",
+      "limitation": "app entry overwrites worker entry; original evidence preserved"
+    },
+    "limitations": [
+      "Screened groups not proven independent customers",
+      "Historical rankers fitted on original v1 train",
+      "New evaluation exposed by descriptive summaries",
+      "No independent route rerun or new operator retraining"
+    ]
+  }
+}

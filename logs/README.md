@@ -45,6 +45,5 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 
 | [v0.8.3](v0.8.3.md) | Completed operator and held-budget experiments; audited allocation gains and limitations |
 
-| [v0.8.4](v0.8.4.md) | Dataset v3 proposal and nested scaling plan; 47 original + 11 diagnostic tests passed; one pair reviewed; v3-only repair pending execution |
+| [v0.8.4](v0.8.4.md) | Dataset v3 frozen; Stage B 136 cases / 2,176 observations verified; target spectrum and sweep archive audited; Stage C pending |
 
-- v0.8.4 Stage B: reviewed-v3 native sweep and independent route replay gate implemented.

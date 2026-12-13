@@ -160,6 +160,4 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 
 ## v0.8.4 — Dataset expansion and retraining
 
-[Stage A protocol](docs/dataset_v3_v084.md): audit remaining 142 contract-extension candidates, preserve v2, screen structural groups, preassign nested training sizes and new evaluation groups; verify OR/input compatibility before reviewed v3 freeze. 47 selected tests passed; audit stopped at new v2 group-linkage gate; review found one near-identical train pair; v3-only group merge and conservative fit-to-calibration repair implemented; rerun pending. Native sweeps and matched operator retraining follow the reviewed inventory.
-
-Stage A proposal verified (136 additions, 109 train / 27 new evaluation); user reports freeze completed. Stage B native sweep implemented, execution pending. Stage C matched retraining pending.
+[Protocol](docs/dataset_v3_v084.md) · [Stage A/B archive audit](logs/v0.8.4.md). Completed Dataset v3 freeze: 258 cases, 183 Train (179 screened groups), 27 new evaluation; existing v2 preserved, reviewed inner-fold repair. 18 selected tests passed; native MLX sweep PASS, 136 additions, 2,176 new observations, 3,360 total. Unserved target PR 1.1053 to 1.2607; four-target PR 3.9158 to 3.9795. Imitation strong on expanded VRPTW cohort; aggregate and per-regime results are descriptive, not learned-selector gains. Stage C fixed K/L/M/N retraining at mean 42/96/151 fit groups remains pending. New evaluation already exposed; no blind-test claim.
