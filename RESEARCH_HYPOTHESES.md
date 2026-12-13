@@ -54,4 +54,8 @@ Primary sources: [validity](https://github.com/schunsukesuzuki/global_vrp_sample
 
 ## v0.8.1 learned representation hypothesis
 
-A compact fit-only learned graph embedding improves group-balanced normalized MAE over scalar features (primary) and random encoder (control), without changing the Bayesian decision head. Fixed schedule and folds; no outcome-driven tuning. [Protocol](docs/graph_representation_v081.md). Pending.
+A compact fit-only learned graph embedding improves group-balanced normalized MAE over scalar features (primary) and random encoder (control), without changing the Bayesian decision head. Fixed schedule and folds; no outcome-driven tuning. [Protocol](docs/graph_representation_v081.md). Completed: F worsens primary MAE, E improves; effective dimensional collapse in F. See [results](logs/v0.8.1.md).
+
+## v0.8.2 scaling hypothesis
+
+More optimizer updates and wider latent representations may improve adaptation, but do not add independent samples. Compare fixed 200/2000 updates, 12/6 vs 32/16 widths and matched diversity penalty. Preserve all cases and negative results; primary I-C, diagnostics G-F, H-G, I-H and wide random controls. [Protocol](docs/graph_scaling_v082.md). Pending.

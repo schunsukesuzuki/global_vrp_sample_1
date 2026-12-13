@@ -17,4 +17,4 @@ docker compose run --rm api python -m app.graph_representation_experiment \
   --reference artifacts/graph_feature_v080/run01.json \
   --output artifacts/graph_representation_v081/run01.json
 ~~~
-CPU only. Full archived sweep evidence required; replays new saved solutions, no new searches. Output must be new. Tests and real-data execution pending.
+CPU only. Full archived sweep evidence required; replays new saved solutions, no new searches. Output must be new. Completed: 26 tests in 2.47 s, C/D parity PASS, F group MAE 14.36931% vs C 11.64812% and E 11.00402%. See [results and dimensional collapse diagnostics](../logs/v0.8.1.md).
