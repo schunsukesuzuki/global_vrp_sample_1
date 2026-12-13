@@ -1,6 +1,6 @@
 # Versioned research engineering log
 
-Retrospective technical explanations, mathematical formulations, experiment protocols, evidence and unresolved questions for the Global Logistics Scientific Harness. Both branches contain the same explanatory notes; the archived v0.7.4 branch retains the original upgrade instructions. This is an explanatory layer, not a modification to experimental code or a new validation run.
+Retrospective technical explanations, mathematical formulations, experiment protocols, evidence and unresolved questions for the Global Logistics Scientific Harness. The archived v0.7.4 branch retains its original upgrade instructions and historical logs. Subsequent releases add prospective research protocols, implementation evidence and limitations; no unrun results are asserted.
 
 | Version | Research focus |
 |---|---|
@@ -21,6 +21,7 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 | [v0.7.2](v0.7.2.md) | Bounded counterfactual rollout preferences |
 | [v0.7.3](v0.7.3.md) | Verified algorithm portfolio |
 | [v0.7.4](v0.7.4.md) | Conjugate Bayesian problem-aware allocation |
+| [v0.7.5](v0.7.5.md) | Bayesian selector validation and decision diagnostics |
 
 ## How to interpret the evidence
 

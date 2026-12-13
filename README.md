@@ -1,6 +1,6 @@
 # Global Logistics Scientific Harness
 
-**AI-assisted research engineering for vehicle routing optimization · v0.7.4**
+**AI-assisted research engineering for vehicle routing optimization · v0.7.5 (v0.7.4 core + validation diagnostics)**
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -86,6 +86,10 @@ The [closed-loop journal](docs/closed_loop_journal.md) records configuration, hy
 
 The selector models observed algorithm performance with conjugate Bayesian regression, evaluates 35 possible allocations and falls back to uniform allocation when its safeguards are triggered.
 
+## v0.7.5 — validation and decision diagnostics
+
+The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed Selector Smoke/Validation evidence: budget allocation and fallback, observed predictive coverage, lexicographic regret, replay utilization, per-arm time-to-target and optional frozen-model feature sensitivity. Existing runtime, checkpoints and selector hashes remain unchanged (UI/API retain v0.7.4). Six synthetic tests passed; real-data validation remains pending. See [version log](logs/v0.7.5.md) for execution instructions and limits.
+
 ## Getting started
 
 Prerequisites: Docker Compose; Apple Silicon macOS and Python 3.12/uv for native neural experiments.
@@ -116,4 +120,4 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 
 ## Versioned research notes
 
-[Technical log by release](logs/README.md) · [Research roadmap](ROADMAP.md) · [Research hypotheses and falsification register](RESEARCH_HYPOTHESES.md). Retrospective explanatory notes; existing experiment evidence and protocols remain unchanged.
+[Technical log by release](logs/README.md) · [Research roadmap](ROADMAP.md) · [Research hypotheses and falsification register](RESEARCH_HYPOTHESES.md). Historical explanatory notes and prospective release logs; existing experiment evidence and protocols remain unchanged.

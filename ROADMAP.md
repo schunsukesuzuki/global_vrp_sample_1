@@ -2,7 +2,7 @@
 
 Retrospective synthesis as of 2026-12-13; future stages are proposed, not accepted commitments or implemented features. See [versioned logs](logs/README.md) for source-linked technical details.
 
-## Architecture (current v0.7.4)
+## Architecture (v0.7.4 runtime + v0.7.5 diagnostics)
 
 ```mermaid
 flowchart TD
@@ -16,6 +16,7 @@ flowchart TD
     V --> S[Lexicographic portfolio selection]
     S --> J[Evidence and human review journal]
     J --> U[React UI]
+    J --> Q[Read-only validation diagnostics v0.7.5]
 ```
 
 FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verification. Native MLX GPU or JAX CPU handles the graph ranker; legacy PyVRP/EARLI-inspired path is separate. No automatic code mutation or relaxation of source constraints. [Architecture source](https://github.com/schunsukesuzuki/global_vrp_sample_1/blob/61612e7e645e59f086ae2020c7963ac42948e7e6/docs/architecture.md).
@@ -30,7 +31,9 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | v0.7–v0.7.1.2 | Static/dynamic ranker, backend parity, GELU | Numerical correctness before claims |
 | v0.7.2–v0.7.3 | Rollout preferences and portfolio | Verified development comparisons; not blind |
 | v0.7.4 | Bayesian budget allocation | Training gate passed; grouped diagnostic ties and undercoverage; validation pending |
-| Proposed next | Frozen seven-policy comparison | Equal cap, pre-search decisions, verified results, overhead |
+| [v0.7.5](logs/v0.7.5.md) | Frozen seven-policy comparison and diagnostics | Read-only module implemented; six synthetic tests passed; full NA validation pending |
+| Proposed v0.7.6 | Train-only predictive calibration and cross-fitting | Evaluate coverage and decision outcomes without tuning on reused validation |
+| Proposed v0.7.7–v0.7.8 | Correlated performance model, sequential budget allocation | New protocols; preserve independent verifier |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
 
