@@ -1,0 +1,59 @@
+{
+  "version": "0.8.0",
+  "implementation_commit": "8543771b6b455a5f6558870b5d25d73e98f29319",
+  "status": "COMPLETE_NEGATIVE_PRIMARY_RESULT",
+  "tests": {
+    "mac_studio": "20 passed in 2.33s",
+    "preflight": "PASS",
+    "full_suite": "not reported"
+  },
+  "source": {
+    "run_id": "ef48fb5a3f92",
+    "model_run_id": "c5281da12633",
+    "backend": "mlx-gpu",
+    "mlx_version": "0.32.5",
+    "cap": 1000000,
+    "seed": 42,
+    "topk": 4
+  },
+  "sha256": {
+    "report": "e7010076fc508094148a63dc28929bbd1badb520220a083770b7d746d48332b9",
+    "new_measurements": "3ea1c12a6f077e4c0c8e74f0727338e3638990b724bbdc21568d492d1217e534",
+    "new_config": "a49a59b9352d7ecf16cd26186d22b2ac20522f817139ed8bc28e98950fc28043",
+    "new_summary": "5e3a25fc309d7a285159b407a4fdc25c8ebf42ee171710ba1bbf6497d00c53f3",
+    "historical_measurements": "1c19f6a6f48b1fbc47838fd47e79a50ec8dd4716e70819e5545be8a9d753739b",
+    "v2_file": "7e9ca93a2e4c146a448e558d1d1890e6fdbac4f7242af7c6ef6152279e896b8f",
+    "v2_self": "996602641680413b78a8ad6aa91ee13755f8155394f3af6edf85fa233bc03784"
+  },
+  "sweep": {
+    "old_observations": 736,
+    "new_observations": 448,
+    "cases": 74,
+    "groups": 71,
+    "new_verified_cases": 28,
+    "evaluations": 120604280,
+    "nominal_cap": 280000000,
+    "safety_timeouts": 0
+  },
+  "primary": {
+    "scalar_group_mae": 0.11648115322010102,
+    "graph_group_mae": 0.12273020019649021,
+    "delta": 0.006249046976389183,
+    "improved_groups": 36,
+    "tied_groups": 6,
+    "worsened_groups": 29,
+    "hypothesis_supported": false
+  },
+  "allocation": {
+    "all_uniform": true,
+    "unserved_uniform": 8740,
+    "unserved_nn_only": 6561,
+    "unserved_oracle35": 4911
+  },
+  "limitations": [
+    "Selector CV only, not neural OOF.",
+    "Raw posterior intervals; no calibration guarantee.",
+    "Causal role of heterogeneity and model/data scale untested.",
+    "No independent route, graph feature or posterior regeneration in retrospective ZIP audit."
+  ]
+}

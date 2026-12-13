@@ -41,8 +41,8 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | [v0.7.8](logs/v0.7.8.md) | Sequential allocation with explicit restart/continuation costs | Completed stored-sweep audit: restart fails to beat fixed NN-only; live resume audit pending |
 | [v0.7.9](logs/v0.7.9.md) | Dataset reassessment and expansion audit | Completed: 7/7 tests, 264-case audit, 38 region-extension candidates; old freeze preserved |
 | [v0.7.9.1](logs/v0.7.9.1.md) | Expanded benchmark | Completed: 14 tests, 38/38 verified, v2 frozen 74/21/27; group-aware plans checked; model CV pending |
-| [v0.8.0](logs/v0.8.0.md) | Graph feature engineering | Implementation ready; tests, new sweep and matched C/D ablation pending |
-| Proposed v0.8.1–v0.8.3 | Representation learning, neural operator and uncertainty-aware operator | Proposed stages; establish matched scalar baseline and missing training sweeps on v2, then graph ablation using group-aware splits |
+| [v0.8.0](logs/v0.8.0.md) | Graph feature engineering | Completed: 20 tests, 448 additional observations, negative matched C/D result; all decisions uniform |
+| Proposed v0.8.1–v0.8.3 | Representation learning, neural operator and uncertainty-aware operator | Next: compact fold-local learned graph representations; reuse 1,184 observations, retain matched scalar/graph baselines; evaluate conditional performance-curve operators and perturbation sensitivity |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
 

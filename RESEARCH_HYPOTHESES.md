@@ -42,7 +42,9 @@ Group-aware split plans and independent route verification precede any new learn
 
 ## v0.8.0 graph feature hypothesis
 
-On frozen v2 group folds, graph descriptors reduce group-balanced normalized unserved median absolute error relative to scalar features, with identical fit cases and model assumptions. Also test decision utility against fixed NN-only; negative results retained. A/B/C descriptive only. [Protocol](docs/graph_features_v080.md). Not yet evaluated.
+On frozen v2 group folds, graph descriptors reduce group-balanced normalized mean absolute error of posterior median unserved predictions relative to scalar features, with identical fit cases and model assumptions. Also test decision utility against fixed NN-only; negative results retained. A/B/C descriptive only. [Protocol](docs/graph_features_v080.md). Completed: C/D group MAE 11.64812% / 12.27302%; primary directional hypothesis not supported. All allocations uniform. 36/71 groups improve, 29 worsen, six tie. [Evidence](logs/v0.8.0.md).
+
+Follow-up hypothesis: heterogeneous problem regimes, only 42–43 fit groups per fold and limited shared-regression capacity may restrict adaptation despite feature standardization. Larger independent cohorts and more expressive conditional models may alleviate this, but causality and scaling behavior remain untested. Preserve all cases and the negative result; no post-hoc tuning on exposed folds. Test compact fold-local learned graph representations and subsequent operators against fixed NN-only and scalar baselines.
 
 ## Shared comparison contract
 

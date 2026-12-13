@@ -112,7 +112,7 @@ The new read-only [diagnostics protocol](docs/selector_v075.md) audits completed
 
 ## v0.8.0 — graph feature ablation
 
-[Matched feature experiment](docs/graph_features_v080.md): 10 scalar vs 19 scalar/graph descriptors, frozen group folds and separate 28-case sweep. Implementation and tests added; execution pending. No neural retraining or performance claim.
+[Matched feature experiment](docs/graph_features_v080.md): 10 scalar vs 19 scalar/graph descriptors, frozen group folds and separate 28-case sweep. Completed: 20 tests passed, 448 new verified observations, 1,184 combined observations. Graph augmentation did not improve group-balanced MAE (11.648% to 12.273%) or allocation; all decisions uniform. Heterogeneity, small effective sample and shared-regression capacity are plausible limitations, not established causes. [Final evidence](logs/v0.8.0.md). No neural retraining.
 
 ## Getting started
 
