@@ -152,8 +152,8 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 
 ## v0.8.2 — Graph encoder scaling
 
-[Protocol](docs/graph_scaling_v082.md): 2,000 updates, 32 hidden / 16 latent wide model, matched diversity and random controls; no new routing. Mac Studio: 32 tests passed, eight conditions reported. More updates and width did not improve group MAE; diversity penalty modestly improved H to I, still below scalar performance. H/I reduce unserved from 8,740 to 8,470 with no observed regressions against uniform, but fixed NN-only remains stronger. [Aggregate results](logs/v0.8.2.md); detailed JSON audit pending.
+[Protocol](docs/graph_scaling_v082.md): 2,000 updates, 32 hidden / 16 latent wide model, matched diversity and random controls; no new routing. Mac Studio: 32 tests passed, eight conditions reported. More updates and width did not improve group MAE; diversity penalty modestly improved H to I, still below scalar performance. H/I reduce unserved from 8,740 to 8,470 with no observed regressions against uniform, but fixed NN-only remains stronger. [Aggregate results](logs/v0.8.2.md); detailed JSON audit complete: dimensional collapse persists; see versioned log.
 
 ## v0.8.3 — Query-conditioned graph neural operator
 
-[Protocol](docs/neural_operator_v083.md): budget-conditioned node kernel, scalar/random/learned controls, held-75%-budget interpolation; fixed 74-case cohort. Implementation ready for testing; no performance claim. Dataset expansion/retraining follows this stage.
+[Protocol](docs/neural_operator_v083.md): budget-conditioned node kernel, scalar/random/learned controls, held-75%-budget interpolation; fixed 74-case cohort. Completed: 39 tests passed; learned operator primary hypothesis not supported. Scalar random operator reduces aggregate unserved to 6,328 vs fixed NN-only 6,561 (case-level advantage not robust), and achieves 10.384% held-budget group MAE. [Detailed audit](logs/v0.8.3.md). Dataset expansion/retraining follows this stage.

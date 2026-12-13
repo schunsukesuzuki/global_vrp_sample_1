@@ -1,0 +1,132 @@
+{
+  "version": "0.8.3",
+  "status": "ARCHIVE_AUDITED_NEGATIVE_PRIMARY_RESULT",
+  "implementation_commit": "9b2ab32c1a49868e4d689e927a27c6d1ab8b294f",
+  "report_sha256": "54b53dd0e802cfedf9bdb26cf5b2d883d72213700d7162aeae81187b0af78d55",
+  "v082_reference_sha256": "5f8f31e5982aed88192ed63a78413cf00303e1577c1f0b4c666c529d98a6ce6d",
+  "tests": {
+    "reported": "39 passed in 2.64s",
+    "full_suite": "not reported"
+  },
+  "full_metrics": {
+    "K": {
+      "case_mean_mae": 0.11458463026979362,
+      "group_mean_mae": 0.1164501510991014,
+      "raw_marginal_coverage": 0.7956081081081081,
+      "mean_interval_width": 0.27096842616954847,
+      "raw_simultaneous_group_coverage": 0.647887323943662,
+      "adaptive_unserved": 8740,
+      "vs_uniform": [
+        0,
+        74,
+        0
+      ],
+      "vs_nn_only": [
+        2,
+        47,
+        25
+      ]
+    },
+    "L": {
+      "case_mean_mae": 0.10902742752693613,
+      "group_mean_mae": 0.110900869392437,
+      "raw_marginal_coverage": 0.8023648648648649,
+      "mean_interval_width": 0.25837849339306546,
+      "raw_simultaneous_group_coverage": 0.6197183098591549,
+      "adaptive_unserved": 6328,
+      "vs_uniform": [
+        8,
+        64,
+        2
+      ],
+      "vs_nn_only": [
+        5,
+        51,
+        18
+      ]
+    },
+    "M": {
+      "case_mean_mae": 0.11202954545177574,
+      "group_mean_mae": 0.11403193034745727,
+      "raw_marginal_coverage": 0.7981418918918919,
+      "mean_interval_width": 0.2681658287763951,
+      "raw_simultaneous_group_coverage": 0.6197183098591549,
+      "adaptive_unserved": 7580,
+      "vs_uniform": [
+        3,
+        71,
+        0
+      ],
+      "vs_nn_only": [
+        3,
+        49,
+        22
+      ]
+    },
+    "N": {
+      "case_mean_mae": 0.13407134120086767,
+      "group_mean_mae": 0.1366385283848089,
+      "raw_marginal_coverage": 0.7288851351351351,
+      "mean_interval_width": 0.2677688337398188,
+      "raw_simultaneous_group_coverage": 0.5633802816901409,
+      "adaptive_unserved": 8740,
+      "vs_uniform": [
+        0,
+        74,
+        0
+      ],
+      "vs_nn_only": [
+        2,
+        47,
+        25
+      ]
+    }
+  },
+  "held_metrics": {
+    "K": {
+      "case_mean_mae": 0.10870817523298677,
+      "group_mean_mae": 0.11076061024632036,
+      "raw_marginal_coverage": 0.8581081081081081,
+      "mean_interval_width": 0.2927720935094741,
+      "raw_simultaneous_group_coverage": 0.8309859154929577
+    },
+    "L": {
+      "case_mean_mae": 0.10165066703974458,
+      "group_mean_mae": 0.1038424424682391,
+      "raw_marginal_coverage": 0.8783783783783784,
+      "mean_interval_width": 0.27962917024972406,
+      "raw_simultaneous_group_coverage": 0.8732394366197183
+    },
+    "M": {
+      "case_mean_mae": 0.10410607334691238,
+      "group_mean_mae": 0.1059489522676149,
+      "raw_marginal_coverage": 0.847972972972973,
+      "mean_interval_width": 0.2903673593699157,
+      "raw_simultaneous_group_coverage": 0.8169014084507042
+    },
+    "N": {
+      "case_mean_mae": 0.12850861265968877,
+      "group_mean_mae": 0.13088209568827705,
+      "raw_marginal_coverage": 0.7668918918918919,
+      "mean_interval_width": 0.29088086680670866,
+      "raw_simultaneous_group_coverage": 0.7323943661971831
+    }
+  },
+  "audit": {
+    "allocation_case_condition_evaluations": 1480,
+    "full_prediction_case_condition_evaluations": 296,
+    "held_prediction_case_condition_evaluations": 296,
+    "historical_copies_included": true,
+    "reference_chain": "PASS",
+    "folds": "PASS",
+    "limitations": [
+      "No independent neural retraining, posterior draws or raw route replay",
+      "v083 latent field spectrum unavailable"
+    ]
+  },
+  "primary": {
+    "N_minus_K": 0.020188377285707493,
+    "hypothesis_supported": false
+  },
+  "next": "Dataset v3 independent group expansion and matched retraining"
+}

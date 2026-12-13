@@ -41,6 +41,6 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 
 | [v0.8.1](v0.8.1.md) | Completed representation comparison; dimensional collapse |
 
-| [v0.8.2](v0.8.2.md) | Encoder scaling and diversity controls; aggregate results recorded, detailed evidence audit pending |
+| [v0.8.2](v0.8.2.md) | Encoder scaling; archive audited; dimensional collapse and target-spectrum diagnostics |
 
-| [v0.8.3](v0.8.3.md) | Query-conditioned graph neural operator and held-budget interpolation; execution pending |
+| [v0.8.3](v0.8.3.md) | Completed operator and held-budget experiments; audited allocation gains and limitations |

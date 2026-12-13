@@ -34,4 +34,4 @@ docker compose run --rm api python -m app.operator_experiment \
   --output artifacts/neural_operator_v083/run01.json
 ~~~
 
-CPU NumPy; 4,000 full-batch encoder updates (5 folds x 2 protocols x 400). Replay of stored new route evidence, not fresh search. Output must be new. Tests and actual performance pending. After v083, plan a separately frozen expanded dataset and retrain matched controls/operators before uncertainty-aware experiments. No runtime/UI changes.
+CPU NumPy; 4,000 full-batch encoder updates (5 folds x 2 protocols x 400). Replay of stored new route evidence, not fresh search. Output must be new. Completed: 39 tests passed in 2.64 s; full and held-budget reports audited. N-K primary hypothesis not supported. L reduces aggregate unserved by 233 vs fixed NN-only, but advantage depends on pb-0079; L has best held-budget group MAE (10.38424%). See [results and audit](../logs/v0.8.3.md). After v083, plan a separately frozen expanded dataset and retrain matched controls/operators before uncertainty-aware experiments. No runtime/UI changes.
