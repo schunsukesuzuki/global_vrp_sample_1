@@ -1,16 +1,16 @@
 {
   "version": "0.8.2",
   "implementation_commit": "6c50837eefc51fe84e58a293cc4b11dcbafd5431",
-  "status": "AGGREGATE_RESULTS_RECORDED_ARCHIVE_AUDIT_PENDING",
-  "evidence": "User-provided Mac Studio stdout on 2026-12-13",
+  "status": "ARCHIVE_AUDITED_NEGATIVE_PRIMARY_RESULT",
+  "evidence": "User Mac Studio stdout and uploaded v082 report, independently audited against historical measurement archives on 2026-12-13",
   "tests": {
     "reported": "32 passed in 2.75s",
     "full_suite": "not reported"
   },
   "report": {
     "local_path": "artifacts/graph_scaling_v082/run01.json",
-    "sha256": null,
-    "archive_verified": false
+    "sha256": "5f8f31e5982aed88192ed63a78413cf00303e1577c1f0b4c666c529d98a6ce6d",
+    "archive_verified": true
   },
   "historical_conditions": [
     "C",
@@ -302,11 +302,19 @@
     "I_minus_C": 0.03562907796985215,
     "hypothesis_supported": false
   },
-  "pending": [
-    "Report digest and source provenance",
-    "Case and group paired outcomes",
-    "Checkpoint and convergence histories",
-    "Auxiliary fit/test MSE",
-    "Fit/test latent spectrum and effective dimension"
-  ]
+  "audit": {
+    "case_condition_allocations_replayed": 592,
+    "fold_parity": "PASS",
+    "embedding_participation_ratios_recomputed": true,
+    "target_spectrum": {
+      "raw_pc1": 0.9485275228615764,
+      "raw_pr": 1.1099476050256507,
+      "standardized_pc1": 0.9505846228509404,
+      "standardized_pr": 1.1053138046259015
+    },
+    "limitations": [
+      "No independent route search, training or posterior regeneration",
+      "Auxiliary MSE and training losses are recorded report values"
+    ]
+  }
 }
