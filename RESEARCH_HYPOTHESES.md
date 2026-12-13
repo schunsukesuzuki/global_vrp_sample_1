@@ -30,11 +30,11 @@ Case-out-of-fit unserved-count residual correlations of 0.927–0.996 across mat
 
 Intermediate arm outcomes and exhaustion states may reduce allocation uncertainty under a hard total cap. Retrospective v0.7.7 sweep analysis found 18 observed oracle gaps, 417 additional served visits across five and 332,447 seconds of travel-only improvement across 13. The fixed NN-only split is a strong same-cap comparator (15 wins, 30 ties, one loss). Two-arm initial probes and constrained-oracle bounds are exploratory on exposed data. Test a fixed policy using only revealed observations; account for continuation/restart costs before online claims. Falsifier: no paired objective improvement over fixed NN-only or unfair total work. [Evidence](logs/v0.7.7.md).
 
-Preliminary v0.7.8 results: no sequential variant beats fixed NN-only in the charged-restart experiment. Ideal continuation is unverified, and conditioned variants have weight degeneracy. Primary hypothesis not supported on the exposed cohort; no runtime change. [Protocol](docs/selector_v078.md) · [Evidence](logs/v0.7.8.md).
+Reproduced v0.7.8 results: no sequential variant beats fixed NN-only in the charged-restart experiment. Ideal continuation is unverified, and conditioned variants have weight degeneracy. Primary hypothesis not supported on the exposed cohort; no runtime change. [Protocol](docs/selector_v078.md) · [Evidence](logs/v0.7.8.md).
 
 ## v0.7.9 dataset expansion hypothesis
 
-Increasing distinct and structurally diverse problem cases may improve the basis for predictive modeling. First audit all 264 original cases without changing the frozen 84-case benchmark or using solver outcomes to select additional cases. Report shortages, static adapter compatibility, duplicate flags and feature coverage. Eligibility and modeling gains are untested. A separately versioned cohort and independent verifier are required before training. [Protocol](docs/dataset_expansion_v079.md).
+Increasing distinct and structurally diverse problem cases may improve the basis for predictive modeling. First audit all 264 original cases without changing the frozen 84-case benchmark or using solver outcomes to select additional cases. Report shortages, static adapter compatibility, duplicate flags and feature coverage. Audit completed: 38 static region-only candidates, no new strict NA/EU candidates; four similarity groups require review, including two NA pairs spanning old outer folds. Actual routing eligibility and modeling gains remain untested. A separately versioned cohort and independent verifier are required before training. [Protocol](docs/dataset_expansion_v079.md).
 
 ## Shared comparison contract
 

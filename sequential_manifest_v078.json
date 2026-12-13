@@ -9,13 +9,24 @@
   "tests": {
     "local": "18 passed in 4.03s; unrelated solver imports stubbed",
     "offline": "46 cases, 736 observations; measurement hash verified",
-    "full_cli": "pending",
-    "full_suite": "not run"
+    "full_cli": "completed; supplied report audited and aggregate results reproduced",
+    "full_suite": "not run",
+    "mac_studio_pytest": "not separately reported"
   },
   "source": {
     "run_id": "ef48fb5a3f92",
     "training_measurements_sha256": "1c19f6a6f48b1fbc47838fd47e79a50ec8dd4716e70819e5545be8a9d753739b"
   },
   "primary": "restart; no sequential variant beats fixed NN-only",
-  "sensitivity": "ideal continuation; prefix equivalence unverified"
+  "sensitivity": "ideal continuation; prefix equivalence unverified",
+  "evidence": {
+    "report_sha256": "15c5e951bd42a91b291eb98ca59e7730e37ed22270cf2b45c61b1c077c9dd27e",
+    "cases": 46,
+    "policy_histories": 276,
+    "nominal_budget_violations": 0,
+    "restart_correlated_conditioned_unserved": 2710,
+    "fixed_nn_only_unserved": 2315,
+    "ideal_conditioned_unserved": 2308,
+    "scope": "stored-sweep retrospective; no live continuation"
+  }
 }

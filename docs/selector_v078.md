@@ -43,4 +43,8 @@ docker compose run --rm api python -m app.selector_sequential \
   --output artifacts/selector_sequential_v078/ef48fb5a3f92.json
 ~~~
 
-CPU only; original training archive is required, output must be a new path outside it. No solver, worker, UI/API or original model changes. The CLI reuses the v0.7.6 archive gate. Local tests used the original frozen selector and portfolio with unrelated solver imports stubbed; 18 tests passed in 4.03 seconds. The offline preview used the supplied v0.7.7 analysis ZIP; the measurement hash matched its manifest. Full original-archive CLI and Docker reproduction are pending. See [results](../logs/v0.7.8.md).
+CPU only; original training archive is required, output must be a new path outside it. No solver, worker, UI/API or original model changes. The CLI reuses the v0.7.6 archive gate. Local tests used the original frozen selector and portfolio with unrelated solver imports stubbed; 18 tests passed in 4.03 seconds. The offline preview used the supplied v0.7.7 analysis ZIP; the measurement hash matched its manifest. The supplied Mac Studio CLI report reproduced the stored-sweep results; its separate pytest stdout is not available. See [results](../logs/v0.7.8.md).
+
+## Recorded audit
+
+All 276 stored policy histories and 46 case-wise oracle sets were checked. Under restart costs no sequential policy beats fixed NN-only; ideal continuation is a sensitivity analysis only. See the [final version log](../logs/v0.7.8.md) for ESS distributions, ablations, cost accounting and case failures.

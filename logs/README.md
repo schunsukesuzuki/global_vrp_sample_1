@@ -25,7 +25,7 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 | [v0.7.6](v0.7.6.md) | Case-block predictive interval calibration; 46-case results and residual dependence |
 | [v0.7.7](v0.7.7.md) | Matched-marginal factor copula; reproduced joint-score results, oracle regret and sequential-allocation analysis |
 | [v0.7.8](v0.7.8.md) | Offline sequential allocation, restart accounting and ideal-continuation sensitivity |
-| [v0.7.9](v0.7.9.md) | Dataset reassessment and expansion audit (tests pending) |
+| [v0.7.9](v0.7.9.md) | Completed dataset audit; 38 region-extension candidates and group-split risk |
 
 ## How to interpret the evidence
 

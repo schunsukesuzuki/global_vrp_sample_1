@@ -1,0 +1,28 @@
+{
+  "version": "0.7.9",
+  "core_runtime_version": "0.7.4",
+  "source_commit": "d48728bda8221769b657150dee8d65e5e045bf1e",
+  "implementation_sha256": "d75f12c97d69bc4cc39b6672141f9372a1863fdef3ca2005776b293d12410aa6",
+  "tests": {
+    "mac_studio": "7 passed in 0.04s",
+    "full_suite": "not reported"
+  },
+  "source": {
+    "profile_id": "d3d77eef5831",
+    "revision": "ab0f89e0b24c00d5888379c8bdf81e4626b3bf6c",
+    "manifest_sha256": "f21a9a1792c256b3a32854180634f271b0fe7cb0960362f8021f6ff078f426db",
+    "audit_sha256": "9a9c1b9940963dcc291b338656ca0aaada58abb9e8ddbd0b39e3f05f21576d09",
+    "frozen_manifest_sha256": "e3e38a7a0dadec8170bf734f9277b8a228ddaad526eca9a67ac97c99d6eea6b0",
+    "report_sha256": "54b18e923f0a1bae4068d51000e791956d77cb4ed065f270c586ce86759fbf91"
+  },
+  "results": {
+    "audited": 264,
+    "old_included": 84,
+    "region_extension_review": 38,
+    "contract_extension_review": 142,
+    "strict_new": 0,
+    "graph_descriptors": 263,
+    "coarse_similarity_groups": 4
+  },
+  "status": "REVIEW_REQUIRED_NOT_FROZEN"
+}

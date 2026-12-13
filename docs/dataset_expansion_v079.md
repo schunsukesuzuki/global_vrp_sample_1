@@ -23,7 +23,7 @@ docker compose build api
 docker compose run --rm api python -m pytest -q tests/test_dataset_v079.py
 ~~~
 
-The expected test inventory is seven tests. Execution is pending. To reuse the historic complete profile:
+Mac Studio passed all seven tests in 0.04 s. To reuse the historic complete profile:
 
 ~~~bash
 docker compose run --rm api python -m app.dataset_expansion \
@@ -45,3 +45,7 @@ Substitute the printed profile ID in both input and output paths. Do not overwri
 ## Acceptance and next step
 
 Check all 264 rows, old cohort preservation, exclusion counts and potential additional cases. Report shortage rather than weaken semantics to meet a target. The 70–100 training case goal is exploratory, not guaranteed. Any region/constraint extension requires a separate compatibility and independent verifier protocol, and EU reassignment requires a new separately versioned manifest with exposure disclosed. The original evaluation remains frozen. A separately acquired independent dataset is needed for confirmatory generalization. See [log](../logs/v0.7.9.md).
+
+## Recorded audit results
+
+The completed audit retains 84 old cases, identifies 38 region-only candidates and 142 contract-extension review cases, and finds no new strict NA/EU candidates. Four coarse similarity groups need local verification; two NA pairs span outer folds 2 and 4. A group-aware split and independent route verification are required before Dataset v2 freeze. The proposed 74/21/27 allocation is a target only. [Detailed results and provenance](../logs/v0.7.9.md).
