@@ -1,6 +1,6 @@
 # Global Logistics Scientific Harness
 
-**AI-assisted research engineering for vehicle routing optimization · v0.8.2 (v0.7.4 core + research diagnostics)**
+**AI-assisted research engineering for vehicle routing optimization · v0.8.3 (v0.7.4 core + research diagnostics)**
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -153,3 +153,7 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 ## v0.8.2 — Graph encoder scaling
 
 [Protocol](docs/graph_scaling_v082.md): 2,000 updates, 32 hidden / 16 latent wide model, matched diversity and random controls; no new routing. Mac Studio: 32 tests passed, eight conditions reported. More updates and width did not improve group MAE; diversity penalty modestly improved H to I, still below scalar performance. H/I reduce unserved from 8,740 to 8,470 with no observed regressions against uniform, but fixed NN-only remains stronger. [Aggregate results](logs/v0.8.2.md); detailed JSON audit pending.
+
+## v0.8.3 — Query-conditioned graph neural operator
+
+[Protocol](docs/neural_operator_v083.md): budget-conditioned node kernel, scalar/random/learned controls, held-75%-budget interpolation; fixed 74-case cohort. Implementation ready for testing; no performance claim. Dataset expansion/retraining follows this stage.

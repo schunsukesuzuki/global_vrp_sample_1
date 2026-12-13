@@ -44,7 +44,9 @@ FastAPI orchestrates; CPU owns OR, constraints, Bayesian regression and verifica
 | [v0.8.0](logs/v0.8.0.md) | Graph feature engineering | Completed: 20 tests, 448 additional observations, negative matched C/D result; all decisions uniform |
 | [v0.8.1](logs/v0.8.1.md) | Graph representation learning | Completed: 26 tests; C/D reproduced, E improves, F worsens; effective dimensional collapse |
 | [v0.8.2](logs/v0.8.2.md) | Encoder scaling and diversity controls | 32 tests passed; G/H/I/J aggregate results reported; primary hypothesis not supported; detailed JSON/spectrum audit pending |
-| Proposed v0.8.3–v0.8.4 | Neural operator and uncertainty-aware operator | Conditional performance-curve operators and perturbation sensitivity; postponed one stage to evaluate scaling |
+| [v0.8.3](logs/v0.8.3.md) | Query-conditioned neural operator | Implemented; full and held-budget comparison pending; fixed dataset |
+| Proposed v0.8.4 | Dataset expansion and matched retraining | Audit and freeze larger independent cohort; rerun scalar/random/operator controls; no silent v2 mutation |
+| Proposed v0.8.5 | Uncertainty-aware operator | Perturbation sensitivity, uncertainty propagation and calibration after expansion |
 | Proposed later (v0.8 direction) | Multi-seed, neural cross-fitting, calibration, strong baselines, time-to-target | External independent test after protocol lock |
 | Proposed later (v0.9 direction) | Human-governed agentic feedback | Evidence-linked hypotheses; immutable evaluator and source constraints |
 

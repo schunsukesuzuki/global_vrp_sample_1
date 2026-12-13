@@ -149,7 +149,7 @@ def fit_head(state,graphs,scalar,targets,budgets,kind):
     X=np.stack([design(x,(v-zm)/zs,budgets) for x,v in zip(s,z)])
     q=len(budgets);N=len(X)
     L=np.linalg.cholesky((1-RHO)*np.eye(q)+RHO*np.ones((q,q)))
-    def whiten(v):return np.linalg.solve(L,v).reshape(N*q,-1)
+    def whiten(v):return np.concatenate([np.linalg.solve(L,block) for block in v],axis=0)
     Xw=whiten(X);P=np.diag([.25]+[4.]*(X.shape[-1]-1));V=np.linalg.inv(P+Xw.T@Xw)
     model={'kind':kind,'field_mean':zm,'field_scale':zs,'cov':V,'arms':[],
            'fit_scalar_z':s,'fit_flags':sorted(set(scalar[:,9].tolist()))}
