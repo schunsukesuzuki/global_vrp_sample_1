@@ -71,3 +71,26 @@ def test_structure_signature():
     assert v.structure_signature(p)==v.structure_signature(q)
     q['fleet'][0]['capacity']=3
     assert v.structure_signature(p)!=v.structure_signature(q)
+
+
+def test_linkage_review_transitive_and_sources():
+    r,m=fixture()
+    r['coarse_similarity_review_groups']=[['pb-0001','pb-0016']]
+    result=v.linkage_inventory(r,m,[['pb-0016','pb-0002']])
+    assert len(result)==1
+    c=result[0]
+    assert c['members']==['pb-0001','pb-0002','pb-0016']
+    assert c['old_groups']==['pb-0001','pb-0002']
+    assert not c['cross_role']
+    assert {s for e in c['edges'] for s in e['sources']}=={'coarse_similarity','index_aligned_structure'}
+    assert c['cross_fold_partitions']
+
+def test_linkage_review_cross_role():
+    r,m=fixture()
+    c=v.linkage_inventory(r,m,[['pb-0001','pb-0013']])[0]
+    assert c['cross_role']
+    assert c['old_roles']==['development','train']
+
+def test_linkage_review_no_conflict():
+    r,m=fixture()
+    assert v.linkage_inventory(r,m,[['pb-0001','pb-0016']])==[]

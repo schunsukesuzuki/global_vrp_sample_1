@@ -43,6 +43,39 @@ def structure_signature(p):
 
 def rank(g,salt):return de.digest([VERSION,SEED,salt,g])
 
+def linkage_inventory(report,v2,extra_links):
+    """Report connected components, including paths through non-v2 cases."""
+    by={r['case_id']:r for r in report['rows']}
+    old={r['case_id']:r for r in v2['plan']['rows']}
+    typed={}
+    def add(groups,kind):
+        for ids in groups:
+            key=tuple(sorted(set(ids)))
+            if len(key)>1:typed.setdefault(key,set()).add(kind)
+    add(report['coarse_similarity_review_groups'],'coarse_similarity')
+    add(v2['plan']['group_links'],'frozen_v2_link')
+    add(extra_links,'index_aligned_structure')
+    for k,groups in report['exact_duplicate_groups'].items():add(groups,'exact_'+k)
+    mapping=eb.group_map(by,sorted(typed))
+    components=eb.buckets(by,mapping)
+    conflicts=[]
+    for root,members in sorted(components.items()):
+        frozen=[old[c] for c in members if c in old]
+        roles=sorted({r['split'] for r in frozen})
+        groups=sorted({r['group_id'] for r in frozen})
+        if len(groups)<=1 and len(roles)<=1:continue
+        folds=[]
+        for fold in v2['plan']['cv_v2_train']:
+            blocks={k:sorted(set(members)&set(fold[k])) for k in ('fit_ids','calibration_dependence_ids','test_ids')}
+            if sum(bool(x) for x in blocks.values())>1:
+                folds.append({'fold':fold['fold'],'partitions':blocks})
+        conflicts.append({'component_id':root,'members':members,'old_groups':groups,'old_roles':roles,
+                          'old_cases':[{'case_id':r['case_id'],'group_id':r['group_id'],'split':r['split']} for r in frozen],
+                          'cross_role':len(roles)>1,'cross_fold_partitions':folds,
+                          'edges':[{'case_ids':list(ids),'sources':sorted(kinds)} for ids,kinds in sorted(typed.items()) if mapping[ids[0]]==root]})
+    return conflicts
+
+
 def make_plan(report,v2,extra_links):
     by={r['case_id']:r for r in report['rows']}
     old={r['case_id']:r for r in v2['plan']['rows']}
@@ -57,8 +90,8 @@ def make_plan(report,v2,extra_links):
     # Never silently alter an old fold or group partition. New evidence of
     # cross-role or cross-fold linkage must be reviewed before any training.
     for members in old_groups.values():
-        require(len({old[c]['split'] for c in members})==1,'new linkage crosses frozen v2 roles')
-        require(len({old[c]['group_id'] for c in members})==1,'new linkage merges frozen v2 groups; review required')
+        require(len({old[c]['split'] for c in members})==1,'new linkage crosses frozen v2 roles: '+','.join(members)+'; run review-links')
+        require(len({old[c]['group_id'] for c in members})==1,'new linkage merges frozen v2 groups; review required: '+','.join(members)+'; run review-links')
     candidates=[];excluded={}
     for cid,r in sorted(by.items()):
         if cid in old:continue
@@ -112,7 +145,7 @@ def make_plan(report,v2,extra_links):
                            'Contract extension includes single-vehicle/no-capacity/type changes; data-size and regime-diversity effects are confounded.',
                            'New evaluation groups are reserved before solver outcomes; not external blind test.']}
 
-def inspect(profile,v1,v2_path):
+def audit_inputs(profile,v1,v2_path):
     m=validate_v2(v2_path)
     report=de.audit(profile,v1)
     require(report['counts']=={'OLD_INCLUDED':84,'REGION_EXTENSION_REVIEW':38,'CONTRACT_EXTENSION_REVIEW':142},'source inventory drift')
@@ -123,6 +156,30 @@ def inspect(profile,v1,v2_path):
             p=eb.load_case(profile,r)
             sig.setdefault(structure_signature(p),[]).append(r['case_id'])
     links=[sorted(ids) for ids in sig.values() if len(ids)>1]
+    return m,report,links
+
+
+def review_links(profile,v1,v2_path,output):
+    m,report,links=audit_inputs(profile,v1,v2_path)
+    conflicts=linkage_inventory(report,m,links)
+    by={r['case_id']:r for r in report['rows']}
+    pairs=sorted({tuple(pair) for c in conflicts for edge in c['edges'] for pair in itertools.combinations(edge['case_ids'],2)})
+    review=[eb.compare_pair(eb.load_case(profile,by[a]),eb.load_case(profile,by[b])) for a,b in pairs if all(by[c]['fleet_schema_status']=='PRESERVED' for c in (a,b))]
+    evidence={'version':VERSION,'status':'REVIEW_REQUIRED' if conflicts else 'NO_LINKAGE_CONFLICT',
+              'source':{'v1_file_sha256':de.sha(v1),'v2_file_sha256':de.sha(v2_path),'v2_self_sha256':m['manifest_sha256_self'],
+                        'audit_digest':de.digest(report),'profile_id':Path(profile).name,'implementation_sha256':de.sha(Path(__file__))},
+              'conflicts':conflicts,'pair_review':review,
+              'limitations':['No change to v2 roles or folds. No solver run or v3 freeze.', 'Positional structure screening is not proof of duplicate identity or independent customers.']}
+    output.mkdir(parents=True,exist_ok=False)
+    eb.write_new(output/'linkage_review.json',evidence)
+    print('Linkage review:',len(conflicts),'conflicting components; SHA256:',de.sha(output/'linkage_review.json'),flush=True)
+    for c in conflicts:print(c['component_id'],c['members'],'old groups:',c['old_groups'],'roles:',c['old_roles'],'cross-fold:',[x['fold'] for x in c['cross_fold_partitions']],flush=True)
+    return evidence
+
+
+def inspect(profile,v1,v2_path):
+    m,report,links=audit_inputs(profile,v1,v2_path)
+    by={r['case_id']:r for r in report['rows']}
     plan=make_plan(report,m,links)
     # Compare all screened pairs involving selected or original cases.
     included=set(plan['candidate_ids'])|{r['case_id'] for r in m['plan']['rows']}
@@ -189,14 +246,16 @@ def freeze(profile,v1,v2,evidence,expected,reviewer,rationale):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
-    for command in ('prepare','freeze'):
+    for command in ('prepare','freeze','review-links'):
         s=sub.add_parser(command)
         for name in ('profile','v1','v2','evidence-dir'):s.add_argument('--'+name,type=Path,required=True)
         if command=='freeze':
             for name in ('expected-sha','reviewer','rationale'):s.add_argument('--'+name,required=True)
     a=p.parse_args()
     require(not any(a.evidence_dir.resolve().is_relative_to(x.resolve()) for x in (a.profile,a.v1.parent,a.v2.parent)),'evidence overlaps immutable source')
-    if a.command=='prepare':
+    if a.command=='review-links':
+        review_links(a.profile,a.v1,a.v2,a.evidence_dir)
+    elif a.command=='prepare':
         if not prepare(a.profile,a.v1,a.v2,a.evidence_dir)['gate_pass']:raise SystemExit(2)
     else:freeze(a.profile,a.v1,a.v2,a.evidence_dir,a.expected_sha,a.reviewer,a.rationale)
 

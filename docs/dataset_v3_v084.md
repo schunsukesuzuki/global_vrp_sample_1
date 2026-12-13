@@ -30,3 +30,18 @@ docker compose run --rm api python -m app.dataset_v3 prepare \
 ~~~
 
 Inspect plan.json, pair_review.json and proposal.json before freeze. The prepare command never freezes automatically. Use a fresh output directory for retries. No source data is pushed.
+
+
+## Linkage review gate
+
+Local Stage A run stopped at the new structural-linkage gate on 2026-12-13; 47 selected tests passed in 2.88 s. The affected IDs and matrix differences were not present in the exception. Run the read-only diagnostic before any new solver run:
+
+~~~bash
+docker compose run --rm api python -m app.dataset_v3 review-links \
+  --profile artifacts/dataset_profiles/d3d77eef5831 \
+  --v1 artifacts/fleet_selections/frozen_dataset.json \
+  --v2 artifacts/fleet_selections/frozen_dataset_v2.json \
+  --evidence-dir artifacts/dataset_v3_v084/linkage_review01
+~~~
+
+The output linkage_review.json records all conflicting connected components, typed edges (including transitive links through unused cases), v2 roles/groups, affected original fold partitions and index-aligned pair matrix diagnostics. A fresh output directory is required. The original prepare/freeze gates remain strict. Do not bypass a conflict by discarding an edge or silently altering v2. A reviewed v3-only grouping/fold policy is required if the evidence warrants it. The diagnostic does not solve routes or freeze a dataset.

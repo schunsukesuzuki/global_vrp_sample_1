@@ -160,4 +160,4 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 
 ## v0.8.4 — Dataset expansion and retraining
 
-[Stage A protocol](docs/dataset_v3_v084.md): audit remaining 142 contract-extension candidates, preserve v2, screen structural groups, preassign nested training sizes and new evaluation groups; verify OR/input compatibility before reviewed v3 freeze. Tests and local audit pending. Native sweeps and matched operator retraining follow the reviewed inventory.
+[Stage A protocol](docs/dataset_v3_v084.md): audit remaining 142 contract-extension candidates, preserve v2, screen structural groups, preassign nested training sizes and new evaluation groups; verify OR/input compatibility before reviewed v3 freeze. 47 selected tests passed; audit stopped at new v2 group-linkage gate; read-only conflict review added, execution pending. Native sweeps and matched operator retraining follow the reviewed inventory.
