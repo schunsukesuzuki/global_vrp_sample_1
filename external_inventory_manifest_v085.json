@@ -1,0 +1,149 @@
+{
+  "version": "0.8.5",
+  "stage": "A.2a",
+  "status": "INVENTORY_AUDITED_REVIEW_REQUIRED_NOT_FROZEN",
+  "execution_date_jst": "2026-12-14",
+  "implementation_commit": "afe93ad8701c7ea1372529075d808693f14317ba",
+  "reported_tests": {
+    "passed": 51,
+    "seconds": 0.31,
+    "environment": "Mac Studio Docker"
+  },
+  "source": {
+    "repository": "https://github.com/ortec/euro-neurips-vrp-2022-quickstart",
+    "revision": "77a1a24e6b30baf3aab8931c020302c3975ca77e",
+    "license": "CC-BY-NC-4.0",
+    "manifest_sha256_reported": "cf6fd99fc519d8226ec098a66a087c00ffaba229365dd70941fceeb0076d6579",
+    "license_sha256_reported": "ae3f21fec358d7697dfb9e98f12ae1e4c22dc5e284c04395c37ba6d4f68438d7",
+    "public_file_bytes": 139425387
+  },
+  "report": {
+    "path": "artifacts/external_inventory_v085/run01.json",
+    "sha256": "a41c9563318dbe0af0b0279f31fe23ed7f944eea3d34d97c2289c24f57027ece",
+    "bytes": 349240
+  },
+  "counts": {
+    "public_files": 250,
+    "parsed": 250,
+    "blocked": 0,
+    "reserved_link": 1,
+    "review_candidates": 249,
+    "admitted": 0,
+    "parsed_customers": 80117,
+    "candidate_customers": 79659,
+    "parsed_matrix_entries": 28198495,
+    "asymmetric_cases": 250,
+    "geographic_coordinate_bound_compatible": 0,
+    "header_capacity_shortfall_cases": 0,
+    "header_service_time_shortfall_cases": 0,
+    "single_customer_infeasible_screen_cases": 1,
+    "single_customer_infeasible_screen_visits": 1
+  },
+  "reserved_file_entries": {
+    "final": 100,
+    "qualification": 10,
+    "test": 1
+  },
+  "reserved_duplicate": {
+    "public_path": "instances/ORTEC-VRPTW-ASYM-0bdff870-d1-n458-k35.txt",
+    "reserved_path": "instances/test/ORTEC-VRPTW-ASYM-0bdff870-d1-n458-k35.txt",
+    "git_blob_sha1": "507ca3ceb1c7d4b3a683abe1196dbb9f64e39df5"
+  },
+  "statistics": {
+    "column_order": [
+      "min",
+      "median",
+      "max"
+    ],
+    "customers": [
+      200,
+      303,
+      880
+    ],
+    "vehicles_header": [
+      12,
+      21,
+      50
+    ],
+    "capacity": [
+      125,
+      145,
+      200
+    ],
+    "header_capacity_ratio": [
+      0.29854166666666665,
+      0.647664705882353,
+      0.9319444444444445
+    ],
+    "directed_asymmetry": [
+      0.004856486687154112,
+      0.01533281405628149,
+      0.03740615942237988
+    ]
+  },
+  "duplicate_screens": {
+    "source_group": [],
+    "raw_sha256": [],
+    "semantic_sha256": [
+      [
+        "ortec:ORTEC-VRPTW-ASYM-57242a8c-d1-n309-k19",
+        "ortec:ORTEC-VRPTW-ASYM-fd08dfcd-d1-n309-k19"
+      ]
+    ],
+    "structure_sha256": [
+      [
+        "ortec:ORTEC-VRPTW-ASYM-57242a8c-d1-n309-k19",
+        "ortec:ORTEC-VRPTW-ASYM-fd08dfcd-d1-n309-k19"
+      ]
+    ],
+    "sorted_node_screen_sha256": [
+      [
+        "ortec:ORTEC-VRPTW-ASYM-11527044-d1-n470-k27",
+        "ortec:ORTEC-VRPTW-ASYM-cc815064-d1-n470-k26"
+      ],
+      [
+        "ortec:ORTEC-VRPTW-ASYM-50d1f78d-d1-n329-k19",
+        "ortec:ORTEC-VRPTW-ASYM-60a623ab-d1-n329-k20"
+      ],
+      [
+        "ortec:ORTEC-VRPTW-ASYM-57242a8c-d1-n309-k19",
+        "ortec:ORTEC-VRPTW-ASYM-fd08dfcd-d1-n309-k19"
+      ],
+      [
+        "ortec:ORTEC-VRPTW-ASYM-7e105293-d1-n268-k18",
+        "ortec:ORTEC-VRPTW-ASYM-ae0802e0-d1-n268-k15",
+        "ortec:ORTEC-VRPTW-ASYM-dec17385-d1-n268-k20"
+      ],
+      [
+        "ortec:ORTEC-VRPTW-ASYM-a53ed404-d1-n406-k25",
+        "ortec:ORTEC-VRPTW-ASYM-e03a17e0-d1-n406-k21"
+      ]
+    ]
+  },
+  "candidate_screened_groups": 243,
+  "single_customer_screen_case": "ortec:ORTEC-VRPTW-ASYM-2e2ef021-d1-n210-k17",
+  "prospective_example": {
+    "existing_train_cases": 183,
+    "existing_train_groups": 179,
+    "external_screened_groups": 243,
+    "external_eval_groups": 49,
+    "external_train_groups": 194,
+    "combined_train_groups": 373,
+    "note": "Illustrative before cross-source screening, semantic review, solver qualification and freeze; no assignment yet."
+  },
+  "audit": {
+    "report_sha256_matched": true,
+    "unique_case_ids": 250,
+    "public_inventory_fnv1a64": "95bbe352aa611e95",
+    "inventory_fingerprint_definition": "UTF-8 ASCII path|git_blob_sha1|bytes lines, lexicographically sorted, LF-joined without final LF; FNV-1a 64-bit; screening checksum, not cryptographic proof",
+    "source_inventory_fingerprint_matched": true,
+    "duplicate_screens_recomputed": true,
+    "row_arithmetic_checked": [
+      "matrix size",
+      "ceil total demand / capacity",
+      "header capacity ratio"
+    ],
+    "scope": "Stored report and GitHub pinned manifest metadata only; original files and constraints not independently replayed here."
+  },
+  "next": "A.2b source-preserving adapter, explicit derived task semantics, cross-source screening, group assignment, independent route verification and reviewed Dataset v4 freeze."
+}

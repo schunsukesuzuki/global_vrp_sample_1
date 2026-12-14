@@ -2,7 +2,7 @@
 
 **AI-assisted research engineering for vehicle routing optimization · v0.8.5 (v0.7.4 core + research diagnostics)**
 
-**Current research milestone:** v0.8.5 Stage A.1 completed; Stage A.2a external inventory audit implemented — weighted Huber residual operator and fit-internal checkpoint selection. [Latest results and limitations](logs/v0.8.5.md) · [Experimental protocol](docs/loss_film_v085.md) · [Neural operator: mathematical and implementation guide](docs/neural_operator_v085_explained.md).
+**Current research milestone:** v0.8.5 Stage A.1 completed; Stage A.2a external inventory audit completed — weighted Huber residual operator and fit-internal checkpoint selection. [Latest results and limitations](logs/v0.8.5.md) · [Experimental protocol](docs/loss_film_v085.md) · [Neural operator: mathematical and implementation guide](docs/neural_operator_v085_explained.md).
 
 A full-stack research prototype for improving delivery planning under heterogeneous fleet, capacity and time-window constraints. It combines operations research (OR), neural ranking and Bayesian algorithm selection with a reproducible evaluation harness. The goal is to deliver more orders, use vehicles effectively and reduce travel time without relaxing hard constraints.
 
@@ -170,4 +170,4 @@ This is a research prototype, not a deployed logistics product. The heuristics d
 
 Stage A.1 [loss/FiLM ablation](docs/loss_film_v085.md) completed (41 tests). Selected weighted-Huber learned U lowers full held MAE vs original random R from 12.850% to 12.123% old and 10.795% to 10.229% new; improves held-75% in both cohorts. FiLM gains inconsistent; objective/readout/kernel effects not fully isolated against R. Exposed exploratory cohorts, single seed. Stage A.2 external expansion and matched weighted-Huber controls next.
 
-Stage A.2 [external data expansion](docs/external_dataset_v085.md): pinned ORTEC inventory audit implemented; 250 public cases, reserved partitions excluded; conversion, local validation, freeze and training pending.
+Stage A.2 [external data expansion](docs/external_dataset_v085.md): A.2a completed (51 tests); 250 public cases parsed, 80,117 customers, 1 reserved test duplicate excluded, 249 review candidates / 243 provisional screened groups. [Audit manifest](external_inventory_manifest_v085.json). A.2b adapter, cross-source linkage review, verification and freeze pending; no new training cases yet.
