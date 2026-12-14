@@ -130,15 +130,27 @@ Sources: [graph_neural_operator_v083.py](../app/graph_neural_operator_v083.py) a
 Let n be the number of sampled nodes, h = 12 the hidden width, and d = 16 the latent width.
 
 ```math
-\begin{aligned}
-q(b)&=[\log b,\ b-0.625]\in\mathbb R^2,\\
-H&=\tanh(XW_1+b_1)\in\mathbb R^{n\times12},\\
-M&=\operatorname{concat}(H,A_{\mathrm{out}}H,A_{\mathrm{in}}H)
-\in\mathbb R^{n\times36},\\
-U&=MW_2\in\mathbb R^{n\times16},\\
-V_i(b)&=\tanh\!\left(U_i+q(b)W_q+b_2\right)\in\mathbb R^{16},\\
-z_\theta(G,b)&=\frac1n\sum_{i=1}^n V_i(b)\in\mathbb R^{16}.
-\end{aligned}
+q(b)=[\log b,\ b-0.625]\in\mathbb{R}^{2}
+```
+
+```math
+H=\tanh(XW_1+b_1)\in\mathbb{R}^{n\times12}
+```
+
+```math
+M=\operatorname{concat}(H,A_{\mathrm{out}}H,A_{\mathrm{in}}H)\in\mathbb{R}^{n\times36}
+```
+
+```math
+U=MW_2\in\mathbb{R}^{n\times16}
+```
+
+```math
+V_i(b)=\tanh\left(U_i+q(b)W_q+b_2\right)\in\mathbb{R}^{16}
+```
+
+```math
+z_\theta(G,b)=\frac{1}{n}\sum_{i=1}^{n}V_i(b)\in\mathbb{R}^{16}
 ```
 
 | Parameter | Shape |
@@ -156,11 +168,11 @@ The shared graph kernel has 1,068 trainable parameters; the auxiliary residual h
 The map is an empirical integral over the sampled node measure:
 
 ```math
-\begin{aligned}
-\nu_G&=\frac1n\sum_{i=1}^n\delta_i,\\
-z_\theta(G,b)&=\int\tanh\!\left(U_\theta(i,G)+q(b)W_q+b_2\right)
-\,\mathrm d\nu_G(i).
-\end{aligned}
+\nu_G=\frac{1}{n}\sum_{i=1}^{n}\delta_i
+```
+
+```math
+z_\theta(G,b)=\int\tanh\left(U_\theta(i,G)+q(b)W_q+b_2\right)\,\mathrm{d}\nu_G(i)
 ```
 
 The mean is a finite quadrature with equal node weights; it is not integration over the physical surface area or a proof of a limiting continuous operator. Because the budget term is inside tanh, different queries can produce different latent graph fields even for the same input. This is more expressive than using only a fixed pooled embedding, although the budget dependence is still limited by the two query features and shared 16-dimensional latent basis.
@@ -168,13 +180,11 @@ The mean is a finite quadrature with equal node weights; it is not integration o
 A useful local sensitivity expression (for a fixed graph and model) follows directly from the kernel:
 
 ```math
-\begin{aligned}
-\frac{\mathrm dq}{\mathrm db}&=[1/b,\ 1],\\
-\frac{\partial z_\theta}{\partial b}
-&=\frac1n\sum_{i=1}^n
-\left[(1-V_i(b)^{\odot2})\odot
-\left(\frac{\mathrm dq}{\mathrm db}W_q\right)\right].
-\end{aligned}
+\frac{\mathrm{d}q}{\mathrm{d}b}=[1/b,\ 1]
+```
+
+```math
+\frac{\partial z_\theta}{\partial b}=\frac{1}{n}\sum_{i=1}^{n}\left[(1-V_i(b)^{\odot 2})\odot\left(\frac{\mathrm{d}q}{\mathrm{d}b}W_q\right)\right]
 ```
 
 This derivative is a mathematical consequence of the implementation, not a measured sensitivity experiment. A continuous prediction in b does not ensure monotonicity, physical feasibility, or calibrated response beyond observed budgets. Even true measured runtime and arm outcomes can vary with execution protocol.
