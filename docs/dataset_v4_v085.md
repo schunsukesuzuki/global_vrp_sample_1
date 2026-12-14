@@ -63,3 +63,5 @@ Replace placeholders; quote rationale if it contains spaces. Freeze rechecks inp
 ## Completed local execution and independent archive audit
 
 69 tests passed in 0.36 s. Review selected 199 external train and 49 external evaluation cases (194/48 groups). All 248 verified; frozen Dataset v4 file SHA256 `3d10871a571bbeb3926a1749dd6844e07e4d2e8255eb40ab2015e030b8873dca`. See [audit](../logs/v0.8.5.md) and [aggregate manifest](../dataset_v4_manifest_v085.json). Do not rerun freeze on the existing file. A.2c native qualification/sweep pending. Qualification does not establish native compatibility.
+
+A.2c implementation is available in [native sweep protocol](ortec_sweep_v085.md). Local qualification is required before measurement.
