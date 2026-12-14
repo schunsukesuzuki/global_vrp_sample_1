@@ -1,6 +1,6 @@
 # v0.8.5 Stage A.2b — derived task adapter and reviewed Dataset v4 freeze
 
-Status: implementation; local review, qualification and human freeze pending. Existing v1/v3 and the reviewed A.2a inventory are pinned by file SHA256. The old source audit is reconstructed and compared to the digest recorded in frozen v3. Historical geographic Fleet-v2 validation, graph encoder, native rankers, measurements and folds remain unchanged.
+Status: completed; local review, qualification and human freeze audited. Existing v1/v3 and the reviewed A.2a inventory are pinned by file SHA256. The old source audit is reconstructed and compared to the digest recorded in frozen v3. Historical geographic Fleet-v2 validation, graph encoder, native rankers, measurements and folds remain unchanged.
 
 ## Derived task, not the original ORTEC benchmark
 
@@ -59,3 +59,7 @@ Use subcommand freeze, the same five source inputs, the review path and expected
 ```
 
 Replace placeholders; quote rationale if it contains spaces. Freeze rechecks input/implementation digests, proposal and every saved route hash, and independently replays all routes again. Exclusive creation of frozen_dataset_v4.json beside v3, no overwrite. No automatic freeze from review or qualification. The native ranker has not been qualified on this planar schema; A.2c must implement and verify that integration before any matched four-arm/four-budget sweep. A.2d matched weighted-Huber controls and scaling remain prospective. CC BY-NC 4.0 data: noncommercial local research only.
+
+## Completed local execution and independent archive audit
+
+69 tests passed in 0.36 s. Review selected 199 external train and 49 external evaluation cases (194/48 groups). All 248 verified; frozen Dataset v4 file SHA256 `3d10871a571bbeb3926a1749dd6844e07e4d2e8255eb40ab2015e030b8873dca`. See [audit](../logs/v0.8.5.md) and [aggregate manifest](../dataset_v4_manifest_v085.json). Do not rerun freeze on the existing file. A.2c native qualification/sweep pending. Qualification does not establish native compatibility.
