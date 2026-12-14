@@ -68,3 +68,5 @@ v0.8.5 Stage A complete: fit improvement but primary held MAE hypothesis not sup
 Revised v085 order: A.1 loss/FiLM and fit-internal checkpoint selection complete; A.2 independent external data expansion and matched random/graph-free weighted-Huber controls, then B uncertainty, C calibration, D decision replay.
 
 A.2a external inventory completed: 51 tests, 250 parsed / 249 review candidates / 243 provisional screened groups; A.2b adapter/semantic review, cross-source linkage, independent route verification and freeze, A.2c measured sweep, A.2d matched controls/scaling pending. [Protocol](docs/external_dataset_v085.md).
+
+A.2b implementation complete: planar adapter, pre-outcome dependence review, OR qualification and explicit replay-checked freeze. Next: local regression and review JSON, then reviewed qualification and human-approved freeze. [Protocol](docs/dataset_v4_v085.md).
