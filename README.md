@@ -175,3 +175,5 @@ Stage A.2 [external data expansion](docs/external_dataset_v085.md): A.2a complet
 Stage A.2b [Dataset v4 review and qualification](docs/dataset_v4_v085.md) implementation and local validation complete. Separate planar finite-fleet derived task, conservative dependence screening, nested group roles, independent route replay and explicit freeze. Dataset v4 admitted; matched response measurements pending.
 
 Stage A.2b completed: 69 tests, 248/248 OR qualifications verified and Dataset v4 frozen (506 total cases, 382 train / 373 screened groups). [Aggregate audit](dataset_v4_manifest_v085.json). A.2c native planar ranker qualification and matched sweep next; A.2d retraining pending.
+
+Stage A.2c [native qualification and matched response sweep](docs/ortec_sweep_v085.md) implementation complete; 15 new synthetic regression cases, local execution pending. Preserve frozen rankers and v4 roles; qualify before generating 3,968 new observations.

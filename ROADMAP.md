@@ -72,3 +72,5 @@ A.2a external inventory completed: 51 tests, 250 parsed / 249 review candidates 
 A.2b implementation complete: planar adapter, pre-outcome dependence review, OR qualification and explicit replay-checked freeze. Next: local regression and review JSON, then reviewed qualification and human-approved freeze. [Protocol](docs/dataset_v4_v085.md).
 
 A.2b completed and frozen archive audited: 248 external cases, 199 train/194 groups and 49 evaluation/48 groups; combined 382 train/373 groups. A.2c native planar ranker qualification and matched 3,968 observations next; A.2d matched controls thereafter.
+
+A.2c implementation complete. Next gate: 84 selected regression tests, 248 input checks and 12 native smoke observations; reviewed qualification required before full sweep. [Protocol](docs/ortec_sweep_v085.md).

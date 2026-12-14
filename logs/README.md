@@ -59,3 +59,5 @@ Stage A.2a complete: 51 tests, ORTEC 250 parsed, 80,117 customers, 1 reserved du
 Stage A.2b implementation complete: review, qualification, explicit freeze, 18 synthetic regressions defined; local execution pending. [Dataset v4 protocol](../docs/dataset_v4_v085.md).
 
 Stage A.2b completed: 69 tests, 248/248 qualifications, Dataset v4 freeze audited. [Aggregate manifest](../dataset_v4_manifest_v085.json). A.2c native matched sweep pending.
+
+A.2c implementation complete; 15 new synthetic regressions, native qualification and 3,968 response observations pending. [Protocol](../docs/ortec_sweep_v085.md).
