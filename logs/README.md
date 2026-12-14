@@ -55,3 +55,5 @@ Stage A.1 complete: 41 tests; selected weighted-Huber U improves old/new MAE vs 
 Stage A.2a complete: 51 tests, ORTEC 250 parsed, 80,117 customers, 1 reserved duplicate excluded, 249 candidates / 243 screened groups (provisional). [Aggregate audit](../external_inventory_manifest_v085.json). A.2b adapter and freeze pending.
 
 [v0.8.5 neural operator — mathematical and implementation guide](../docs/neural_operator_v085_explained.md).
+
+Stage A.2b implementation complete: review, qualification, explicit freeze, 18 synthetic regressions defined; local execution pending. [Dataset v4 protocol](../docs/dataset_v4_v085.md).
