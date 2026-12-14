@@ -70,3 +70,5 @@ Revised v085 order: A.1 loss/FiLM and fit-internal checkpoint selection complete
 A.2a external inventory completed: 51 tests, 250 parsed / 249 review candidates / 243 provisional screened groups; A.2b adapter/semantic review, cross-source linkage, independent route verification and freeze, A.2c measured sweep, A.2d matched controls/scaling pending. [Protocol](docs/external_dataset_v085.md).
 
 A.2b implementation complete: planar adapter, pre-outcome dependence review, OR qualification and explicit replay-checked freeze. Next: local regression and review JSON, then reviewed qualification and human-approved freeze. [Protocol](docs/dataset_v4_v085.md).
+
+A.2b completed and frozen archive audited: 248 external cases, 199 train/194 groups and 49 evaluation/48 groups; combined 382 train/373 groups. A.2c native planar ranker qualification and matched 3,968 observations next; A.2d matched controls thereafter.

@@ -1,0 +1,151 @@
+{
+  "version": "0.8.5",
+  "stage": "A.2b",
+  "status": "FROZEN_EXPLORATORY_AUDITED",
+  "date_jst": "2026-12-14",
+  "implementation_commit": "2a7fff5366303b3a9b58fc1ad9d2bb87c17f6f14",
+  "task": "ortec-fixed-header-fleet-partial-coverage-v1",
+  "hashes": {
+    "frozen_v4_file": "3d10871a571bbeb3926a1749dd6844e07e4d2e8255eb40ab2015e030b8873dca",
+    "frozen_v4_self": "d6c9522dfc7268a0e8323da9b8af35ab42fac8fd4af0dd13f9fe792f41f8e98c",
+    "review": "7a22b2bc74b0ff0bfffe01a53c5a8def7a2b219adaa17ebed3a70fc4340bf475",
+    "proposal": "7f84284a6b533877dcca8005818d692996e676098c87dd846d5d78faf2c101f0",
+    "inventory": "a41c9563318dbe0af0b0279f31fe23ed7f944eea3d34d97c2289c24f57027ece",
+    "v3": "d53ec1a7d323f9fb81caf0a66e21aa2ee8608699eef2f48e422c144625a97d87",
+    "v1": "1fe9b880c31ff7ba68eb1c98bb3cb8ce12637d04253a97719af8b090fb49d269",
+    "old_audit_canonical": "a395ee34e9bd01424aee2c49e939f574233826442b9180467bd030864d1ba848"
+  },
+  "frozen_bytes": 827638,
+  "reported_tests": {
+    "passed": 69,
+    "seconds": 0.36
+  },
+  "cohort": {
+    "total_cases": 506,
+    "train_cases": 382,
+    "train_screened_groups": 373,
+    "external_train": 199,
+    "external_train_groups": 194,
+    "external_evaluation": 49,
+    "external_evaluation_groups": 48,
+    "old_v3_new_evaluation": 27,
+    "quarantined": 1,
+    "semantic_alias": 1
+  },
+  "folds": {
+    "columns": [
+      "baseline_cases",
+      "baseline_groups",
+      "half_cases",
+      "half_groups",
+      "all_cases",
+      "all_groups"
+    ],
+    "rows": [
+      [
+        153,
+        152,
+        252,
+        249,
+        352,
+        346
+      ],
+      [
+        153,
+        151,
+        254,
+        248,
+        352,
+        345
+      ],
+      [
+        152,
+        151,
+        251,
+        248,
+        351,
+        345
+      ],
+      [
+        152,
+        151,
+        249,
+        248,
+        351,
+        345
+      ],
+      [
+        153,
+        150,
+        252,
+        247,
+        352,
+        344
+      ]
+    ]
+  },
+  "qualification": {
+    "verified": 248,
+    "train": {
+      "customers": 62484,
+      "served": 61056,
+      "unserved": 1428,
+      "all_served": 136,
+      "used_vehicles": 3906,
+      "available_vehicles": 4529,
+      "travel_seconds": 67187584,
+      "algorithm_seconds": 247.6989312801743
+    },
+    "evaluation": {
+      "customers": 16866,
+      "served": 16597,
+      "unserved": 269,
+      "all_served": 30,
+      "used_vehicles": 1044,
+      "available_vehicles": 1150,
+      "travel_seconds": 17944615,
+      "algorithm_seconds": 71.66764615784632
+    },
+    "total": {
+      "customers": 79350,
+      "served": 77653,
+      "unserved": 1697,
+      "all_served": 166,
+      "used_vehicles": 4950,
+      "available_vehicles": 5679,
+      "travel_seconds": 85132199,
+      "algorithm_seconds": 319.3665774380206,
+      "insertion_trials": 117207283,
+      "attempts": 1979,
+      "time_limit_reached": 3
+    }
+  },
+  "screening": {
+    "aligned_matrix_exact_pairs": 7,
+    "matrix_quantile_near_pairs": 1,
+    "cross_source_links": 0,
+    "unassessable_old_cases": 1,
+    "external_eligible_groups": 242
+  },
+  "audit": {
+    "archive_files": 745,
+    "manifest_self_digest": "PASS",
+    "review_plan_and_source_exact": "PASS",
+    "proposal_evidence_exact": "PASS",
+    "old_input_hashes_and_audit_digest": "PASS",
+    "inventory_row_fields": "250/250",
+    "connected_components_and_roles": "PASS",
+    "original_folds_and_nested_sets": "15/15",
+    "solution_score_hashes_and_result_records": "248/248",
+    "served_unserved_partition_and_vehicle_ids": "248/248",
+    "objective_vector_consistency": "248/248"
+  },
+  "limitations": [
+    "Source-array route replay performed by local freeze; raw matrices and windows absent from audit archives, not independently replayed here.",
+    "Matrix dependence screening not proof of independent customers.",
+    "Qualification outcome summaries exposed; not blind evaluation.",
+    "Derived finite-fleet partial-coverage task, not original ORTEC all-served benchmark.",
+    "Insertion trials are not matched replay evaluations. No native ranker qualification, response sweep or new operator fit yet.",
+    "No raw source, per-case routes or frozen local manifest redistributed."
+  ]
+}

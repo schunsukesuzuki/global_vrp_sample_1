@@ -57,3 +57,5 @@ Stage A.2a complete: 51 tests, ORTEC 250 parsed, 80,117 customers, 1 reserved du
 [v0.8.5 neural operator — mathematical and implementation guide](../docs/neural_operator_v085_explained.md).
 
 Stage A.2b implementation complete: review, qualification, explicit freeze, 18 synthetic regressions defined; local execution pending. [Dataset v4 protocol](../docs/dataset_v4_v085.md).
+
+Stage A.2b completed: 69 tests, 248/248 qualifications, Dataset v4 freeze audited. [Aggregate manifest](../dataset_v4_manifest_v085.json). A.2c native matched sweep pending.
