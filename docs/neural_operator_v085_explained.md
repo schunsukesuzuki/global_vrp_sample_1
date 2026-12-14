@@ -5,7 +5,7 @@ Technical explanation of the implemented Stage A and Stage A.1 models, prepared 
 - [Stage A protocol](regime_residual_v085.md) · [Stage A.1 protocol](loss_film_v085.md) · [Versioned evidence](../logs/v0.8.5.md) · [Aggregate experiment manifest](../loss_film_manifest_v085.json)
 - [Operator kernel](../app/graph_neural_operator_v083.py) · [Graph construction](../app/graph_encoder_v081.py) · [Residual model](../app/regime_residual_v085.py) · [Loss and FiLM experiment](../app/loss_film_v085.py)
 
-Equations use GitHub-rendered LaTeX in fenced `math` blocks (without dollar-sign delimiters). The literal implementation feature list remains a `text` block. In the formulas, ⊙ denotes elementwise multiplication, ⊘ denotes elementwise division, and elementwise powers are marked with ⊙ in the exponent.
+Equations use single-line LaTeX in separate fenced `math` blocks (without dollar-sign delimiters or multi-line alignment environments). The literal implementation feature list remains a `text` block. In the formulas, ⊙ denotes elementwise multiplication, ⊘ denotes elementwise division, and elementwise powers are marked with ⊙ in the exponent.
 
 ## 1. Research problem: learning solver response, not solving a route
 
@@ -14,20 +14,27 @@ The existing OR/neural-ranking portfolio produces independently verified candida
 Let G be a directed graph sampled from a routing instance, x its scalar problem descriptor, c its known problem regime, a the solver arm, and b the fraction of the maximum replay budget. The target is a vector-valued response function:
 
 ```math
-\begin{aligned}
-\mathcal F &: (G,x,c)\longmapsto [b\longmapsto Y(b)],\\
-b&\in[0.25,1.0],\qquad Y(b)\in\mathbb R^{4\times4}.
-\end{aligned}
+\mathcal{F}:(G,x,c)\longmapsto[b\longmapsto Y(b)]
 ```
 
 ```math
-Y_{a,b}=
-\begin{bmatrix}
-\dfrac{\text{unserved count}}{\text{number of visits}}\\[6pt]
-\dfrac{\text{used vehicle count}}{\text{number of vehicles}}\\[6pt]
-\log\left(1+\dfrac{\text{total travel seconds}}{\text{number of visits}}\right)\\[6pt]
-\log(1+\text{algorithm seconds})
-\end{bmatrix}
+b\in[0.25,1.0],\qquad Y(b)\in\mathbb{R}^{4\times4}
+```
+
+```math
+Y_{a,b,1}=\frac{\text{unserved count}}{\text{number of visits}}
+```
+
+```math
+Y_{a,b,2}=\frac{\text{used vehicle count}}{\text{number of vehicles}}
+```
+
+```math
+Y_{a,b,3}=\log\left(1+\frac{\text{total travel seconds}}{\text{number of visits}}\right)
+```
+
+```math
+Y_{a,b,4}=\log(1+\text{algorithm seconds})
 ```
 
 The budget is a route-evaluation cap, not seconds or FLOPs. The measured training levels are 25%, 50%, 75%, and 100% of the cap (1,000,000 replay evaluations per case at full arm budget in the frozen sweep). Each measured case supplies 4 arms × 4 levels = 16 response vectors, or 64 scalar observations. These observations share the same instance; they are not 64 independent training samples.
@@ -95,16 +102,11 @@ Capacity eligibility is a feature, not a complete feasibility certificate. Const
 Two fixed adjacency matrices are built from the directed sampled travel matrix T: outgoing nearest neighbors in T and incoming nearest neighbors in its transpose. Each row has at most K = 8 neighbors, excluding the self-edge. For selected neighbors, the weight is inversely related to travel time and row-normalized.
 
 ```math
-\begin{aligned}
-A_{\mathrm{out},ij}
-&=\frac{(1+T_{ij}/3600)^{-1}}
-{\sum_{k\in\mathcal N_{\mathrm{out}}(i)}(1+T_{ik}/3600)^{-1}},
-&&j\in\mathcal N_{\mathrm{out}}(i),\\[4pt]
-A_{\mathrm{in},ij}
-&=\frac{(1+T_{ji}/3600)^{-1}}
-{\sum_{k\in\mathcal N_{\mathrm{in}}(i)}(1+T_{ki}/3600)^{-1}},
-&&j\in\mathcal N_{\mathrm{in}}(i).
-\end{aligned}
+A_{\mathrm{out},ij}=\frac{(1+T_{ij}/3600)^{-1}}{\sum_{k\in\mathcal{N}_{\mathrm{out}}(i)}(1+T_{ik}/3600)^{-1}},\quad j\in\mathcal{N}_{\mathrm{out}}(i)
+```
+
+```math
+A_{\mathrm{in},ij}=\frac{(1+T_{ji}/3600)^{-1}}{\sum_{k\in\mathcal{N}_{\mathrm{in}}(i)}(1+T_{ki}/3600)^{-1}},\quad j\in\mathcal{N}_{\mathrm{in}}(i)
 ```
 
 ```math
@@ -112,12 +114,14 @@ A_{ij}=0\quad\text{outside the selected neighborhood}.
 ```
 
 ```math
-\begin{aligned}
-X_0&=(X_{\mathrm{raw}}-\mu_{\mathrm{node}})\oslash\sigma_{\mathrm{node}},\\
-X&=\operatorname{concat}(X_0,A_{\mathrm{out}}X_0,A_{\mathrm{in}}X_0)
-\in\mathbb R^{n\times36}.
-\end{aligned}
+X_{0,ij}=\frac{X_{\mathrm{raw},ij}-\mu_{\mathrm{node},j}}{\sigma_{\mathrm{node},j}}
 ```
+
+```math
+X=\left[X_0\;\middle|\;A_{\mathrm{out}}X_0\;\middle|\;A_{\mathrm{in}}X_0\right]\in\mathbb{R}^{n\times36}
+```
+
+Vertical separators inside square brackets denote horizontal column concatenation, not absolute values or conditioning. Each block has 12 columns, so X has 36 columns.
 
 The two directions are normalized independently, so A_in is not necessarily A_out transposed. A one-node graph has zero adjacency. Feature normalization is fitted only on the relevant training partition. Nodes within a graph are averaged in the normalization statistics; case weights are group-balanced (Section 6). Node and scalar scales have a floor of 0.1.
 
@@ -138,7 +142,7 @@ H=\tanh(XW_1+b_1)\in\mathbb{R}^{n\times12}
 ```
 
 ```math
-M=\operatorname{concat}(H,A_{\mathrm{out}}H,A_{\mathrm{in}}H)\in\mathbb{R}^{n\times36}
+M=\left[H\;\middle|\;A_{\mathrm{out}}H\;\middle|\;A_{\mathrm{in}}H\right]\in\mathbb{R}^{n\times36}
 ```
 
 ```math
@@ -205,27 +209,31 @@ log_mean_sample_travel_seconds, minimize_vehicles
 Let s be the fit-standardized scalar vector and c a five-component one-hot encoding of the known source problem type (CVRP, CVRPTW, VRP, VRPTW, TSP). The pooled scalar basis has 15 columns; the regime basis adds 15 columns (one-hot and two budget interactions).
 
 ```math
-\begin{aligned}
-\phi_P&=[1,s,\log b,b-0.625,\log(b)s_2,\log(b)s_3],\\
-\phi_Q&=[\phi_P,c,c\log b,c(b-0.625)].
-\end{aligned}
+\phi_P=[1,s,\log b,b-0.625,\log(b)s_2,\log(b)s_3]
 ```
 
 ```math
-\begin{aligned}
-Y^{\mathrm{std}}_{a,b,t}&=\frac{Y_{a,b,t}-\mu_{a,t}}{\sigma_{a,t}},\\
-Q_{a,b,t}&=\phi_Q^\top\beta_{a,t},\\
-r_{a,b,t}&=Y^{\mathrm{std}}_{a,b,t}-Q_{a,b,t}.
-\end{aligned}
+\phi_Q=[\phi_P,c,c\log b,c(b-0.625)]
 ```
 
 ```math
-\begin{aligned}
-\widehat Y^{\mathrm{std}}_{a,b,t}
-&=Q_{a,b,t}+\eta_{a,t}+z_\theta(G,b)^\top h_{a,t},\\
-\widehat Y_{a,b,t}
-&=\mu_{a,t}+\sigma_{a,t}\widehat Y^{\mathrm{std}}_{a,b,t}.
-\end{aligned}
+Y^{\mathrm{std}}_{a,b,t}=\frac{Y_{a,b,t}-\mu_{a,t}}{\sigma_{a,t}}
+```
+
+```math
+Q_{a,b,t}=\phi_Q^\top\beta_{a,t}
+```
+
+```math
+r_{a,b,t}=Y^{\mathrm{std}}_{a,b,t}-Q_{a,b,t}
+```
+
+```math
+\widehat{Y}^{\mathrm{std}}_{a,b,t}=Q_{a,b,t}+\eta_{a,t}+z_\theta(G,b)^\top h_{a,t}
+```
+
+```math
+\widehat{Y}_{a,b,t}=\mu_{a,t}+\sigma_{a,t}\widehat{Y}^{\mathrm{std}}_{a,b,t}
 ```
 
 Here b is the normalized search budget, s is the standardized scalar feature vector, and c is the regime one-hot vector. The subscripts s₂ and s₃ use Python's zero-based feature indices (`s[2]` and `s[3]`): log visits per vehicle and log capacity pressure, respectively. The symbol r denotes the standardized residual target.
@@ -246,12 +254,15 @@ Q-P measures the added regime basis; R-Q the addition of random graph features; 
 Group weighting prevents cases in a larger screened group from dominating the objective. With M groups and n_g cases in group g:
 
 ```math
-\begin{aligned}
-w_i&=\frac{1}{M\,n_{g(i)}},&\sum_i w_i&=1,\\
-\alpha_{\mathrm{unweighted}}&=[1,1,1,1],\\
-\alpha_{\mathrm{weighted}}&=\frac47[4,1,1,1],
-&\frac14\sum_{t=1}^4\alpha_t&=1.
-\end{aligned}
+w_i=\frac{1}{M n_{g(i)}},\qquad\sum_i w_i=1
+```
+
+```math
+\alpha_{\mathrm{unweighted}}=[1,1,1,1]
+```
+
+```math
+\alpha_{\mathrm{weighted}}=\frac47[4,1,1,1],\qquad\frac14\sum_{t=1}^4\alpha_t=1
 ```
 
 The normalized weight of unserved fraction is four times each auxiliary target's weight. Mean normalization keeps the aggregate weight scale comparable with the original MSE; it does not mean that realized gradient contributions are exactly in this ratio.
@@ -263,29 +274,38 @@ e=\eta+z_\theta^\top h-r.
 ```
 
 ```math
-\begin{aligned}
-\rho_{\mathrm{MSE}}(e)&=e^2,\\
-\rho_{\mathrm{Huber}}(e)&=
-\begin{cases}
-e^2,& |e|\le\delta,\\
-2\delta|e|-\delta^2,& |e|>\delta,
-\end{cases}\\
-\frac{\mathrm d\rho_{\mathrm{Huber}}}{\mathrm de}
-&=2\operatorname{clip}(e,-\delta,\delta).
-\end{aligned}
+\rho_{\mathrm{MSE}}(e)=e^2
 ```
 
 ```math
-\begin{aligned}
-\mathcal L
-&=\sum_i w_i\operatorname{mean}_{a,b,t}
-  [\alpha_t\rho(e_{i,a,b,t})]\\
-&\quad+0.01\left(\|W_1\|_F^2+\|W_2\|_F^2+\|W_q\|_F^2\right)\\
-&\quad+\frac{0.01}{16}\|h\|_F^2\\
-&\quad+\underbrace{0.01(\|\Gamma\|_F^2+\|\mathrm B_{\mathrm{FiLM}}\|_F^2)}
-_{\text{FiLM variants only}}.
-\end{aligned}
+\rho_{\mathrm{Huber}}(e)=e^2,\qquad |e|\leq\delta
 ```
+
+```math
+\rho_{\mathrm{Huber}}(e)=2\delta|e|-\delta^2,\qquad |e|>\delta
+```
+
+```math
+\frac{\mathrm{d}\rho_{\mathrm{Huber}}}{\mathrm{d}e}=2\mathrm{clip}(e,-\delta,\delta)
+```
+
+```math
+\mathcal{L}_{\mathrm{data}}=\sum_i w_i\,\mathrm{mean}_{a,b,t}[\alpha_t\rho(e_{i,a,b,t})]
+```
+
+```math
+\mathcal{L}_{\mathrm{reg}}=0.01\left(\|W_1\|_F^2+\|W_2\|_F^2+\|W_q\|_F^2\right)+\frac{0.01}{16}\|h\|_F^2
+```
+
+```math
+\mathcal{L}_{\mathrm{FiLM}}=0.01\left(\|\Gamma\|_F^2+\|\mathrm{B}_{\mathrm{FiLM}}\|_F^2\right)
+```
+
+```math
+\mathcal{L}=\mathcal{L}_{\mathrm{data}}+\mathcal{L}_{\mathrm{reg}}+\mathcal{L}_{\mathrm{FiLM}}
+```
+
+The FiLM regularization term is zero for non-FiLM variants.
 
 The baseline Q stays unweighted ridge in every Stage A.1 arm. Only the residual kernel and readout objective change. Bias terms are not penalized. Huber is quadratic near zero and bounds the derivative for large standardized errors; it is not a guarantee that high-risk instances should be ignored or that they are outliers. The primary evaluation uses clipped/rounded unserved MAE, whereas the training loss acts on unrounded standardized residuals.
 
@@ -294,14 +314,15 @@ The baseline Q stays unweighted ridge in every Stage A.1 arm. Only the residual 
 The implementation uses analytic chain-rule derivatives rather than automatic differentiation. For an individual case, let B be the number of training query levels and E the array of residual prediction errors (4 × B × 4).
 
 ```math
-\begin{aligned}
-D_{a,b,t}&=\frac{w_i\alpha_t\rho'(E_{a,b,t})}{16B},\\
-\frac{\partial\mathcal L}{\partial z_b}
-&=\sum_{a,t}D_{a,b,t}\,h_{a,:,t},\\
-\frac{\partial\mathcal L}{\partial u^{\mathrm{pre}}_{j,b}}
-&=\frac{1}{n}(1-V_j(b)^{\odot2})\odot
-\frac{\partial\mathcal L}{\partial z_b}.
-\end{aligned}
+D_{a,b,t}=\frac{w_i\alpha_t\rho'(E_{a,b,t})}{16B}
+```
+
+```math
+\frac{\partial\mathcal{L}}{\partial z_b}=\sum_{a,t}D_{a,b,t}h_{a,:,t}
+```
+
+```math
+\frac{\partial\mathcal{L}}{\partial u^{\mathrm{pre}}_{j,b}}=\frac1n(1-V_j(b)^{\odot 2})\odot\frac{\partial\mathcal{L}}{\partial z_b}
 ```
 
 Gradients flow through the second kernel and both adjacency multiplications; their transposes appear in the backward pass. Regularization gradients are added explicitly. Kernel matrices use seeded Gaussian initialization scaled by inverse square root of fan-in; biases start at zero. All variants start from the same field and ordinary ridge auxiliary head. Adam uses learning rate 0.005, beta1 = 0.9, beta2 = 0.999, epsilon = 1e-8, and a maximum of 400 updates. Seed = 42 + outer fold index. Each iteration is full-batch over the fit cases; no external labels enter the gradient.
@@ -310,23 +331,28 @@ Gradients flow through the second kernel and both adjacency multiplications; the
 
 At a checkpoint, fix the graph kernel, stack the 17-column design A = [1,z] over cases and training query levels, and refit each of the 16 arm/target outputs separately. Flattened weights repeat w_i/B per query. For output t, D is diagonal with zero at the intercept and one elsewhere.
 
+**Weighted MSE.**
+
 ```math
-\begin{aligned}
-&\text{Weighted MSE:}\\
-h_{\mathrm{new}}&=\left(A^\top WA+\frac{0.01}{\alpha_t}D\right)^{-1}A^\top Wr.
-\end{aligned}
+h_{\mathrm{new}}=\left(A^\top WA+\frac{0.01}{\alpha_t}D\right)^{-1}A^\top Wr
+```
+
+**Huber IRLS.**
+
+```math
+e_j=A_jh_{\mathrm{old}}-r_j
 ```
 
 ```math
-\begin{aligned}
-&\text{Huber IRLS:}\\
-e_j&=A_jh_{\mathrm{old}}-r_j,\\
-\omega_j&=\min\left(1,\frac{\delta}{\max(|e_j|,10^{-12})}\right),\\
-(W_{\mathrm{robust}})_{jj}&=W_{jj}\omega_j,\\
-h_{\mathrm{new}}&=\operatorname{solve}\left(
- A^\top W_{\mathrm{robust}}A+\frac{0.01}{\alpha_t}D,\
- A^\top W_{\mathrm{robust}}r\right).
-\end{aligned}
+\omega_j=\min\left(1,\frac{\delta}{\max(|e_j|,10^{-12})}\right)
+```
+
+```math
+(W_{\mathrm{robust}})_{jj}=W_{jj}\omega_j
+```
+
+```math
+\left(A^\top W_{\mathrm{robust}}A+\frac{0.01}{\alpha_t}D\right)h_{\mathrm{new}}=A^\top W_{\mathrm{robust}}r
 ```
 
 The notation h includes the intercept for this readout. The actual code calls a linear solver instead of explicitly forming the inverse. IRLS starts at ordinary ridge and stops at maximum coefficient change < 1e-9 or after 50 iterations. Exact convergence is not asserted for every fit. The weighting changes the effective slope penalty as well as the data loss, as required by the common regularized objective. The final readout refit and auxiliary head optimization are distinct; the logged auxiliary loss need not equal the final checkpoint objective.
@@ -336,14 +362,23 @@ The notation h includes the intercept for this readout. The actual code calls a 
 The optional Feature-wise Linear Modulation uses the known problem category to modulate U before adding the budget query:
 
 ```math
-\begin{aligned}
-\Gamma,\ \mathrm B_{\mathrm{FiLM}}&\in\mathbb R^{5\times16},\\
-\gamma(c)&=\mathbf1+c\Gamma,\\
-\beta(c)&=c\,\mathrm B_{\mathrm{FiLM}},\\
-V_i(b,c)&=\tanh\!\left(\gamma(c)\odot U_i+
-\beta(c)+q(b)W_q+b_2\right),\\
-z_\theta(G,b,c)&=\frac1n\sum_{i=1}^n V_i(b,c).
-\end{aligned}
+\Gamma,\ \mathrm{B}_{\mathrm{FiLM}}\in\mathbb{R}^{5\times16}
+```
+
+```math
+\gamma(c)=\mathbf{1}+c\Gamma
+```
+
+```math
+\beta(c)=c\,\mathrm{B}_{\mathrm{FiLM}}
+```
+
+```math
+V_i(b,c)=\tanh\left(\gamma(c)\odot U_i+\beta(c)+q(b)W_q+b_2\right)
+```
+
+```math
+z_\theta(G,b,c)=\frac1n\sum_{i=1}^nV_i(b,c)
 ```
 
 The notation B_FiLM denotes the original `Beta` modulation matrix (`film_beta` in code), distinct from the scalar-baseline coefficients. Both modulation matrices are initialized to zero, so the starting field matches the non-FiLM kernel. This adds 160 parameters (1,500 total joint kernel/head parameters). The shared network can specialize by problem regime while preserving parameter sharing. It does not infer the problem class; c is input metadata. At current sample size the empirical FiLM results are mixed, so there is no established advantage from this extra capacity.
@@ -378,16 +413,19 @@ Full mode trains/evaluates all four levels; held-75% mode trains on 25/50/100% a
 The primary group-balanced normalized unserved MAE, calculated per case then averaged by group, is:
 
 ```math
-\begin{aligned}
-\widehat N_{i,a,b}
-&=\operatorname{rint}\left(\operatorname{clip}(\widehat Y_{i,a,b,\mathrm{unserved}},0,1)N_i\right),\\
-N^{\mathrm{true}}_{i,a,b}
-&=\operatorname{rint}(Y_{i,a,b,\mathrm{unserved}}N_i),\\
-\mathrm{MAE}_i
-&=\operatorname{mean}_{a,b}\frac{|\widehat N_{i,a,b}-N^{\mathrm{true}}_{i,a,b}|}{N_i},\\
-\mathrm{MAE}_{\mathrm{group}}
-&=\frac1M\sum_g\operatorname{mean}_{i\in g}\mathrm{MAE}_i.
-\end{aligned}
+\widehat{N}_{i,a,b}=\mathrm{rint}\left(\mathrm{clip}(\widehat{Y}_{i,a,b,\mathrm{unserved}},0,1)N_i\right)
+```
+
+```math
+N^{\mathrm{true}}_{i,a,b}=\mathrm{rint}(Y_{i,a,b,\mathrm{unserved}}N_i)
+```
+
+```math
+\mathrm{MAE}_i=\mathrm{mean}_{a,b}\frac{|\widehat{N}_{i,a,b}-N^{\mathrm{true}}_{i,a,b}|}{N_i}
+```
+
+```math
+\mathrm{MAE}_{\mathrm{group}}=\frac1M\sum_g\mathrm{mean}_{i\in g}\mathrm{MAE}_i
 ```
 
 Here N_i is the number of visits in case i; the count formulas index only the unserved target. The four-target standardized MSE and raw transformed-target MAE are distinct diagnostics. Runtime is log transformed, so its error is not seconds. There is no monotonicity or feasibility projection on the full four-target output; the unserved count is clipped and rounded for the primary metric.
@@ -436,11 +474,15 @@ Source: [operator_scaling_v084.py](../app/operator_scaling_v084.py), `spectrum`.
 For a fixed query, center the case-by-latent matrix Z across cases and compute singular values s_j. Participation Ratio (PR) is an effective dimensionality statistic:
 
 ```math
-\begin{aligned}
-\lambda_j&=s_j^2,\\
-\mathrm{PR}&=\frac{(\sum_j\lambda_j)^2}{\sum_j\lambda_j^2},\\
-\mathrm{PC1}_{\mathrm{fraction}}&=\frac{\max_j\lambda_j}{\sum_j\lambda_j}.
-\end{aligned}
+\lambda_j=s_j^2
+```
+
+```math
+\mathrm{PR}=\frac{(\sum_j\lambda_j)^2}{\sum_j\lambda_j^2}
+```
+
+```math
+\mathrm{PC1}_{\mathrm{fraction}}=\frac{\max_j\lambda_j}{\sum_j\lambda_j}
 ```
 
 Zero total variance is reported as PR = PC1_fraction = 0. Latent spectra use centered raw latent coordinates; standardized target/residual spectra are differently scaled and should not be directly equated. Full selected U has mean PR 1.940063 fit, 1.663611 old and 2.182580 new, versus R 1.864104, 2.308979 and 2.072465. A 16-dimensional output need not have 16 effective degrees of freedom. U's old PR is lower than R's even while its MAE is lower, so increasing PR alone is not the objective.
@@ -470,12 +512,19 @@ For example, comparing four arms at their full standalone caps permits 4,000,000
 **Hierarchical optimization.** The existing lower-level solver uses Objective B: lexicographically minimize unserved visits, vehicle count when required by the source, and travel time. The operator predicts four outcomes (including algorithm runtime), but this is multi-output response learning, not an implemented four-objective Pareto optimizer. Weighted Huber coefficients prioritize prediction errors and are not business utility weights. The intended upper-level selector uses the response distributions to allocate search resources and then compares feasible, independently verified candidates.
 
 ```math
-\begin{aligned}
-B_{\max}&=1{,}000{,}000,\\
-b_a&=\frac{\text{allocated evaluations for arm }a}{B_{\max}},\\
-\sum_a B_{\max}b_a&\le B_{\mathrm{eval}},\\
-b_a&\in\{0.25,0.50,0.75,1.00\}\quad\text{(measured grid)}.
-\end{aligned}
+B_{\max}=1{,}000{,}000
+```
+
+```math
+b_a=\frac{\text{allocated evaluations for arm }a}{B_{\max}}
+```
+
+```math
+\sum_a B_{\max}b_a\leq B_{\mathrm{eval}}
+```
+
+```math
+b_a\in\{0.25,0.50,0.75,1.00\}\quad\text{(measured grid)}
 ```
 
 ```math
@@ -487,16 +536,15 @@ Here B_eval is the total allowed replay evaluations and B_max is the current ful
 **Prospective cloud-cost extension (not implemented).** For dedicated, independently billed resources, a possible per-arm cost model is:
 
 ```math
-\begin{aligned}
-C_a(b_a)
-&=p_{\mathrm{CPU}}T_{\mathrm{CPU},a}(b_a)
-+p_{\mathrm{GPU}}T_{\mathrm{GPU},a}(b_a)\\
-&\quad+C_{\mathrm{IO},a}(b_a)+C_{\mathrm{other},a}(b_a),\\
-C_{\mathrm{total}}
-&=C_{\mathrm{setup}}+C_{\mathrm{selector}}+C_{\mathrm{verify}}
-+\sum_a C_a(b_a),\\
-C_{\mathrm{total}}&\le B_{\mathrm{cost}}.
-\end{aligned}
+C_a(b_a)=p_{\mathrm{CPU}}T_{\mathrm{CPU},a}(b_a)+p_{\mathrm{GPU}}T_{\mathrm{GPU},a}(b_a)+C_{\mathrm{IO},a}(b_a)+C_{\mathrm{other},a}(b_a)
+```
+
+```math
+C_{\mathrm{total}}=C_{\mathrm{setup}}+C_{\mathrm{selector}}+C_{\mathrm{verify}}+\sum_a C_a(b_a)
+```
+
+```math
+C_{\mathrm{total}}\leq B_{\mathrm{cost}}
 ```
 
 Here prices and resource times must use compatible billing units. On shared or concurrently billed instances the actual billing intervals and allocation of shared overhead must be modeled to avoid double counting; end-to-end latency is not necessarily the sum of arm runtimes. The current log-runtime target is measured algorithm time, not separate billable CPU/GPU time or a cloud-price estimate. Extending the model requires resource telemetry, hardware and concurrency metadata, actual billed instance prices, and cost calibration.
@@ -504,12 +552,7 @@ Here prices and resource times must use compatible billing units. On shared or c
 For a fixed problem, a prospective marginal return on additional compute for the primary target is:
 
 ```math
-m_a(b)=
--\frac{
-\dfrac{\mathrm d}{\mathrm db}\mathbb E[\mathrm{unserved\_fraction}_a(b)]
-}{
-\dfrac{\mathrm d C_a(b)}{\mathrm db}
-}.
+m_a(b)=-\frac{\frac{\mathrm{d}}{\mathrm{d}b}\mathbb{E}[\mathrm{unserved\_fraction}_a(b)]}{\frac{\mathrm{d}C_a(b)}{\mathrm{d}b}}
 ```
 
 This represents expected reduction in unserved fraction per incremental monetary unit where the cost derivative is positive and both response and cost derivatives are reliable. Finite differences on measured budget levels may be preferable; neither monotonicity nor derivative accuracy is currently established. Per-arm marginal returns alone do not solve the portfolio problem because joint response uncertainty and the best-of-portfolio selection rule matter.
