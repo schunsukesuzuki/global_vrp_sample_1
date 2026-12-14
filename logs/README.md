@@ -52,6 +52,6 @@ Retrospective technical explanations, mathematical formulations, experiment prot
 
 Stage A.1 complete: 41 tests; selected weighted-Huber U improves old/new MAE vs original random R in both modes; mixed FiLM and fixed400 effects; audited. A.2 external expansion pending.
 
-Stage A.2a: ORTEC pinned inventory implementation; local audit, adapter, freeze and sweep pending.
+Stage A.2a complete: 51 tests, ORTEC 250 parsed, 80,117 customers, 1 reserved duplicate excluded, 249 candidates / 243 screened groups (provisional). [Aggregate audit](../external_inventory_manifest_v085.json). A.2b adapter and freeze pending.
 
 [v0.8.5 neural operator — mathematical and implementation guide](../docs/neural_operator_v085_explained.md).

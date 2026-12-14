@@ -1,6 +1,6 @@
 # v0.8.5 Stage A.2 — External measured dataset expansion
 
-## A.2a — pinned external inventory (implemented, local execution pending)
+## A.2a — pinned external inventory (completed, reviewed inventory only)
 
 Source: [ORTEC EURO meets NeurIPS 2022 quickstart](https://github.com/ortec/euro-neurips-vrp-2022-quickstart/tree/77a1a24e6b30baf3aab8931c020302c3975ca77e), revision `77a1a24e6b30baf3aab8931c020302c3975ca77e`. [Competition description](https://ortec.github.io/euro-neurips-vrp-2022/), [official validation code](https://github.com/ortec/euro-neurips-vrp-2022-quickstart/blob/77a1a24e6b30baf3aab8931c020302c3975ca77e/tools.py), [data license](https://github.com/ortec/euro-neurips-vrp-2022-quickstart/blob/77a1a24e6b30baf3aab8931c020302c3975ca77e/instances/LICENSE). Data CC BY-NC 4.0; code MIT separately. Use only for permitted noncommercial research; keep source data and derived case/route/model artifacts local. Public 250 instance files (139,425,387 bytes); reserved 100 final, 10 qualification and 1 test file entry (may overlap). The metadata manifest pins every instance blob and license by Git blob SHA-1 and size. No reserved file content, solutions, or configs are read by this audit.
 
@@ -26,7 +26,7 @@ docker compose run --rm api python -m app.ortec_inventory_v085 \
   --output artifacts/external_inventory_v085/run01.json
 ```
 
-Clone only if destination absent; if already present verify revision and file pins rather than overwrite. Output must not exist. Inspect counts and blocked records, upload only the local audit report ZIP for review. No source data to commit. 10 new test cases defined; not executed here.
+Clone only if destination absent; if already present verify revision and file pins rather than overwrite. Output must not exist. Inspect counts and blocked records, upload only the local audit report ZIP for review. No source data to commit. Local regression completed: 51 passed in 0.31 s. All 250 parsed; 1 reserved test blob match excluded, 249 review candidates / 243 provisional screened groups. See [audit log](../logs/v0.8.5.md) and [aggregate manifest](../external_inventory_manifest_v085.json). No new cohort admitted; A.2b is the next gate.
 
 ## Subsequent gates (prospective)
 
