@@ -371,6 +371,50 @@ Stage A.2a inventory implementation already exists ([external-data protocol](ext
 
 The longer-term integration is to use the operator's response predictions as conditional inputs to uncertainty modeling (Stage B), calibrated intervals/scenarios (Stage C), and verified budget-allocation replay (Stage D). The older Bayesian selector should not be assumed to be an already calibrated uncertainty model for the new robust residual operator. Uncertainty in the learned representation, measurement noise and distribution shift must be distinguished. All actual route plans remain subject to independent constraint replay.
 
+### Economic rationale: portfolio selection under a compute budget
+
+The portfolio is deliberately designed to compare heterogeneous optimization algorithms and recommend the best independently verified candidate, rather than assume a single solver is optimal for every routing instance. In a production environment, running every arm to its maximum budget for every planning request can be economically inefficient: cloud instance charges, resource occupancy and decision latency are costs of obtaining a recommendation. The upper-level decision is therefore how much computation to allocate to each solver, while the lower-level decision is how to allocate vehicles and construct routes under hard logistics constraints.
+
+**Current experimental budget.** A replay evaluation is one candidate-route replay after capacity pruning (see [neural search contract](neural_search.md)). Ranking, feature extraction, capacity-rejected checks and independent final verification are not counted as replay evaluations. The frozen maximum per arm is 1,000,000; the measured fractions 0.25, 0.50, 0.75 and 1.00 correspond to 250,000, 500,000, 750,000 and 1,000,000 evaluations. This cap is a reproducible search-work proxy, not a measure of FLOPs, elapsed time, CPU/GPU utilization or monetary expenditure. Equal caps need not produce equal actual work or cost.
+
+For example, comparing four arms at their full standalone caps permits 4,000,000 evaluations in total. A shared cap of 1,000,000 permits either uniform allocation (250,000 each) or an illustrative adaptive allocation (250,000 / 0 / 250,000 / 500,000). Both shared allocations have the same nominal cap; the latter does not by itself demonstrate better solutions or lower instance charges. Relative to running all four at full cap, the shared cap is 75% smaller, not necessarily 75% cheaper. Zero allocation means an arm is skipped, not that the current operator predicts its response at b = 0; the implemented query domain is [0.25, 1.0].
+
+**Hierarchical optimization.** The existing lower-level solver uses Objective B: lexicographically minimize unserved visits, vehicle count when required by the source, and travel time. The operator predicts four outcomes (including algorithm runtime), but this is multi-output response learning, not an implemented four-objective Pareto optimizer. Weighted Huber coefficients prioritize prediction errors and are not business utility weights. The intended upper-level selector uses the response distributions to allocate search resources and then compares feasible, independently verified candidates.
+
+```text
+B_eval = total allowed replay evaluations
+B_max  = 1,000,000 (current full standalone arm cap)
+b_a    = allocated evaluations for arm a / B_max
+sum_a B_max * b_a <= B_eval
+
+Current measured grid: b_a in {0.25, 0.50, 0.75, 1.00}
+A skipped arm has b_a = 0 and produces no candidate.
+```
+
+**Prospective cloud-cost extension (not implemented).** For dedicated, independently billed resources, a possible per-arm cost model is:
+
+```text
+C_a(b_a) = p_CPU * T_CPU,a(b_a)
+         + p_GPU * T_GPU,a(b_a)
+         + C_IO,a(b_a) + C_other,a(b_a)
+
+C_total = C_setup + C_selector + C_verify + sum_a C_a(b_a)
+C_total <= B_cost
+```
+
+Here prices and resource times must use compatible billing units. On shared or concurrently billed instances the actual billing intervals and allocation of shared overhead must be modeled to avoid double counting; end-to-end latency is not necessarily the sum of arm runtimes. The current log-runtime target is measured algorithm time, not separate billable CPU/GPU time or a cloud-price estimate. Extending the model requires resource telemetry, hardware and concurrency metadata, actual billed instance prices, and cost calibration.
+
+For a fixed problem, a prospective marginal return on additional compute for the primary target is:
+
+```text
+m_a(b) = - d E[unserved_fraction_a(b)] / db
+           / (d C_a(b) / db)
+```
+
+This represents expected reduction in unserved fraction per incremental monetary unit where the cost derivative is positive and both response and cost derivatives are reliable. Finite differences on measured budget levels may be preferable; neither monotonicity nor derivative accuracy is currently established. Per-arm marginal returns alone do not solve the portfolio problem because joint response uncertainty and the best-of-portfolio selection rule matter.
+
+The practical research goal is to retain or improve verified logistics quality under a resource or monetary ceiling, not merely to maximize the number of solver evaluations. Stage B/C uncertainty modeling and calibration and Stage D verified allocation replay are prerequisites to evaluating this goal for the new operator. A future AIOps/FinOps feedback loop could record actual resource usage, instance charges, latency and verified solution quality, and update the cost model under controlled validation. Cost-aware allocation, Pareto/risk-sensitive decision policies and monetary savings remain proposed extensions; no production deployment, cloud-cost reduction or adaptive advantage is claimed by this documentation.
+
 ## 11. Implementation map and reproducibility
 
 | Module | Relevant functions |
